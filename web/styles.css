@@ -311,6 +311,8 @@ ol.steps li { margin-bottom: 8px; }
 .member-card.on { background: var(--brand); color: var(--text-on-brand); }
 .member-card.on p, .member-card.on .link-btn { color: rgba(255, 255, 255, .85); }
 .member-card .link-btn { flex: none; font-size: 13px; }
+.member-card.on .btn { flex: none; background: var(--surface); color: var(--brand); }
+.wl-opts { display: grid; gap: 8px; margin: 16px 0 12px; }
 .tier { display: inline-block; font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: var(--radius-control); background: var(--highlight); color: var(--text); }
 .tier.free { background: var(--surface); color: var(--text-muted); }
 .quota { display: flex; justify-content: space-between; width: 100%; margin-top: 8px; padding: 10px 12px; border: 0; border-radius: var(--o-radius-s); background: rgba(255, 255, 255, .14); color: inherit; font-size: 13px; font-weight: 700; }

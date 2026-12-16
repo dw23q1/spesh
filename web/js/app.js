@@ -4,7 +4,7 @@ import {
   weekStart, localDate, logEntry, weekSummary, compareWeeks, gapSuggestions, pruneLog, isMember,
   progressStatus, NUTRIENT_ZH,
   FREE_MEAL_LIMIT, TRIAL_DAYS, PRICE_MONTHLY, mealCount, withinFreeLimit, memberStatus, startTrial, purchaseMonthly,
-  cancelMembership, fitFreeLimit,
+  cancelMembership, fitFreeLimit, entitlementFor, WAITLIST_ANSWERS,
 } from "./logic.js";
 import * as motion from "./motion.js";
 
@@ -29,7 +29,7 @@ const persist = () => {
   save("prefs", state.prefs); save("checked", state.checked);
   save("profile", state.profile); save("member", state.member); save("log", state.log);
 };
-const member = () => isMember(state.member);
+const member = () => isMemberNow();
 const thisWeek = () => weekSummary(state.log, state.profile || {}, weekStart(new Date()));
 /** This week's gap, only for members: the free home ranking stays as it is. */
 const homeGap = () => (member() ? thisWeek() : null);
@@ -50,7 +50,10 @@ function toast(msg) {
 // ------------------------------------------------------------ membership
 // The only place the app asks "is this person a member?". Swap this for a server check
 // (Supabase + Stripe/RevenueCat) when real payment exists.
-const entitlement = () => memberStatus(state.member);
+const entitlement = () => entitlementFor(state.member);
+// Public-beta sign-up form (Google Forms / Tally). Empty until Daniel makes one;
+// then answers "愿意" / "看价格再说" also offer to leave contact details.
+const WAITLIST_URL = "";
 const isMemberNow = () => entitlement().active;
 const meals = (entries = state.shortlist) => mealCount(entries, state.feed, state.filters.servings);
 const fmtDate = (ms) => new Date(ms).toLocaleDateString("zh-CN", { month: "long", day: "numeric" });
@@ -90,6 +93,26 @@ function openPaywall(ctx = {}) {
   </div>`);
 }
 
+/** Fake-door test: ask whether they would pay after the beta. Answer stays on the phone. */
+function openWaitlist(answer) {
+  const prev = load("waitlist", null);
+  if (answer) save("waitlist", { answer, at: Date.now() });
+  const now = answer || prev?.answer;
+  const opts = Object.entries(WAITLIST_ANSWERS).map(([k, zh]) =>
+    `<button class="btn${now === k ? " primary" : ""}" data-waitlist="${k}">${zh}</button>`).join("");
+  showSheet(`<div class="panel paywall waitlist">
+    <button class="close" data-close aria-label="关闭">✕</button>
+    <span class="pw-ico">${ICON.calendar}</span>
+    <h2>${answer ? "谢谢你告诉我们" : "公测结束后还想用会员吗？"}</h2>
+    <p class="sub">公测期间会员功能全部免费，不收钱。公测结束后，你愿意每月付 A$${PRICE_MONTHLY} 继续用「清单不限顿数、本周备菜、饮食日志」吗？</p>
+    <div class="wl-opts">${opts}</div>
+    ${WAITLIST_URL && (now === "yes" || now === "maybe")
+      ? `<a class="btn primary big" href="${esc(WAITLIST_URL)}" target="_blank" rel="noopener">留个联系方式，上线时通知我</a>` : ""}
+    <p class="note">你的选择只存在这台手机上。</p>
+  </div>`);
+  if (answer) render();
+}
+
 function openCheckout() {
   showSheet(`<div class="panel checkout">
     <button class="close" data-close aria-label="关闭">✕</button>
@@ -115,6 +138,13 @@ function unlocked(msg) {
 
 function memberCard() {
   const s = entitlement();
+  if (s.plan === "beta") {
+    const w = load("waitlist", null);
+    return `<div class="member-card on">
+      <div><span class="tier">公测版</span><b>会员功能全部免费</b>
+      <p>${w ? `你选了「${WAITLIST_ANSWERS[w.answer]}」· 谢谢` : `公测结束后 A$${PRICE_MONTHLY}/月`}</p></div>
+      <button class="btn small" data-waitlist>${w ? "改一下" : "想继续用"}</button></div>`;
+  }
   if (s.active) {
     return `<div class="member-card on">
       <div><span class="tier">会员</span><b>${s.plan === "trial" ? "免费试用中" : "月费会员"}</b>
@@ -583,7 +613,7 @@ function checkIncomingShare() {
 }
 
 document.addEventListener("click", (e) => {
-  const t = e.target.closest("[data-ate],[data-logdel],[data-undolog],[data-profile],[data-sex],[data-saveprofile],[data-open],[data-add],[data-cook],[data-step],[data-done],[data-star],[data-like],[data-fav],[data-close],[data-share],[data-clear],[data-es],[data-unhide],[data-tab],[data-import],[data-paywall],[data-trial],[data-buy],[data-pay],[data-cancel-member]");
+  const t = e.target.closest("[data-ate],[data-logdel],[data-undolog],[data-profile],[data-sex],[data-saveprofile],[data-open],[data-add],[data-cook],[data-step],[data-done],[data-star],[data-like],[data-fav],[data-close],[data-share],[data-clear],[data-es],[data-unhide],[data-tab],[data-import],[data-paywall],[data-waitlist],[data-trial],[data-buy],[data-pay],[data-cancel-member]");
   if (!t) { if (e.target.id === "sheet" || e.target.classList.contains("scrim")) closeSheet(); return; }
   const d = t.dataset;
   if (d.tab) {
@@ -593,6 +623,7 @@ document.addEventListener("click", (e) => {
     if (changed) for (const el of [$("#hero"), $("#cuisine-bar"), $("main")]) if (!el.hidden) motion.fadeIn(el);
   }
   else if (d.paywall !== undefined) openPaywall();
+  else if (d.waitlist !== undefined) openWaitlist(d.waitlist || null);
   else if (d.trial !== undefined) { state.member = startTrial(state.member); unlocked(`已开通 ${TRIAL_DAYS} 天免费试用`); }
   else if (d.buy !== undefined) openCheckout();
   else if (d.pay !== undefined) { state.member = purchaseMonthly(state.member); unlocked("已开通会员"); }
