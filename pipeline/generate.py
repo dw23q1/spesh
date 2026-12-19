@@ -100,7 +100,7 @@ def build_products(products, ingredients, history):
     chosen: dict[str, dict] = {}
     for p in products:
         for key, ing in ingredients.items():
-            if key.startswith("_") or not matches(p, ing):
+            if key.startswith("_") or ing.get("pantry") or not matches(p, ing):
                 continue
             grams = pack_grams(p, ing)
             if not grams:
@@ -129,16 +129,22 @@ def usual_portion_cost(product: dict, grams: float) -> float:
 
 
 def build_recipe(tpl, chosen, ingredients, stock=None):
-    lines = []
+    lines, staples = [], []
     for item in tpl["ingredients"]:
+        if ingredients[item["key"]].get("pantry"):
+            # Pantry staple (e.g. rice): assumed at home, so no product, no price,
+            # not on the shopping list; its nutrition still counts.
+            staples.append(item)
+            continue
         prod = chosen.get(item["key"])
         if not prod:
             return None, item["key"]
         lines.append({"key": item["key"], "g": item["g"], "main": bool(item.get("main")),
                       "productId": prod["id"]})
 
-    protein = sum(ingredients[l["key"]]["protein"] * l["g"] / 100 for l in lines)
-    kcal = sum(ingredients[l["key"]]["kcal"] * l["g"] / 100 for l in lines)
+    eaten = lines + staples
+    protein = sum(ingredients[l["key"]]["protein"] * l["g"] / 100 for l in eaten)
+    kcal = sum(ingredients[l["key"]]["kcal"] * l["g"] / 100 for l in eaten)
     veg_g = sum(l["g"] for l in lines if ingredients[l["key"]].get("group") == "veg")
     cost = sum(portion_cost(chosen[l["key"]], l["g"]) for l in lines)
     usual = sum(usual_portion_cost(chosen[l["key"]], l["g"]) for l in lines)
@@ -149,7 +155,8 @@ def build_recipe(tpl, chosen, ingredients, stock=None):
     recipe = {
         "id": tpl["id"], "zh": tpl["zh"], "en": tpl["en"], "emoji": tpl.get("emoji", "🍽️"),
         "minutes": tpl["minutes"], "activeMinutes": tpl["activeMinutes"], "cuisine": tpl["cuisine"], "courses": list(tpl["courses"]),
-        "ingredients": lines, "pantry": tpl.get("pantry", []),
+        "ingredients": lines, "pantry": [f"{ingredients[i['key']]['zh']}（每份 {i['g']}g）" for i in staples]
+        + tpl.get("pantry", []),
         "steps": tpl["steps"],
         "proteinPerServing": round(protein, 1), "kcalPerServing": round(kcal),
         "vegServesPerServing": round(veg_g / VEG_SERVE_G, 1),
