@@ -41,7 +41,7 @@ if (browser) {
 }
 
 // Formal product names (Daniel to confirm). Change them here only.
-export const BRANDS = { zh: "惠吃", en: "Spesh" };
+export const BRANDS = { zh: "慧吃", en: "Spesh" };
 export const BRAND = BRANDS[LANG];
 
 export const tr = (zh, vars) => translate(LANG, zh, vars);
