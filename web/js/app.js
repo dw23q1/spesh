@@ -105,7 +105,7 @@ function openCheckout() {
   showSheet(`<div class="panel checkout">
     <button class="close" data-close aria-label="${tr("关闭")}">✕</button>
     <h2>${tr("开通会员")}</h2>
-    <div class="co-row"><span>${tr("{brand}会员 · 按月", { brand: BRAND })}</span><b class="num">A$${PRICE_MONTHLY}</b></div>
+    <div class="co-row"><span>${tr("{brand} 会员 · 按月", { brand: BRAND })}</span><b class="num">A$${PRICE_MONTHLY}</b></div>
     <div class="co-row muted"><span>${tr("下次扣款")}</span><span>${tr("不会扣款（演示）")}</span></div>
     <div class="demo-note">${tr("演示版：这里以后接 Stripe 付款。现在点下面的按钮就当付款成功，不会扣你的钱。")}</div>
     <button class="btn primary big" data-pay>${tr("模拟支付成功")}</button>
@@ -338,7 +338,7 @@ function openProfile(first = false) {
   const pf = state.profile || {};
   showSheet(`<div class="panel onboard">
     ${first ? "" : `<button class="close" data-close aria-label="${tr("关闭")}">✕</button>`}
-    <h2>${first ? tr("欢迎来到{brand}", { brand: BRAND }) : tr("修改我的资料")}</h2>
+    <h2>${first ? tr("欢迎来到 {brand}", { brand: BRAND }) : tr("修改我的资料")}</h2>
     ${first ? langSwitch() : ""}
     <p class="sub">${tr("用来算你每顿需要多少蛋白质和蔬菜。只存在这台手机上，不上传。")}</p>
     <h4>${tr("性别")}</h4>
@@ -564,19 +564,19 @@ async function share(btn) {
 async function shareNow() {
   const url = shareLink();
   const n = state.shortlist.length;
-  const text = tr("我在{brand}里选了 {n} 道菜，用{brand}打开就能看到菜单和采购清单：", { brand: BRAND, n });
+  const text = tr("我在 {brand} 里选了 {n} 道菜，用 {brand} 打开就能看到菜单和采购清单：", { brand: BRAND, n });
   try {
     if (navigator.share) { await navigator.share({ title: tr("{brand} · 共享菜单", { brand: BRAND }), text, url }); return; }
   } catch (e) { if (e?.name === "AbortError") return; }
   try {
     await navigator.clipboard.writeText(`${text}\n${url}`);
-    toast(tr("链接已复制，TA 用{brand}打开即可", { brand: BRAND }));
+    toast(tr("链接已复制，TA 用 {brand} 打开即可", { brand: BRAND }));
   } catch { showShareLink(url); }
 }
 
 function showShareLink(url) {
   showSheet(`<div class="panel"><button class="close" data-close aria-label="${tr("关闭")}">✕</button>
-    <h2>${tr("分享菜单")}</h2><p class="sub">${tr("把这个链接发给 TA，TA 用{brand}打开后可以把菜单加入自己的清单。", { brand: BRAND })}</p>
+    <h2>${tr("分享菜单")}</h2><p class="sub">${tr("把这个链接发给 TA，TA 用 {brand} 打开后可以把菜单加入自己的清单。", { brand: BRAND })}</p>
     <textarea readonly style="width:100%;height:90px;font-size:13px;margin-top:10px">${esc(url)}</textarea></div>`);
 }
 

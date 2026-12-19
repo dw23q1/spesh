@@ -74,5 +74,5 @@ test("feed has English for recipes, steps, pantry, products, tags and store", ()
 });
 
 test("formal names", () => {
-  assert.deepEqual(BRANDS, { zh: "慧吃", en: "Spesh" });
+  assert.deepEqual(BRANDS, { zh: "Spesh", en: "Spesh" });
 });
