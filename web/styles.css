@@ -314,3 +314,10 @@ ol.steps li { margin-bottom: 8px; }
 .tier.free { background: var(--surface); color: var(--text-muted); }
 .quota { display: flex; justify-content: space-between; width: 100%; margin-top: 8px; padding: 10px 12px; border: 0; border-radius: var(--o-radius-s); background: rgba(255, 255, 255, .14); color: inherit; font-size: 13px; font-weight: 700; }
 .quota span { color: var(--highlight); }
+
+/* Language switch on 我的 and the welcome dialog (docs/specs/english.md) */
+.lang-switch { display: inline-flex; margin: 10px var(--gutter) 0; padding: 3px; border-radius: var(--radius-control); background: var(--surface-sunken); }
+.lang-switch button { min-height: 36px; padding: 0 16px; border: 0; border-radius: var(--radius-control); background: transparent; color: var(--text-muted); font-size: 14px; }
+.lang-switch button.on { background: var(--surface); color: var(--brand); font-weight: 700; box-shadow: 0 1px 4px rgba(0, 0, 0, .12); }
+.onboard .lang-switch { margin: 4px 0 8px; }
+.nowrap { white-space: nowrap; }
