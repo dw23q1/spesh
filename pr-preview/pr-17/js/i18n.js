@@ -40,8 +40,8 @@ if (browser) {
   document.documentElement.lang = LANG === "en" ? "en-AU" : "zh-CN";
 }
 
-// Product name: Spesh in both languages (Daniel, 2026-12-19). Change it here only.
-export const BRANDS = { zh: "Spesh", en: "Spesh" };
+// Formal product names (Daniel to confirm). Change them here only.
+export const BRANDS = { zh: "慧吃", en: "Spesh" };
 export const BRAND = BRANDS[LANG];
 
 export const tr = (zh, vars) => translate(LANG, zh, vars);
@@ -155,7 +155,7 @@ export const EN = {
   "换掉清单里的一道": "Swap a dish in my list",
   "试用不用绑卡，到期自动回到免费版。演示版：不会真的扣款。": "No card needed for the trial; you go back to the free plan when it ends. Demo: you will not be charged.",
   "开通会员": "Become a member",
-  "{brand} 会员 · 按月": "{brand} membership · monthly",
+  "{brand}会员 · 按月": "{brand} membership · monthly",
   "下次扣款": "Next payment",
   "不会扣款（演示）": "No charge (demo)",
   "演示版：这里以后接 Stripe 付款。现在点下面的按钮就当付款成功，不会扣你的钱。": "Demo: real payment (Stripe) comes later. Tapping the button below counts as paid and does not charge you.",
@@ -220,7 +220,7 @@ export const EN = {
   "只统计在这里记录的饭，不含早餐、外卖和零食。每顿参考量 = 每日参考 ÷ 3（我们的简化）。蛋白质每日参考：女 0.75、男 0.84 g/kg 体重（没填体重用 46 / 64 g）；蔬菜每日：女 5 份、男 6 份，1 份约 75 g。来源：NHMRC《Nutrient Reference Values》和《Australian Dietary Guidelines》（eatforhealth.gov.au），适用于 19–70 岁成人。营养值为估算。": "Only counts meals logged here, not breakfast, takeaway or snacks. Per-meal reference = daily reference ÷ 3 (our simplification). Daily protein: women 0.75, men 0.84 g per kg body weight (46 / 64 g if no weight is given); daily vegetables: women 5, men 6 serves, 1 serve ≈ 75 g. Sources: NHMRC Nutrient Reference Values and the Australian Dietary Guidelines (eatforhealth.gov.au), for adults aged 19–70. Nutrition values are estimates.",
 
   // profile
-  "欢迎来到 {brand}": "Welcome to {brand}",
+  "欢迎来到{brand}": "Welcome to {brand}",
   "修改我的资料": "Edit my details",
   "用来算你每顿需要多少蛋白质和蔬菜。只存在这台手机上，不上传。": "Used to work out how much protein and veg you need per meal. Stays on this phone and is never uploaded.",
   "性别": "Sex",
@@ -292,11 +292,11 @@ export const EN = {
   "已移出清单": "Removed from your list",
   "已加入清单（{n} 人份）": "Added to your list ({n|1 serve|{n} serves})",
   "分享中…": "Sharing…",
-  "我在 {brand} 里选了 {n} 道菜，用 {brand} 打开就能看到菜单和采购清单：": "I picked {n|1 dish|{n} dishes} on {brand}. Open this in {brand} to see the menu and shopping list:",
+  "我在{brand}里选了 {n} 道菜，用{brand}打开就能看到菜单和采购清单：": "I picked {n|1 dish|{n} dishes} on {brand}. Open this in {brand} to see the menu and shopping list:",
   "{brand} · 共享菜单": "{brand} · Shared menu",
-  "链接已复制，TA 用 {brand} 打开即可": "Link copied. They can open it in {brand}",
+  "链接已复制，TA 用{brand}打开即可": "Link copied. They can open it in {brand}",
   "分享菜单": "Share menu",
-  "把这个链接发给 TA，TA 用 {brand} 打开后可以把菜单加入自己的清单。": "Send them this link. When they open it in {brand}, they can add the menu to their own list.",
+  "把这个链接发给 TA，TA 用{brand}打开后可以把菜单加入自己的清单。": "Send them this link. When they open it in {brand}, they can add the menu to their own list.",
   "TA 分享了一份菜单": "Someone shared a menu with you",
   "{n} 道菜": "{n|1 dish|{n} dishes}",
   "（{n} 道今天已下架）": " ({n} no longer available today)",
