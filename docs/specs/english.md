@@ -25,7 +25,7 @@
 - 不翻译 Coles 商品原名（本来就是英文）。
 - 不机器翻译：所有英文由人工写在字典里，缺了测试会失败。
 - 不改价格、排序、营养计算和会员规则。
-- 暂不改仓库名和网址（`supermarket-assistant`），等 Daniel 定了名字和域名再一起改。
+- 仓库改名由 Daniel 在 GitHub 设置里做（`supermarket-assistant` → `spesh`），网址变成 `https://dw23q1.github.io/spesh/`。网页里全是相对路径，代码不用改；文档和注释里的网址已更新。GitHub 不会把旧的 Pages 网址跳转到新网址。
 
 ## 5. 规则和计算
 
