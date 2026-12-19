@@ -384,3 +384,14 @@ export function fitFreeLimit(mine, incoming, feed, household) {
   }
   return { shortlist: kept, left };
 }
+
+/**
+ * Attributes for a photo that fades in once loaded. Photos already loaded once start visible.
+ * Merges the fade class into the element's own class: a second class="" attribute is ignored by
+ * browsers, which left already-seen detail photos stuck at opacity 0.
+ */
+export function imgAttrs(src, seen, cls = "") {
+  const ready = seen.has(src);
+  const classes = [cls, ready ? "ready" : ""].filter(Boolean).join(" ");
+  return `${classes ? ` class="${classes}"` : ""}${ready ? "" : ` onload="this.classList.add('ready')"`}`;
+}
