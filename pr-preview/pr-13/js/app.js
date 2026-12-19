@@ -4,7 +4,7 @@ import {
   weekStart, localDate, logEntry, weekSummary, compareWeeks, gapSuggestions, pruneLog, isMember,
   progressStatus, NUTRIENT_ZH,
   FREE_MEAL_LIMIT, TRIAL_DAYS, PRICE_MONTHLY, mealCount, withinFreeLimit, memberStatus, startTrial, purchaseMonthly,
-  cancelMembership, fitFreeLimit, entitlementFor, WAITLIST_ANSWERS,
+  cancelMembership, fitFreeLimit, imgAttrs, entitlementFor, WAITLIST_ANSWERS,
 } from "./logic.js";
 import * as motion from "./motion.js";
 
@@ -438,7 +438,7 @@ function openDetail(id) {
   const added = inShortlist(id);
   showSheet(`<div class="panel">
     <button class="close" data-close aria-label="关闭">✕</button>
-    ${r.image ? `<img class="detail-img" src="${esc(r.image)}" alt="${esc(r.zh)}"${imgReady(r.image)}><p class="img-note">图片为示意${r.imageCredit ? ` · <a href="${esc(r.imageCredit)}" target="_blank" rel="noopener">图片来自 Unsplash</a>` : ""}</p>` : ""}
+    ${r.image ? `<img src="${esc(r.image)}" alt="${esc(r.zh)}"${imgReady(r.image, "detail-img")}><p class="img-note">图片为示意${r.imageCredit ? ` · <a href="${esc(r.imageCredit)}" target="_blank" rel="noopener">图片来自 Unsplash</a>` : ""}</p>` : ""}
     <h2>${r.image ? "" : r.emoji + " "}${esc(r.zh)}</h2>
     <div class="stats"><span>蛋白质 <b>${r.proteinPerServing}g</b>/份</span><span><b>${r.kcalPerServing}</b> kcal/份</span><span>蔬菜 <b>${r.vegServesPerServing}</b> 份</span><span>⏱ ${r.minutes} 分钟</span><span>${n} 人份 <b>${money(c.used)}</b></span><span>整包买齐 <b>${money(c.basket)}</b></span>${r.halal ? "<span>清真</span>" : ""}</div>
     <h3>食材（${n} 人份）</h3>
@@ -460,7 +460,7 @@ function openDetail(id) {
 // Photos fade in when they load; ones already loaded once start visible so re-renders do not flash.
 const seenImages = new Set();
 document.addEventListener("load", (e) => { if (e.target.tagName === "IMG") seenImages.add(e.target.getAttribute("src")); }, true);
-const imgReady = (src) => (seenImages.has(src) ? ' class="ready"' : ' onload="this.classList.add(\'ready\')"');
+const imgReady = (src, cls) => imgAttrs(src, seenImages, cls);
 
 // One overlay (#sheet) holds either a bottom panel ("panel") or the full-screen cooking page ("page").
 let sheetKind = null, closing = null;
