@@ -172,3 +172,15 @@ test("used cost = per-serving cost × servings; whole packs never cost less", as
   assert.ok(shoppingList(e, feed).total >= usedCost(e, feed));
   assert.equal(usedCost([{ recipeId: r.id, servings: 3 }], feed), Math.round(r.costPerServing * 300) / 100);
 });
+
+test("imgAttrs keeps one class attribute so already-seen detail photos are visible", async () => {
+  const { imgAttrs } = await import("../web/js/logic.js");
+  const seen = new Set(["a.jpg"]);
+  assert.equal(imgAttrs("a.jpg", seen, "detail-img"), ' class="detail-img ready"');
+  assert.equal(imgAttrs("b.jpg", seen, "detail-img"), ` class="detail-img" onload="this.classList.add('ready')"`);
+  assert.equal(imgAttrs("a.jpg", seen), ' class="ready"');
+  assert.equal(imgAttrs("b.jpg", seen), ` onload="this.classList.add('ready')"`);
+  for (const html of [imgAttrs("a.jpg", seen, "detail-img"), imgAttrs("b.jpg", seen, "detail-img")]) {
+    assert.equal(html.match(/class=/g)?.length ?? 0, 1);
+  }
+});
