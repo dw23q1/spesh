@@ -204,6 +204,7 @@
  },
  "rice": {
   "zh": "大米",
+  "pantry": true,
   "protein": 7,
   "kcal": 355,
   "match": [

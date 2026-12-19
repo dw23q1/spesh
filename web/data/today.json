@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-19T19:48:22+00:00",
+ "generatedAt": "2026-12-19T20:12:55+00:00",
  "store": "Coles 悉尼 CBD（邮编 2000）",
  "isSample": true,
  "rejectedRows": 0,
@@ -342,26 +342,6 @@
     "status": "none",
     "usualUnitPrice": 13.0,
     "pctBelowUsual": 0
-   }
-  },
-  "9018": {
-   "id": "9018",
-   "ingredient": "rice",
-   "zh": "大米",
-   "name": "Jasmine Rice",
-   "brand": "SunRice",
-   "size": "2kg",
-   "packG": 2000.0,
-   "price": 7.0,
-   "wasPrice": 9.0,
-   "unitPriceKg": 3.5,
-   "isOnSpecial": true,
-   "offer": "Save $2.00",
-   "url": "https://www.coles.com.au/search/products?q=Jasmine%20Rice",
-   "deal": {
-    "status": "real",
-    "usualUnitPrice": 4.5,
-    "pctBelowUsual": 22
    }
   },
   "9019": {
@@ -729,6 +709,72 @@
  },
  "recipes": [
   {
+   "id": "thai-prawn-fried-rice",
+   "zh": "泰式虾仁炒饭",
+   "en": "Thai prawn fried rice",
+   "emoji": "🍤",
+   "minutes": 20,
+   "activeMinutes": 15,
+   "cuisine": "thai",
+   "courses": [
+    "main"
+   ],
+   "ingredients": [
+    {
+     "key": "prawns",
+     "g": 120,
+     "main": true,
+     "productId": "9009"
+    },
+    {
+     "key": "eggs",
+     "g": 55,
+     "main": false,
+     "productId": "9011"
+    },
+    {
+     "key": "frozen_peas",
+     "g": 50,
+     "main": false,
+     "productId": "9034"
+    }
+   ],
+   "pantry": [
+    "鱼露",
+    "蒜",
+    "葱",
+    "青柠（可选）"
+   ],
+   "staples": [
+    {
+     "key": "rice",
+     "zh": "大米",
+     "g": 90
+    }
+   ],
+   "steps": [
+    "米饭提前煮好摊凉（隔夜饭最好）。",
+    "虾去壳去虾线；蒜切末。",
+    "热锅下油，虾仁大火炒至变红卷曲，盛出。",
+    "打入鸡蛋炒散，加米饭和青豆炒散，加 1 勺鱼露调味。",
+    "倒回虾仁，撒葱花，挤青柠汁。"
+   ],
+   "proteinPerServing": 37.3,
+   "kcalPerServing": 534,
+   "vegServesPerServing": 0.7,
+   "costPerServing": 3.35,
+   "usualCostPerServing": 6.11,
+   "savingsPct": 45,
+   "halal": true,
+   "hasMeat": false,
+   "dealLevel": 2,
+   "realDealCount": 2,
+   "mainRealDealCount": 1,
+   "image": null,
+   "imageCredit": null,
+   "score": 60.23
+  },
+  {
    "id": "tuna-pasta",
    "zh": "金枪鱼番茄意面",
    "en": "Tuna tomato pasta",
@@ -771,6 +817,7 @@
     "盐",
     "黑胡椒"
    ],
+   "staples": [],
    "steps": [
     "按包装煮意面。",
     "橄榄油炒蒜，加入番茄罐头煮 5 分钟。",
@@ -791,71 +838,6 @@
    "image": "https://images.unsplash.com/photo-1606325625602-2efd3bc49abd?w=900&h=600&fit=crop&q=70&auto=format",
    "imageCredit": "https://unsplash.com/photos/pasta-dish-on-white-ceramic-bowl-dHS6ftEzzJA",
    "score": 59.91
-  },
-  {
-   "id": "thai-prawn-fried-rice",
-   "zh": "泰式虾仁炒饭",
-   "en": "Thai prawn fried rice",
-   "emoji": "🍤",
-   "minutes": 20,
-   "activeMinutes": 15,
-   "cuisine": "thai",
-   "courses": [
-    "main"
-   ],
-   "ingredients": [
-    {
-     "key": "prawns",
-     "g": 120,
-     "main": true,
-     "productId": "9009"
-    },
-    {
-     "key": "rice",
-     "g": 90,
-     "main": false,
-     "productId": "9018"
-    },
-    {
-     "key": "eggs",
-     "g": 55,
-     "main": false,
-     "productId": "9011"
-    },
-    {
-     "key": "frozen_peas",
-     "g": 50,
-     "main": false,
-     "productId": "9034"
-    }
-   ],
-   "pantry": [
-    "鱼露",
-    "蒜",
-    "葱",
-    "青柠（可选）"
-   ],
-   "steps": [
-    "米饭提前煮好摊凉（隔夜饭最好）。",
-    "虾去壳去虾线；蒜切末。",
-    "热锅下油，虾仁大火炒至变红卷曲，盛出。",
-    "打入鸡蛋炒散，加米饭和青豆炒散，加 1 勺鱼露调味。",
-    "倒回虾仁，撒葱花，挤青柠汁。"
-   ],
-   "proteinPerServing": 37.3,
-   "kcalPerServing": 534,
-   "vegServesPerServing": 0.7,
-   "costPerServing": 3.66,
-   "usualCostPerServing": 6.52,
-   "savingsPct": 44,
-   "halal": true,
-   "hasMeat": false,
-   "dealLevel": 2,
-   "realDealCount": 3,
-   "mainRealDealCount": 1,
-   "image": null,
-   "imageCredit": null,
-   "score": 58.8
   },
   {
    "id": "garlic-prawn-noodles",
@@ -894,6 +876,7 @@
     "蚝油（可选）",
     "食用油"
    ],
+   "staples": [],
    "steps": [
     "面条用热水烫开沥干；西葫芦切条。",
     "热油爆香大量蒜末，下虾仁炒至变红卷曲（约 3 分钟）。",
@@ -939,6 +922,7 @@
     "盐",
     "食用油"
    ],
+   "staples": [],
    "steps": [
     "西兰花切小朵，沸水加盐焯 1 分钟捞出。",
     "热锅下油，小火炒香蒜末。",
@@ -982,12 +966,6 @@
      "g": 150,
      "main": true,
      "productId": "9023"
-    },
-    {
-     "key": "rice",
-     "g": 80,
-     "main": false,
-     "productId": "9018"
     }
    ],
    "pantry": [
@@ -996,6 +974,13 @@
     "蒜",
     "淀粉",
     "食用油"
+   ],
+   "staples": [
+    {
+     "key": "rice",
+     "zh": "大米",
+     "g": 80
+    }
    ],
    "steps": [
     "煮米饭。",
@@ -1007,17 +992,17 @@
    "proteinPerServing": 38.9,
    "kcalPerServing": 532,
    "vegServesPerServing": 2.0,
-   "costPerServing": 3.43,
-   "usualCostPerServing": 4.72,
-   "savingsPct": 27,
+   "costPerServing": 3.15,
+   "usualCostPerServing": 4.36,
+   "savingsPct": 28,
    "halal": true,
    "hasMeat": true,
    "dealLevel": 3,
-   "realDealCount": 3,
+   "realDealCount": 2,
    "mainRealDealCount": 2,
    "image": "https://images.unsplash.com/photo-1783375175952-705a0600e05c?w=900&h=600&fit=crop&q=70&auto=format",
    "imageCredit": "https://unsplash.com/photos/a-bowl-of-beef-and-broccoli-with-white-rice-BA2UZ6w8JfY",
-   "score": 50.61
+   "score": 51.03
   },
   {
    "id": "chicken-broccoli-rice",
@@ -1044,12 +1029,6 @@
      "productId": "9023"
     },
     {
-     "key": "rice",
-     "g": 80,
-     "main": false,
-     "productId": "9018"
-    },
-    {
      "key": "eggs",
      "g": 55,
      "main": false,
@@ -1062,6 +1041,13 @@
     "食用油",
     "盐"
    ],
+   "staples": [
+    {
+     "key": "rice",
+     "zh": "大米",
+     "g": 80
+    }
+   ],
    "steps": [
     "米饭提前煮好并摊凉（隔夜饭最好）。",
     "鸡胸切 2cm 丁，用 1 勺生抽和少许油腌 10 分钟。",
@@ -1073,17 +1059,17 @@
    "proteinPerServing": 51.8,
    "kcalPerServing": 568,
    "vegServesPerServing": 1.6,
-   "costPerServing": 3.07,
-   "usualCostPerServing": 4.02,
+   "costPerServing": 2.79,
+   "usualCostPerServing": 3.66,
    "savingsPct": 24,
    "halal": true,
    "hasMeat": true,
    "dealLevel": 2,
-   "realDealCount": 3,
+   "realDealCount": 2,
    "mainRealDealCount": 2,
    "image": "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=900&h=600&fit=crop&q=70&auto=format",
    "imageCredit": "https://unsplash.com/photos/bowl-of-fried-rice-oT7_v-I0hHg",
-   "score": 48.73
+   "score": 48.86
   },
   {
    "id": "teriyaki-salmon",
@@ -1104,12 +1090,6 @@
      "productId": "9008"
     },
     {
-     "key": "rice",
-     "g": 80,
-     "main": false,
-     "productId": "9018"
-    },
-    {
      "key": "broccoli",
      "g": 100,
      "main": false,
@@ -1122,6 +1102,13 @@
     "糖",
     "蒜"
    ],
+   "staples": [
+    {
+     "key": "rice",
+     "zh": "大米",
+     "g": 80
+    }
+   ],
    "steps": [
     "米饭煮上。生抽、味醂各 1 勺加少许糖调成照烧汁。",
     "西兰花切小朵，沸水焯 1–2 分钟。",
@@ -1132,17 +1119,17 @@
    "proteinPerServing": 33.6,
    "kcalPerServing": 559,
    "vegServesPerServing": 1.3,
-   "costPerServing": 4.57,
-   "usualCostPerServing": 6.19,
+   "costPerServing": 4.29,
+   "usualCostPerServing": 5.83,
    "savingsPct": 26,
    "halal": true,
    "hasMeat": false,
    "dealLevel": 3,
-   "realDealCount": 3,
+   "realDealCount": 2,
    "mainRealDealCount": 1,
    "image": null,
    "imageCredit": null,
-   "score": 40.13
+   "score": 40.37
   },
   {
    "id": "bacon-mushroom-pasta",
@@ -1192,6 +1179,7 @@
     "黑胡椒",
     "黄油或橄榄油"
    ],
+   "staples": [],
    "steps": [
     "按包装煮意面。",
     "培根切条煎至微焦，加入蘑菇片炒软。",
@@ -1250,6 +1238,7 @@
     "黑胡椒",
     "柠檬（可选）"
    ],
+   "staples": [],
    "steps": [
     "烤箱预热 200°C。",
     "红薯切 2cm 块，拌油盐，先烤 15 分钟。",
@@ -1291,12 +1280,6 @@
      "productId": "9004"
     },
     {
-     "key": "rice",
-     "g": 80,
-     "main": false,
-     "productId": "9018"
-    },
-    {
      "key": "carrot",
      "g": 50,
      "main": false,
@@ -1316,6 +1299,13 @@
     "香油",
     "白芝麻（可选）"
    ],
+   "staples": [
+    {
+     "key": "rice",
+     "zh": "大米",
+     "g": 80
+    }
+   ],
    "steps": [
     "米饭煮上。牛肉条用 1 勺生抽、半勺糖、蒜末、少许香油腌 10 分钟。",
     "胡萝卜切丝；菠菜沸水焯 30 秒，挤干水，拌少许盐和香油。",
@@ -1326,17 +1316,17 @@
    "proteinPerServing": 34.9,
    "kcalPerServing": 512,
    "vegServesPerServing": 1.5,
-   "costPerServing": 3.58,
-   "usualCostPerServing": 4.65,
+   "costPerServing": 3.3,
+   "usualCostPerServing": 4.29,
    "savingsPct": 23,
    "halal": true,
    "hasMeat": true,
    "dealLevel": 2,
-   "realDealCount": 3,
+   "realDealCount": 2,
    "mainRealDealCount": 1,
    "image": null,
    "imageCredit": null,
-   "score": 37.92
+   "score": 38.0
   },
   {
    "id": "nikujaga",
@@ -1375,6 +1365,7 @@
     "味醂（可用糖代替）",
     "糖"
    ],
+   "staples": [],
    "steps": [
     "土豆、胡萝卜切滚刀块，洋葱切块。",
     "锅中下油，牛肉炒至变色。",
@@ -1440,6 +1431,7 @@
     "生抽",
     "葱（可选）"
    ],
+   "staples": [],
    "steps": [
     "锅中加水 400ml/份、高汤块和姜片煮开。",
     "鸡胸整块放入，小火煮 12 分钟至全熟，捞出撕成丝。",
@@ -1460,78 +1452,6 @@
    "image": "https://images.unsplash.com/photo-1555126634-323283e090fa?w=900&h=600&fit=crop&q=70&auto=format",
    "imageCredit": "https://unsplash.com/photos/noddle-dish-on-white-ceramic-bowl-H5Hj8QV2Tx4",
    "score": 34.31
-  },
-  {
-   "id": "chickpea-spinach-curry",
-   "zh": "鹰嘴豆菠菜咖喱",
-   "en": "Chickpea & spinach curry",
-   "emoji": "🍛",
-   "minutes": 25,
-   "activeMinutes": 15,
-   "cuisine": "indian",
-   "courses": [
-    "side"
-   ],
-   "ingredients": [
-    {
-     "key": "chickpeas_can",
-     "g": 200,
-     "main": true,
-     "productId": "9013"
-    },
-    {
-     "key": "spinach",
-     "g": 70,
-     "main": true,
-     "productId": "9024"
-    },
-    {
-     "key": "tomato_can",
-     "g": 100,
-     "main": false,
-     "productId": "9032"
-    },
-    {
-     "key": "rice",
-     "g": 70,
-     "main": false,
-     "productId": "9018"
-    },
-    {
-     "key": "greek_yoghurt",
-     "g": 50,
-     "main": false,
-     "productId": "9015"
-    }
-   ],
-   "pantry": [
-    "咖喱粉",
-    "洋葱",
-    "蒜",
-    "食用油",
-    "盐"
-   ],
-   "steps": [
-    "煮米饭。",
-    "洋葱、蒜切碎，油中炒软，加 1–2 勺咖喱粉炒香。",
-    "加入番茄罐头和沥干的鹰嘴豆，小火煮 10 分钟。",
-    "关火前放入菠菜拌至变软，盐调味。",
-    "配米饭，上面放一勺希腊酸奶。"
-   ],
-   "proteinPerServing": 26.1,
-   "kcalPerServing": 581,
-   "vegServesPerServing": 2.3,
-   "costPerServing": 2.16,
-   "usualCostPerServing": 2.55,
-   "savingsPct": 15,
-   "halal": true,
-   "hasMeat": false,
-   "dealLevel": 1,
-   "realDealCount": 3,
-   "mainRealDealCount": 1,
-   "image": "https://images.unsplash.com/photo-1654199903998-e49181b41a95?w=900&h=600&fit=crop&q=70&auto=format",
-   "imageCredit": "https://unsplash.com/photos/a-bowl-of-food-with-broccoli-and-chickpeas-IA0iyiBPfDM",
-   "score": 28.0
   },
   {
    "id": "overnight-oats",
@@ -1573,6 +1493,7 @@
    "pantry": [
     "蜂蜜（可选）"
    ],
+   "staples": [],
    "steps": [
     "燕麦、酸奶、牛奶在杯中拌匀。",
     "盖上冷藏过夜（至少 4 小时）。",
@@ -1592,6 +1513,79 @@
    "image": "https://images.unsplash.com/photo-1490371475955-4cb3bfc72f71?w=900&h=600&fit=crop&q=70&auto=format",
    "imageCredit": "https://unsplash.com/photos/granola-and-yoghurt-filled-mason-jar-LzrMzmVWhJw",
    "score": 27.09
+  },
+  {
+   "id": "chickpea-spinach-curry",
+   "zh": "鹰嘴豆菠菜咖喱",
+   "en": "Chickpea & spinach curry",
+   "emoji": "🍛",
+   "minutes": 25,
+   "activeMinutes": 15,
+   "cuisine": "indian",
+   "courses": [
+    "side"
+   ],
+   "ingredients": [
+    {
+     "key": "chickpeas_can",
+     "g": 200,
+     "main": true,
+     "productId": "9013"
+    },
+    {
+     "key": "spinach",
+     "g": 70,
+     "main": true,
+     "productId": "9024"
+    },
+    {
+     "key": "tomato_can",
+     "g": 100,
+     "main": false,
+     "productId": "9032"
+    },
+    {
+     "key": "greek_yoghurt",
+     "g": 50,
+     "main": false,
+     "productId": "9015"
+    }
+   ],
+   "pantry": [
+    "咖喱粉",
+    "洋葱",
+    "蒜",
+    "食用油",
+    "盐"
+   ],
+   "staples": [
+    {
+     "key": "rice",
+     "zh": "大米",
+     "g": 70
+    }
+   ],
+   "steps": [
+    "煮米饭。",
+    "洋葱、蒜切碎，油中炒软，加 1–2 勺咖喱粉炒香。",
+    "加入番茄罐头和沥干的鹰嘴豆，小火煮 10 分钟。",
+    "关火前放入菠菜拌至变软，盐调味。",
+    "配米饭，上面放一勺希腊酸奶。"
+   ],
+   "proteinPerServing": 26.1,
+   "kcalPerServing": 581,
+   "vegServesPerServing": 2.3,
+   "costPerServing": 1.91,
+   "usualCostPerServing": 2.24,
+   "savingsPct": 15,
+   "halal": true,
+   "hasMeat": false,
+   "dealLevel": 1,
+   "realDealCount": 2,
+   "mainRealDealCount": 1,
+   "image": "https://images.unsplash.com/photo-1654199903998-e49181b41a95?w=900&h=600&fit=crop&q=70&auto=format",
+   "imageCredit": "https://unsplash.com/photos/a-bowl-of-food-with-broccoli-and-chickpeas-IA0iyiBPfDM",
+   "score": 27.05
   },
   {
    "id": "beef-bolognese",
@@ -1637,6 +1631,7 @@
     "盐",
     "黑胡椒"
    ],
+   "staples": [],
    "steps": [
     "胡萝卜、洋葱切碎，蒜拍碎。",
     "锅中下油，炒香洋葱和蒜，加胡萝卜炒 3 分钟。",
@@ -1708,6 +1703,7 @@
     "高汤块",
     "橄榄油"
    ],
+   "staples": [],
    "steps": [
     "洋葱、胡萝卜切丁，油中炒软。",
     "加入番茄罐头、沥干的扁豆、高汤块和 300ml 水/份。",
@@ -1728,71 +1724,6 @@
    "image": "https://images.unsplash.com/photo-1605909388460-74ec8b204127?w=900&h=600&fit=crop&q=70&auto=format",
    "imageCredit": "https://unsplash.com/photos/soup-in-white-ceramic-bowl-KGw62KtHzxA",
    "score": 13.68
-  },
-  {
-   "id": "chicken-tikka-curry",
-   "zh": "印式番茄鸡肉咖喱",
-   "en": "Indian-style tomato chicken curry",
-   "emoji": "🍛",
-   "minutes": 35,
-   "activeMinutes": 15,
-   "cuisine": "indian",
-   "courses": [
-    "main"
-   ],
-   "ingredients": [
-    {
-     "key": "chicken_thigh",
-     "g": 150,
-     "main": true,
-     "productId": "9002"
-    },
-    {
-     "key": "tomato_can",
-     "g": 150,
-     "main": false,
-     "productId": "9032"
-    },
-    {
-     "key": "greek_yoghurt",
-     "g": 50,
-     "main": false,
-     "productId": "9015"
-    },
-    {
-     "key": "rice",
-     "g": 80,
-     "main": false,
-     "productId": "9018"
-    }
-   ],
-   "pantry": [
-    "咖喱粉",
-    "洋葱",
-    "蒜",
-    "姜"
-   ],
-   "steps": [
-    "米饭煮上。鸡腿肉切块，用一半酸奶和 1 勺咖喱粉拌匀腌 10 分钟。",
-    "洋葱切碎，蒜姜切末，下锅炒软。",
-    "加 1 勺咖喱粉炒香，倒入番茄罐头煮 5 分钟。",
-    "放入鸡肉，小火煮 12–15 分钟至全熟。",
-    "关火拌入剩下的酸奶，配米饭。"
-   ],
-   "proteinPerServing": 40.1,
-   "kcalPerServing": 596,
-   "vegServesPerServing": 2.0,
-   "costPerServing": 2.81,
-   "usualCostPerServing": 2.97,
-   "savingsPct": 5,
-   "halal": true,
-   "hasMeat": true,
-   "dealLevel": 1,
-   "realDealCount": 2,
-   "mainRealDealCount": 0,
-   "image": null,
-   "imageCredit": null,
-   "score": 11.97
   },
   {
    "id": "chicken-potato-traybake",
@@ -1837,6 +1768,7 @@
     "黑胡椒",
     "迷迭香或混合香草"
    ],
+   "staples": [],
    "steps": [
     "烤箱预热 210°C。",
     "土豆、胡萝卜切块，与鸡腿肉一起拌油、盐、香草。",
@@ -1888,6 +1820,7 @@
     "葱",
     "糖"
    ],
+   "staples": [],
    "steps": [
     "豆腐切块，用厨房纸吸干水。",
     "锅中下油，豆腐煎至两面金黄，盛出。",
@@ -1910,72 +1843,13 @@
    "score": 10.0
   },
   {
-   "id": "beef-tofu",
-   "zh": "牛肉末烧豆腐",
-   "en": "Beef mince & tofu braise",
-   "emoji": "🥘",
-   "minutes": 20,
-   "activeMinutes": 12,
-   "cuisine": "chinese",
-   "courses": [
-    "side"
-   ],
-   "ingredients": [
-    {
-     "key": "tofu",
-     "g": 200,
-     "main": true,
-     "productId": "9012"
-    },
-    {
-     "key": "beef_mince",
-     "g": 60,
-     "main": true,
-     "productId": "9003"
-    },
-    {
-     "key": "rice",
-     "g": 80,
-     "main": false,
-     "productId": "9018"
-    }
-   ],
-   "pantry": [
-    "豆瓣酱或辣酱",
-    "生抽",
-    "蒜",
-    "淀粉",
-    "食用油"
-   ],
-   "steps": [
-    "煮米饭；豆腐切 2cm 块，盐水泡 5 分钟。",
-    "热油炒牛肉末至酥，加蒜和豆瓣酱炒出红油。",
-    "加半碗水和生抽，放入豆腐，小火煮 5 分钟。",
-    "淀粉水勾薄芡，配饭。"
-   ],
-   "proteinPerServing": 43.0,
-   "kcalPerServing": 650,
-   "vegServesPerServing": 0.0,
-   "costPerServing": 2.34,
-   "usualCostPerServing": 2.42,
-   "savingsPct": 3,
-   "halal": true,
-   "hasMeat": true,
-   "dealLevel": 1,
-   "realDealCount": 1,
-   "mainRealDealCount": 0,
-   "image": "https://images.unsplash.com/photo-1788603930622-636954e00065?w=900&h=600&fit=crop&q=70&auto=format",
-   "imageCredit": "https://unsplash.com/photos/mapo-tofu-with-green-onions-zEY4cH_QADs",
-   "score": 9.92
-  },
-  {
-   "id": "viet-lemongrass-chicken",
-   "zh": "越式香茅鸡饭",
-   "en": "Vietnamese lemongrass chicken rice",
-   "emoji": "🍗",
-   "minutes": 30,
+   "id": "chicken-tikka-curry",
+   "zh": "印式番茄鸡肉咖喱",
+   "en": "Indian-style tomato chicken curry",
+   "emoji": "🍛",
+   "minutes": 35,
    "activeMinutes": 15,
-   "cuisine": "vietnamese",
+   "cuisine": "indian",
    "courses": [
     "main"
    ],
@@ -1987,95 +1861,43 @@
      "productId": "9002"
     },
     {
-     "key": "rice",
-     "g": 80,
+     "key": "tomato_can",
+     "g": 150,
      "main": false,
-     "productId": "9018"
+     "productId": "9032"
     },
     {
-     "key": "carrot",
+     "key": "greek_yoghurt",
      "g": 50,
      "main": false,
-     "productId": "9029"
+     "productId": "9015"
     }
    ],
    "pantry": [
-    "香茅（可用柠檬皮代替）",
-    "鱼露",
+    "咖喱粉",
+    "洋葱",
     "蒜",
-    "糖"
+    "姜"
    ],
-   "steps": [
-    "米饭煮上。香茅和蒜切末。",
-    "鸡腿肉切块，用香茅、蒜、1 勺鱼露、半勺糖腌 10 分钟。",
-    "胡萝卜切丝，用少许糖和醋（或柠檬汁）拌一下做配菜。",
-    "鸡肉皮朝下中火煎 6 分钟，翻面再煎 4–5 分钟至全熟。",
-    "配米饭和胡萝卜丝。"
-   ],
-   "proteinPerServing": 34.6,
-   "kcalPerServing": 526,
-   "vegServesPerServing": 0.7,
-   "costPerServing": 2.33,
-   "usualCostPerServing": 2.41,
-   "savingsPct": 3,
-   "halal": true,
-   "hasMeat": true,
-   "dealLevel": 1,
-   "realDealCount": 1,
-   "mainRealDealCount": 0,
-   "image": null,
-   "imageCredit": null,
-   "score": 9.89
-  },
-  {
-   "id": "oyakodon",
-   "zh": "日式亲子丼",
-   "en": "Oyakodon (chicken & egg rice bowl)",
-   "emoji": "🍳",
-   "minutes": 25,
-   "activeMinutes": 12,
-   "cuisine": "japanese",
-   "courses": [
-    "main"
-   ],
-   "ingredients": [
-    {
-     "key": "chicken_thigh",
-     "g": 140,
-     "main": true,
-     "productId": "9002"
-    },
-    {
-     "key": "eggs",
-     "g": 110,
-     "main": true,
-     "productId": "9011"
-    },
+   "staples": [
     {
      "key": "rice",
-     "g": 90,
-     "main": false,
-     "productId": "9018"
+     "zh": "大米",
+     "g": 80
     }
    ],
-   "pantry": [
-    "洋葱",
-    "生抽",
-    "味醂（可用糖代替）",
-    "糖"
-   ],
    "steps": [
-    "米饭煮上。鸡腿肉切小块，洋葱切丝。",
-    "小锅中加 80ml 水、1.5 勺生抽、1 勺味醂、少许糖煮开。",
-    "放入洋葱和鸡肉，中火煮 6–7 分钟至鸡肉全熟。",
-    "鸡蛋稍微打散，绕圈倒入，盖盖煮 1 分钟到半熟。",
-    "连汁盖在米饭上。"
+    "米饭煮上。鸡腿肉切块，用一半酸奶和 1 勺咖喱粉拌匀腌 10 分钟。",
+    "洋葱切碎，蒜姜切末，下锅炒软。",
+    "加 1 勺咖喱粉炒香，倒入番茄罐头煮 5 分钟。",
+    "放入鸡肉，小火煮 12–15 分钟至全熟。",
+    "关火拌入剩下的酸奶，配米饭。"
    ],
-   "proteinPerServing": 46.6,
-   "kcalPerServing": 684,
-   "vegServesPerServing": 0.0,
-   "costPerServing": 3.11,
-   "usualCostPerServing": 3.2,
+   "proteinPerServing": 40.1,
+   "kcalPerServing": 596,
+   "vegServesPerServing": 2.0,
+   "costPerServing": 2.53,
+   "usualCostPerServing": 2.61,
    "savingsPct": 3,
    "halal": true,
    "hasMeat": true,
@@ -2084,7 +1906,7 @@
    "mainRealDealCount": 0,
    "image": null,
    "imageCredit": null,
-   "score": 9.65
+   "score": 9.63
   },
   {
    "id": "korean-steamed-egg",
@@ -2110,6 +1932,7 @@
     "葱",
     "香油"
    ],
+   "staples": [],
    "steps": [
     "每份 2 个鸡蛋打散，加同量清水和一小撮盐搅匀。",
     "倒入小砂锅或耐热碗，中小火边加热边搅，到半凝固。",
@@ -2130,6 +1953,186 @@
    "image": null,
    "imageCredit": null,
    "score": 8.96
+  },
+  {
+   "id": "oyakodon",
+   "zh": "日式亲子丼",
+   "en": "Oyakodon (chicken & egg rice bowl)",
+   "emoji": "🍳",
+   "minutes": 25,
+   "activeMinutes": 12,
+   "cuisine": "japanese",
+   "courses": [
+    "main"
+   ],
+   "ingredients": [
+    {
+     "key": "chicken_thigh",
+     "g": 140,
+     "main": true,
+     "productId": "9002"
+    },
+    {
+     "key": "eggs",
+     "g": 110,
+     "main": true,
+     "productId": "9011"
+    }
+   ],
+   "pantry": [
+    "洋葱",
+    "生抽",
+    "味醂（可用糖代替）",
+    "糖"
+   ],
+   "staples": [
+    {
+     "key": "rice",
+     "zh": "大米",
+     "g": 90
+    }
+   ],
+   "steps": [
+    "米饭煮上。鸡腿肉切小块，洋葱切丝。",
+    "小锅中加 80ml 水、1.5 勺生抽、1 勺味醂、少许糖煮开。",
+    "放入洋葱和鸡肉，中火煮 6–7 分钟至鸡肉全熟。",
+    "鸡蛋稍微打散，绕圈倒入，盖盖煮 1 分钟到半熟。",
+    "连汁盖在米饭上。"
+   ],
+   "proteinPerServing": 46.6,
+   "kcalPerServing": 684,
+   "vegServesPerServing": 0.0,
+   "costPerServing": 2.79,
+   "usualCostPerServing": 2.79,
+   "savingsPct": 0,
+   "halal": true,
+   "hasMeat": true,
+   "dealLevel": 0,
+   "realDealCount": 0,
+   "mainRealDealCount": 0,
+   "image": null,
+   "imageCredit": null,
+   "score": 6.84
+  },
+  {
+   "id": "beef-tofu",
+   "zh": "牛肉末烧豆腐",
+   "en": "Beef mince & tofu braise",
+   "emoji": "🥘",
+   "minutes": 20,
+   "activeMinutes": 12,
+   "cuisine": "chinese",
+   "courses": [
+    "side"
+   ],
+   "ingredients": [
+    {
+     "key": "tofu",
+     "g": 200,
+     "main": true,
+     "productId": "9012"
+    },
+    {
+     "key": "beef_mince",
+     "g": 60,
+     "main": true,
+     "productId": "9003"
+    }
+   ],
+   "pantry": [
+    "豆瓣酱或辣酱",
+    "生抽",
+    "蒜",
+    "淀粉",
+    "食用油"
+   ],
+   "staples": [
+    {
+     "key": "rice",
+     "zh": "大米",
+     "g": 80
+    }
+   ],
+   "steps": [
+    "煮米饭；豆腐切 2cm 块，盐水泡 5 分钟。",
+    "热油炒牛肉末至酥，加蒜和豆瓣酱炒出红油。",
+    "加半碗水和生抽，放入豆腐，小火煮 5 分钟。",
+    "淀粉水勾薄芡，配饭。"
+   ],
+   "proteinPerServing": 43.0,
+   "kcalPerServing": 650,
+   "vegServesPerServing": 0.0,
+   "costPerServing": 2.06,
+   "usualCostPerServing": 2.06,
+   "savingsPct": 0,
+   "halal": true,
+   "hasMeat": true,
+   "dealLevel": 0,
+   "realDealCount": 0,
+   "mainRealDealCount": 0,
+   "image": "https://images.unsplash.com/photo-1788603930622-636954e00065?w=900&h=600&fit=crop&q=70&auto=format",
+   "imageCredit": "https://unsplash.com/photos/mapo-tofu-with-green-onions-zEY4cH_QADs",
+   "score": 6.62
+  },
+  {
+   "id": "viet-lemongrass-chicken",
+   "zh": "越式香茅鸡饭",
+   "en": "Vietnamese lemongrass chicken rice",
+   "emoji": "🍗",
+   "minutes": 30,
+   "activeMinutes": 15,
+   "cuisine": "vietnamese",
+   "courses": [
+    "main"
+   ],
+   "ingredients": [
+    {
+     "key": "chicken_thigh",
+     "g": 150,
+     "main": true,
+     "productId": "9002"
+    },
+    {
+     "key": "carrot",
+     "g": 50,
+     "main": false,
+     "productId": "9029"
+    }
+   ],
+   "pantry": [
+    "香茅（可用柠檬皮代替）",
+    "鱼露",
+    "蒜",
+    "糖"
+   ],
+   "staples": [
+    {
+     "key": "rice",
+     "zh": "大米",
+     "g": 80
+    }
+   ],
+   "steps": [
+    "米饭煮上。香茅和蒜切末。",
+    "鸡腿肉切块，用香茅、蒜、1 勺鱼露、半勺糖腌 10 分钟。",
+    "胡萝卜切丝，用少许糖和醋（或柠檬汁）拌一下做配菜。",
+    "鸡肉皮朝下中火煎 6 分钟，翻面再煎 4–5 分钟至全熟。",
+    "配米饭和胡萝卜丝。"
+   ],
+   "proteinPerServing": 34.6,
+   "kcalPerServing": 526,
+   "vegServesPerServing": 0.7,
+   "costPerServing": 2.05,
+   "usualCostPerServing": 2.05,
+   "savingsPct": 0,
+   "halal": true,
+   "hasMeat": true,
+   "dealLevel": 0,
+   "realDealCount": 0,
+   "mainRealDealCount": 0,
+   "image": null,
+   "imageCredit": null,
+   "score": 6.57
   },
   {
    "id": "dakgalbi",
@@ -2160,12 +2163,6 @@
      "g": 80,
      "main": false,
      "productId": "9025"
-    },
-    {
-     "key": "rice",
-     "g": 80,
-     "main": false,
-     "productId": "9018"
     }
    ],
    "pantry": [
@@ -2173,6 +2170,13 @@
     "生抽",
     "蒜",
     "糖"
+   ],
+   "staples": [
+    {
+     "key": "rice",
+     "zh": "大米",
+     "g": 80
+    }
    ],
    "steps": [
     "米饭煮上。鸡腿肉切块，用 1 勺辣酱、1 勺生抽、蒜末、少许糖拌匀。",
@@ -2184,17 +2188,78 @@
    "proteinPerServing": 38.7,
    "kcalPerServing": 644,
    "vegServesPerServing": 2.7,
-   "costPerServing": 3.43,
-   "usualCostPerServing": 3.51,
-   "savingsPct": 2,
+   "costPerServing": 3.15,
+   "usualCostPerServing": 3.15,
+   "savingsPct": 0,
    "halal": true,
    "hasMeat": true,
-   "dealLevel": 1,
-   "realDealCount": 1,
+   "dealLevel": 0,
+   "realDealCount": 0,
    "mainRealDealCount": 0,
    "image": null,
    "imageCredit": null,
-   "score": 8.29
+   "score": 6.01
+  },
+  {
+   "id": "cumin-lamb",
+   "zh": "孜然羊肉彩椒",
+   "en": "Cumin lamb with capsicum",
+   "emoji": "🐑",
+   "minutes": 20,
+   "activeMinutes": 15,
+   "cuisine": "chinese",
+   "courses": [
+    "side"
+   ],
+   "ingredients": [
+    {
+     "key": "lamb_strips",
+     "g": 130,
+     "main": true,
+     "productId": "9005"
+    },
+    {
+     "key": "capsicum",
+     "g": 150,
+     "main": false,
+     "productId": "9025"
+    }
+   ],
+   "pantry": [
+    "孜然粉",
+    "辣椒粉（可选）",
+    "洋葱",
+    "生抽",
+    "食用油"
+   ],
+   "staples": [
+    {
+     "key": "rice",
+     "zh": "大米",
+     "g": 80
+    }
+   ],
+   "steps": [
+    "煮米饭。",
+    "羊肉片用生抽和少许油腌 10 分钟；彩椒、洋葱切条。",
+    "大火热油，羊肉快炒至变色盛出。",
+    "炒彩椒和洋葱 2 分钟。",
+    "倒回羊肉，撒孜然和辣椒粉，翻炒 30 秒出锅。"
+   ],
+   "proteinPerServing": 33.1,
+   "kcalPerServing": 563,
+   "vegServesPerServing": 2.0,
+   "costPerServing": 4.54,
+   "usualCostPerServing": 4.54,
+   "savingsPct": 0,
+   "halal": true,
+   "hasMeat": true,
+   "dealLevel": 0,
+   "realDealCount": 0,
+   "mainRealDealCount": 0,
+   "image": "https://images.unsplash.com/photo-1707056503922-91c9ebaf0774?w=900&h=600&fit=crop&q=70&auto=format",
+   "imageCredit": "https://unsplash.com/photos/a-pan-filled-with-meat-and-vegetables-next-to-garlic-nLdvS9zn4x4",
+   "score": 5.88
   },
   {
    "id": "pad-kra-pao",
@@ -2227,12 +2292,6 @@
      "productId": "9027"
     },
     {
-     "key": "rice",
-     "g": 80,
-     "main": false,
-     "productId": "9018"
-    },
-    {
      "key": "eggs",
      "g": 55,
      "main": false,
@@ -2246,6 +2305,13 @@
     "蒜",
     "辣椒（可选）"
    ],
+   "staples": [
+    {
+     "key": "rice",
+     "zh": "大米",
+     "g": 80
+    }
+   ],
    "steps": [
     "米饭煮上。蒜和辣椒切碎，四季豆切小段，彩椒切丁。",
     "热锅下油，炒香蒜和辣椒，下猪肉末大火炒散至全熟。",
@@ -2256,17 +2322,17 @@
    "proteinPerServing": 37.5,
    "kcalPerServing": 680,
    "vegServesPerServing": 1.5,
-   "costPerServing": 3.14,
-   "usualCostPerServing": 3.22,
-   "savingsPct": 2,
+   "costPerServing": 2.86,
+   "usualCostPerServing": 2.86,
+   "savingsPct": 0,
    "halal": false,
    "hasMeat": true,
-   "dealLevel": 1,
-   "realDealCount": 1,
+   "dealLevel": 0,
+   "realDealCount": 0,
    "mainRealDealCount": 0,
    "image": null,
    "imageCredit": null,
-   "score": 8.0
+   "score": 5.52
   },
   {
    "id": "pork-green-beans",
@@ -2291,12 +2357,6 @@
      "g": 150,
      "main": true,
      "productId": "9027"
-    },
-    {
-     "key": "rice",
-     "g": 80,
-     "main": false,
-     "productId": "9018"
     }
    ],
    "pantry": [
@@ -2304,6 +2364,13 @@
     "蒜",
     "干辣椒（可选）",
     "食用油"
+   ],
+   "staples": [
+    {
+     "key": "rice",
+     "zh": "大米",
+     "g": 80
+    }
    ],
    "steps": [
     "煮米饭；四季豆去头尾掰段。",
@@ -2314,77 +2381,17 @@
    "proteinPerServing": 26.6,
    "kcalPerServing": 549,
    "vegServesPerServing": 2.0,
-   "costPerServing": 2.87,
-   "usualCostPerServing": 2.95,
-   "savingsPct": 3,
+   "costPerServing": 2.58,
+   "usualCostPerServing": 2.58,
+   "savingsPct": 0,
    "halal": false,
    "hasMeat": true,
-   "dealLevel": 1,
-   "realDealCount": 1,
+   "dealLevel": 0,
+   "realDealCount": 0,
    "mainRealDealCount": 0,
    "image": null,
    "imageCredit": null,
-   "score": 7.56
-  },
-  {
-   "id": "cumin-lamb",
-   "zh": "孜然羊肉彩椒",
-   "en": "Cumin lamb with capsicum",
-   "emoji": "🐑",
-   "minutes": 20,
-   "activeMinutes": 15,
-   "cuisine": "chinese",
-   "courses": [
-    "side"
-   ],
-   "ingredients": [
-    {
-     "key": "lamb_strips",
-     "g": 130,
-     "main": true,
-     "productId": "9005"
-    },
-    {
-     "key": "capsicum",
-     "g": 150,
-     "main": false,
-     "productId": "9025"
-    },
-    {
-     "key": "rice",
-     "g": 80,
-     "main": false,
-     "productId": "9018"
-    }
-   ],
-   "pantry": [
-    "孜然粉",
-    "辣椒粉（可选）",
-    "洋葱",
-    "生抽",
-    "食用油"
-   ],
-   "steps": [
-    "煮米饭。",
-    "羊肉片用生抽和少许油腌 10 分钟；彩椒、洋葱切条。",
-    "大火热油，羊肉快炒至变色盛出。",
-    "炒彩椒和洋葱 2 分钟。",
-    "倒回羊肉，撒孜然和辣椒粉，翻炒 30 秒出锅。"
-   ],
-   "proteinPerServing": 33.1,
-   "kcalPerServing": 563,
-   "vegServesPerServing": 2.0,
-   "costPerServing": 4.82,
-   "usualCostPerServing": 4.9,
-   "savingsPct": 2,
-   "halal": true,
-   "hasMeat": true,
-   "dealLevel": 1,
-   "realDealCount": 1,
-   "mainRealDealCount": 0,
-   "image": "https://images.unsplash.com/photo-1707056503922-91c9ebaf0774?w=900&h=600&fit=crop&q=70&auto=format",
-   "imageCredit": "https://unsplash.com/photos/a-pan-filled-with-meat-and-vegetables-next-to-garlic-nLdvS9zn4x4",
-   "score": 7.51
+   "score": 4.85
   },
   {
    "id": "tomato-egg-rice",
@@ -2409,12 +2416,6 @@
      "g": 200,
      "main": true,
      "productId": "9033"
-    },
-    {
-     "key": "rice",
-     "g": 80,
-     "main": false,
-     "productId": "9018"
     }
    ],
    "pantry": [
@@ -2422,6 +2423,13 @@
     "盐",
     "食用油",
     "葱（可选）"
+   ],
+   "staples": [
+    {
+     "key": "rice",
+     "zh": "大米",
+     "g": 80
+    }
    ],
    "steps": [
     "煮米饭。",
@@ -2433,17 +2441,17 @@
    "proteinPerServing": 21.4,
    "kcalPerServing": 478,
    "vegServesPerServing": 2.7,
-   "costPerServing": 2.65,
-   "usualCostPerServing": 2.73,
-   "savingsPct": 3,
+   "costPerServing": 2.37,
+   "usualCostPerServing": 2.37,
+   "savingsPct": 0,
    "halal": true,
    "hasMeat": false,
-   "dealLevel": 1,
-   "realDealCount": 1,
+   "dealLevel": 0,
+   "realDealCount": 0,
    "mainRealDealCount": 0,
    "image": "https://images.unsplash.com/photo-1629180052394-bedb0e4445fd?w=900&h=600&fit=crop&q=70&auto=format",
    "imageCredit": "https://unsplash.com/photos/cooked-food-on-white-ceramic-plate-6QE9lltiDvc",
-   "score": 7.4
+   "score": 4.48
   }
  ],
  "skipped": []

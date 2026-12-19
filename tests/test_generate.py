@@ -144,3 +144,15 @@ def test_veg_serves_count_only_the_vegetable_group():
     assert tuna["vegServesPerServing"] == 2.5
     assert ING["chickpeas_can"].get("group") is None  # legumes count as protein only
     assert all("vegServesPerServing" in r for r in feed["recipes"])
+
+
+def test_rice_is_a_pantry_staple():
+    """Daniel 2026-12-19：大米和调料一样算家里常备——不进采购清单、不计价，但营养照算。"""
+    feed, _, _ = g.generate(ROOT / "pipeline/sample/coles_specials_sample.json",
+                            ROOT / "pipeline/sample/price_history_sample.json", "test")
+    assert all(p["ingredient"] != "rice" for p in feed["products"].values())
+    r = next(r for r in feed["recipes"] if r["id"] == "tomato-egg-rice")
+    assert [l["key"] for l in r["ingredients"]] == ["eggs", "tomato"]
+    assert r["staples"] == [{"key": "rice", "zh": "大米", "g": 80}]
+    kcal = sum(ING[k]["kcal"] * grams / 100 for k, grams in [("eggs", 110), ("tomato", 200), ("rice", 80)])
+    assert r["kcalPerServing"] == round(kcal)

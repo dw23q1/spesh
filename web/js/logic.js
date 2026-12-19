@@ -113,6 +113,30 @@ export function shoppingList(entries, feed) {
   return { items, total, usualTotal, saving: Math.max(0, round2(usualTotal - total)) };
 }
 
+/**
+ * Pantry part of the checklist (assumed at home, never priced): staples such as rice with
+ * the grams the menu needs, then seasonings, each listed once. Keys are prefixed "pantry:"
+ * so ticks live alongside product ids.
+ */
+export function pantryList(entries, feed) {
+  const byId = Object.fromEntries(feed.recipes.map((r) => [r.id, r]));
+  const items = new Map();
+  const add = (name, grams, dish) => {
+    const key = `pantry:${name}`;
+    const it = items.get(key) || { key, name, grams: null, usedBy: [] };
+    if (grams != null) it.grams = (it.grams || 0) + grams;
+    if (!it.usedBy.includes(dish)) it.usedBy.push(dish);
+    items.set(key, it);
+  };
+  for (const e of entries) {
+    const r = byId[e.recipeId];
+    if (!r) continue;
+    for (const s of r.staples || []) add(s.zh, s.g * e.servings, r.zh);
+    for (const name of r.pantry || []) add(name, null, r.zh);
+  }
+  return [...items.values()].sort((a, b) => (a.grams == null) - (b.grams == null));
+}
+
 /** What the dishes actually use, at today's prices (the rest of each pack stays in the fridge). */
 export function usedCost(entries, feed) {
   const byId = Object.fromEntries(feed.recipes.map((r) => [r.id, r]));
@@ -179,7 +203,8 @@ export function mergeShortlist(mine, incoming, feed) {
 /** After a dish is cooked: drop it from the shortlist and untick products no longer needed. */
 export function completeCooking(shortlist, checked, recipeId, feed) {
   const rest = shortlist.filter((e) => e.recipeId !== recipeId);
-  const still = new Set(shoppingList(rest, feed).items.map((i) => i.productId));
+  const still = new Set([...shoppingList(rest, feed).items.map((i) => i.productId),
+    ...pantryList(rest, feed).map((i) => i.key)]);
   const keep = Object.fromEntries(Object.entries(checked).filter(([pid]) => still.has(pid)));
   return { shortlist: rest, checked: keep };
 }
