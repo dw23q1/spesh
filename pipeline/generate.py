@@ -155,8 +155,8 @@ def build_recipe(tpl, chosen, ingredients, stock=None):
     recipe = {
         "id": tpl["id"], "zh": tpl["zh"], "en": tpl["en"], "emoji": tpl.get("emoji", "🍽️"),
         "minutes": tpl["minutes"], "activeMinutes": tpl["activeMinutes"], "cuisine": tpl["cuisine"], "courses": list(tpl["courses"]),
-        "ingredients": lines, "pantry": [f"{ingredients[i['key']]['zh']}（每份 {i['g']}g）" for i in staples]
-        + tpl.get("pantry", []),
+        "ingredients": lines, "pantry": tpl.get("pantry", []),
+        "staples": [{"key": i["key"], "zh": ingredients[i["key"]]["zh"], "g": i["g"]} for i in staples],
         "steps": tpl["steps"],
         "proteinPerServing": round(protein, 1), "kcalPerServing": round(kcal),
         "vegServesPerServing": round(veg_g / VEG_SERVE_G, 1),

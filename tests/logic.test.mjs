@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { filterRecipes, rankRecipes, normalizeFilters, availableCuisines, tagName, DEAL_MODES, healthScore, shoppingList, recipeCost, encodeShare, decodeShare, mergeShortlist, completeCooking } from "../web/js/logic.js";
+import { filterRecipes, rankRecipes, normalizeFilters, availableCuisines, tagName, DEAL_MODES, healthScore, shoppingList, recipeCost, encodeShare, decodeShare, mergeShortlist, completeCooking, pantryList } from "../web/js/logic.js";
 
 const feed = JSON.parse(readFileSync(new URL("../web/data/today.json", import.meta.url)));
 
@@ -183,4 +183,19 @@ test("imgAttrs keeps one class attribute so already-seen detail photos are visib
   for (const html of [imgAttrs("a.jpg", seen, "detail-img"), imgAttrs("b.jpg", seen, "detail-img")]) {
     assert.equal(html.match(/class=/g)?.length ?? 0, 1);
   }
+});
+
+test("家里常备进清单但不计价: rice grams add up across dishes, seasonings listed once", () => {
+  const withRice = feed.recipes.filter((r) => r.staples.some((s) => s.key === "rice")).slice(0, 2);
+  assert.equal(withRice.length, 2);
+  const entries = [{ recipeId: withRice[0].id, servings: 2 }, { recipeId: withRice[1].id, servings: 3 }];
+  const pantry = pantryList(entries, feed);
+  const rice = pantry.find((i) => i.name === "大米");
+  const g = (r) => r.staples.find((s) => s.key === "rice").g;
+  assert.equal(rice.grams, g(withRice[0]) * 2 + g(withRice[1]) * 3);
+  assert.deepEqual(rice.usedBy, [withRice[0].zh, withRice[1].zh]);
+  const names = pantry.map((i) => i.name);
+  assert.equal(new Set(names).size, names.length);
+  // Pantry never reaches the priced list.
+  assert.ok(shoppingList(entries, feed).items.every((i) => i.product.ingredient !== "rice"));
 });

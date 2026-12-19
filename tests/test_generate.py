@@ -153,6 +153,6 @@ def test_rice_is_a_pantry_staple():
     assert all(p["ingredient"] != "rice" for p in feed["products"].values())
     r = next(r for r in feed["recipes"] if r["id"] == "tomato-egg-rice")
     assert [l["key"] for l in r["ingredients"]] == ["eggs", "tomato"]
-    assert r["pantry"][0] == "大米（每份 80g）"
+    assert r["staples"] == [{"key": "rice", "zh": "大米", "g": 80}]
     kcal = sum(ING[k]["kcal"] * grams / 100 for k, grams in [("eggs", 110), ("tomato", 200), ("rice", 80)])
     assert r["kcalPerServing"] == round(kcal)

@@ -1,5 +1,5 @@
 import {
-  DEAL_MODES, ALL, normalizeFilters, availableCuisines, tagName, filterRecipes, rankRecipes, shoppingList, recipeCost, marginalCost,
+  DEAL_MODES, ALL, normalizeFilters, availableCuisines, tagName, filterRecipes, rankRecipes, shoppingList, pantryList, recipeCost, marginalCost,
   encodeShare, decodeShare, mergeShortlist, completeCooking, round2, cookingTime, usedCost,
   weekStart, localDate, logEntry, weekSummary, compareWeeks, gapSuggestions, pruneLog, isMember,
   progressStatus, NUTRIENT_ZH,
@@ -356,6 +356,7 @@ function renderShortlist() {
     return;
   }
   const list = shoppingList(entries, state.feed);
+  const pantry = pantryList(entries, state.feed);
   const left = list.items.filter((i) => !state.checked[i.productId]).length;
   el.innerHTML = `<div class="page-head"><h1>清单</h1><p>${esc(state.feed.store)}</p></div><div class="list" style="gap:14px">
     <div class="shop-sum">
@@ -371,7 +372,7 @@ function renderShortlist() {
       <span>${r.emoji} ${esc(r.zh)}</span>
       <span class="mini"><button data-es="${r.id}" data-d="-1">−</button><span style="min-width:44px;text-align:center">${e.servings} 人</span><button data-es="${r.id}" data-d="1">＋</button>
       <button class="btn primary sm" data-cook="${r.id}">开始做</button></span></div>`; }).join("")}
-    <div class="section-title">采购清单 <span class="sub" style="font-weight:400">真打折的排前面</span></div>
+    <div class="section-title">采购清单 <span class="sub" style="font-weight:400">打折的排前面</span></div>
     ${list.items.map((i) => { const p = i.product; const done = !!state.checked[i.productId]; return `
       <label class="shop-item ${done ? "done" : ""}">
         <input type="checkbox" data-check="${i.productId}" ${done ? "checked" : ""}/>
@@ -381,6 +382,14 @@ function renderShortlist() {
           ${p.url ? `<a class="m" href="${esc(p.url)}" target="_blank" rel="noopener">在 Coles 查看</a>` : ""}</div>
         <div style="text-align:right"><b>${money(i.cost)}</b>${i.saving > 0.01 ? `<div class="m" style="color:var(--brand)">省 ${money(i.saving)}</div>` : ""}</div>
       </label>`; }).join("")}
+    ${pantry.length ? `<div class="section-title">家里常备 <span class="sub" style="font-weight:400">不计价，做之前看看家里够不够</span></div>
+    ${pantry.map((i) => { const done = !!state.checked[i.key]; return `
+      <label class="shop-item ${done ? "done" : ""}">
+        <input type="checkbox" data-check="${esc(i.key)}" ${done ? "checked" : ""}/>
+        <div><div class="iname">${esc(i.name)}${i.grams ? ` <span class="m">（需 ${i.grams}g）</span>` : ""}</div>
+          <div class="m">用于 ${i.usedBy.map(esc).join("、")}</div></div>
+        <div style="text-align:right" class="m">不计价</div>
+      </label>`; }).join("")}` : ""}
     <p class="note">价格来自每周三更新的 Coles 线上价格，店内实际价格可能略有不同。整包价 = 需要的量向上取整到整包。</p>
   </div>`;
 }
@@ -393,7 +402,7 @@ function timeLine(entries) {
 
 function dealText(p) {
   const d = p.deal;
-  if (d.status === "real") return `<span class="deal-real">真打折：比平时单价低 ${d.pctBelowUsual}%</span>`;
+  if (d.status === "real") return `<span class="deal-real">打折：比平时单价低 ${d.pctBelowUsual}%</span>`;
   if (d.status === "nominal") return `<span class="deal-nominal">标着特价，但单价和平时一样</span>`;
   if (d.status === "unverified") return `<span class="deal-unverified">特价（历史价格不足，未核实）</span>`;
   return `<span class="deal-unverified">原价</span>`;
@@ -414,6 +423,9 @@ function openDetail(id) {
     ${r.ingredients.map((l) => { const p = state.feed.products[l.productId]; return `<div class="ing">
       <div>${esc(p.zh)} ${l.main ? "<span class='tag'>主料</span>" : ""} · ${l.g * n}g<div class="pname">${esc(p.name)} ${esc(p.size || "")}</div>${dealText(p)}</div>
       <div class="right">${money(p.price)}${p.wasPrice ? ` <s class="pname">${money(p.wasPrice)}</s>` : ""}<div class="pname">${money(p.unitPriceKg)}/kg</div>${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">Coles ↗</a>` : ""}</div></div>`; }).join("")}
+    ${(r.staples || []).map((s) => `<div class="ing">
+      <div>${esc(s.zh)} · ${s.g * n}g<div class="pname">家里常备</div></div>
+      <div class="right pname">不计价</div></div>`).join("")}
     <div class="note">家里常备（不计价）：${r.pantry.map(esc).join("、")}</div>
     ${r.hasMeat && r.halal ? `<div class="note">本菜不含猪肉和酒。肉类请选择带清真认证标志的产品。</div>` : ""}
     <h4>做法</h4><ol class="steps">${r.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
@@ -484,7 +496,7 @@ function startCooking(id, i = 0) {
     <header><b>${r.emoji} ${esc(r.zh)}</b><button class="close" data-close aria-label="退出">✕</button></header>
     <div class="progress"><i></i></div>
     <div class="step"><small>第 ${i + 1} / ${total} 步</small><p>${esc(r.steps[i])}</p>
-      ${i === 0 ? `<div class="note">准备：${r.ingredients.map((l) => `${esc(state.feed.products[l.productId].zh)} ${l.g * servingsFor(id)}g`).join("、")}；${r.pantry.map(esc).join("、")}</div>` : ""}</div>
+      ${i === 0 ? `<div class="note">准备：${r.ingredients.map((l) => `${esc(state.feed.products[l.productId].zh)} ${l.g * servingsFor(id)}g`).concat((r.staples || []).map((s) => `${esc(s.zh)} ${s.g * servingsFor(id)}g`)).join("、")}；${r.pantry.map(esc).join("、")}</div>` : ""}</div>
     <footer>
       <button class="btn" data-step="${id}" data-i="${i - 1}" ${i === 0 ? "disabled" : ""}>上一步</button>
       ${i < total - 1 ? `<button class="btn primary" data-step="${id}" data-i="${i + 1}">下一步</button>`
