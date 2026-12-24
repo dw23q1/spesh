@@ -1,0 +1,11 @@
+﻿样本,用户说的话,系统理解,排出的菜,总价,Daniel：过/不过,第二位评审：过/不过,不过的原因（标准编号）
+tx10,除了鸡肉，别的肉都别放。两个人三顿,"people=2；dinners=3；avoid=['pork', 'beef', 'lamb']",金枪鱼番茄意面、泰式虾仁炒饭、蒜蓉虾仁炒面,49.25,,,
+tx18,红肉里就牛肉能吃。两个人三顿,"people=2；dinners=3；avoid=['pork', 'lamb']",金枪鱼番茄意面、泰式虾仁炒饭、蒜蓉虾仁炒面,49.25,,,
+k03,减脂期，自己吃，做三顿，要高蛋白,people=1；dinners=3；highProtein=True；unsupported=['减脂期'],西兰花鸡胸炒饭、日式亲子丼、牛肉末烧豆腐,48.8,,,
+tx66,skip the red meat unless it's beef. 3 dinners for 2,"people=2；dinners=3；avoid=['pork', 'lamb']",金枪鱼番茄意面、泰式虾仁炒饭、蒜蓉虾仁炒面,49.25,,,
+tx11,两个人5天晚餐，预算80，除了牛肉，别的肉都别放，要低钠,people=2；dinners=5；budget=80；budgetScope=total；avoid=['beef']；unsupported=['低钠'],金枪鱼番茄意面、泰式虾仁炒饭、蒜蓉虾仁炒面、西兰花鸡胸炒饭、照烧三文鱼饭,71.55,,,
+k13,上次的虾很好吃，这次想换别的，不要虾了，两个人三顿,people=2；dinners=3；unsupported=['上次虾很好吃，这次想换别的'],金枪鱼番茄意面、泰式虾仁炒饭、蒜蓉虾仁炒面,49.25,,,
+tx20,红肉里就羊肉能吃。两个人三顿,"people=2；dinners=3；avoid=['pork', 'beef']",金枪鱼番茄意面、泰式虾仁炒饭、蒜蓉虾仁炒面,49.25,,,
+tx35,两个人5天晚餐，预算80，牛肉可以，其他肉不行，要低钠,"people=2；dinners=5；budget=80；budgetScope=total；avoid=['pork', 'lamb', 'chicken']；unsupported=['低钠']",金枪鱼番茄意面、泰式虾仁炒饭、蒜蓉虾仁炒面、西兰花炒牛肉、照烧三文鱼饭,69.55,,,
+tx60,all meat is out apart from beef. 3 dinners for 2,"people=2；dinners=3；avoid=['pork', 'lamb', 'chicken']",金枪鱼番茄意面、泰式虾仁炒饭、蒜蓉虾仁炒面,49.25,,,
+tx05,两个人5天晚餐，预算80，除了牛肉，别的红肉都别放，要低钠,"people=2；dinners=5；budget=80；budgetScope=total；avoid=['pork', 'beef', 'lamb']；unsupported=['低钠']",金枪鱼番茄意面、泰式虾仁炒饭、蒜蓉虾仁炒面、西兰花鸡胸炒饭、照烧三文鱼饭,71.55,,,

@@ -45,9 +45,10 @@ export function availableCuisines(recipes, tags) {
   return (tags?.cuisines || []).filter((c) => present.has(c.id));
 }
 
-/** Display name of a tag id, e.g. tagName(feed.tags, "cuisines", "chinese") -> "中餐". */
-export function tagName(tags, kind, id) {
-  return (tags?.[kind] || []).find((t) => t.id === id)?.zh ?? id;
+/** Display name of a tag id, e.g. tagName(feed.tags, "cuisines", "chinese") -> "中餐"; pass "en" for "Chinese". */
+export function tagName(tags, kind, id, lang = "zh") {
+  const t = (tags?.[kind] || []).find((x) => x.id === id);
+  return (t && (t[lang] ?? t.zh)) ?? id;
 }
 
 /** Protein per 100 kcal: the health part of the daily score, without any deal bonus. */
@@ -78,20 +79,22 @@ export function aggregateGrams(entries, feed) {
   const byId = Object.fromEntries(feed.recipes.map((r) => [r.id, r]));
   const grams = {};
   const usedBy = {};
+  const usedByIds = {};
   for (const e of entries) {
     const r = byId[e.recipeId];
     if (!r) continue;
     for (const line of r.ingredients) {
       grams[line.productId] = (grams[line.productId] || 0) + line.g * e.servings;
       (usedBy[line.productId] ||= new Set()).add(r.zh);
+      (usedByIds[line.productId] ||= new Set()).add(r.id);
     }
   }
-  return { grams, usedBy };
+  return { grams, usedBy, usedByIds };
 }
 
 /** Shopping checklist: whole packs to buy, what they cost, and what they usually cost. */
 export function shoppingList(entries, feed) {
-  const { grams, usedBy } = aggregateGrams(entries, feed);
+  const { grams, usedBy, usedByIds } = aggregateGrams(entries, feed);
   const items = Object.entries(grams).map(([pid, g]) => {
     const p = feed.products[pid];
     const packs = Math.ceil(g / p.packG - 1e-9);
@@ -101,7 +104,7 @@ export function shoppingList(entries, feed) {
     return {
       productId: pid, product: p, grams: Math.round(g), packs, cost, usualCost,
       saving: Math.max(0, round2(usualCost - cost)),
-      usedBy: [...usedBy[pid]],
+      usedBy: [...usedBy[pid]], usedByIds: [...usedByIds[pid]],
     };
   });
   // Real deals first so the shopper grabs them before they sell out.
@@ -246,7 +249,7 @@ export function weekStart(date = new Date()) {
 export function logEntry(recipe, servings = 1, date = new Date()) {
   return {
     id: `${localDate(date)}-${recipe.id}-${date.getTime?.() ?? Date.now()}`,
-    date: localDate(date), recipeId: recipe.id, zh: recipe.zh, emoji: recipe.emoji, servings,
+    date: localDate(date), recipeId: recipe.id, zh: recipe.zh, en: recipe.en, emoji: recipe.emoji, servings,
     protein: recipe.proteinPerServing, kcal: recipe.kcalPerServing, veg: recipe.vegServesPerServing ?? 0,
   };
 }

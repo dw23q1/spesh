@@ -1,5 +1,5 @@
 # Publishes web/ for every pull request at
-#   https://dw23q1.github.io/supermarket-assistant/pr-preview/pr-<number>/
+#   https://dw23q1.github.io/spesh/pr-preview/pr-<number>/
 # and posts the link (with a QR code for phones) as a PR comment.
 # The preview is removed when the PR is closed or merged.
 name: PR preview

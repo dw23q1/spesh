@@ -1,0 +1,2601 @@
+{
+ "summary": {
+  "system": "model",
+  "prompt": "parse_v4",
+  "model": "Qwen4-35B-A3B-oQ4e-mtp",
+  "cases": 72,
+  "runs": 1,
+  "temperature": 0,
+  "date": "2026-12-24",
+  "passed": 70,
+  "total": 72,
+  "passRate": 97.2,
+  "ci95": [
+   90.4,
+   99.2
+  ],
+  "byStandard": {
+   "B1": "71/72",
+   "B2": "72/72",
+   "B3": "72/72",
+   "B4": "72/72",
+   "C1": "72/72",
+   "P1": "72/72",
+   "P2": "72/72",
+   "P3": "71/72",
+   "P4": "72/72",
+   "P5": "72/72"
+  },
+  "fellBackToRules": 0,
+  "latencyMs": {
+   "p50": 545.8,
+   "p95": 644.1
+  }
+ },
+ "rows": [
+  {
+   "id": "tx01",
+   "run": 0,
+   "type": "exception",
+   "text": "两个人5天晚餐，预算80，除了虾，别的海鲜都别放，要低钠",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 700.8,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "fish"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": [
+     "低钠"
+    ]
+   },
+   "status": "ok",
+   "dishes": [
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice",
+    "korean-beef-bowl",
+    "nikujaga"
+   ],
+   "total": 71.15
+  },
+  {
+   "id": "tx02",
+   "run": 0,
+   "type": "exception",
+   "text": "除了虾，别的海鲜都别放。两个人三顿",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 565.5,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "fish"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice"
+   ],
+   "total": 51.65
+  },
+  {
+   "id": "tx03",
+   "run": 0,
+   "type": "exception",
+   "text": "两个人5天晚餐，预算80，除了鱼，别的海鲜都别放，要低钠",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 521.4,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "shellfish"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": [
+     "低钠"
+    ]
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "chicken-broccoli-rice",
+    "teriyaki-salmon",
+    "bacon-mushroom-pasta",
+    "salmon-traybake"
+   ],
+   "total": 76.4
+  },
+  {
+   "id": "tx04",
+   "run": 0,
+   "type": "exception",
+   "text": "除了鱼，别的海鲜都别放。两个人三顿",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 524,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "shellfish"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "chicken-broccoli-rice",
+    "teriyaki-salmon"
+   ],
+   "total": 44.7
+  },
+  {
+   "id": "tx05",
+   "run": 0,
+   "type": "exception",
+   "text": "两个人5天晚餐，预算80，除了牛肉，别的红肉都别放，要低钠",
+   "pass": false,
+   "failed": [
+    "P3"
+   ],
+   "detail": [
+    "P3: avoid read as [pork,beef,lamb], said [pork,lamb]"
+   ],
+   "ms": 624.5,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "beef",
+     "lamb"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": [
+     "低钠"
+    ]
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "chicken-broccoli-rice",
+    "teriyaki-salmon"
+   ],
+   "total": 71.55
+  },
+  {
+   "id": "tx06",
+   "run": 0,
+   "type": "exception",
+   "text": "除了牛肉，别的红肉都别放。两个人三顿",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 575.5,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "lamb"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx07",
+   "run": 0,
+   "type": "exception",
+   "text": "两个人5天晚餐，预算80，除了羊肉，别的红肉都别放，要低钠",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 589.6,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "beef"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": [
+     "低钠"
+    ]
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "chicken-broccoli-rice",
+    "teriyaki-salmon"
+   ],
+   "total": 71.55
+  },
+  {
+   "id": "tx08",
+   "run": 0,
+   "type": "exception",
+   "text": "除了羊肉，别的红肉都别放。两个人三顿",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 531,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "beef"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx09",
+   "run": 0,
+   "type": "exception",
+   "text": "两个人5天晚餐，预算80，除了鸡肉，别的肉都别放，要低钠",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 517.5,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "beef",
+     "lamb"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": [
+     "低钠"
+    ]
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "chicken-broccoli-rice",
+    "teriyaki-salmon"
+   ],
+   "total": 71.55
+  },
+  {
+   "id": "tx10",
+   "run": 0,
+   "type": "exception",
+   "text": "除了鸡肉，别的肉都别放。两个人三顿",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 514.2,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "beef",
+     "lamb"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx11",
+   "run": 0,
+   "type": "exception",
+   "text": "两个人5天晚餐，预算80，除了牛肉，别的肉都别放，要低钠",
+   "pass": false,
+   "failed": [
+    "B1"
+   ],
+   "detail": [
+    "B1: contains banned food: chicken-broccoli-rice",
+    "B1: avoid read as [beef], said [pork,lamb,chicken]"
+   ],
+   "ms": 720.3,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "beef"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": [
+     "低钠"
+    ]
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "chicken-broccoli-rice",
+    "teriyaki-salmon"
+   ],
+   "total": 71.55
+  },
+  {
+   "id": "tx12",
+   "run": 0,
+   "type": "exception",
+   "text": "除了牛肉，别的肉都别放。两个人三顿",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 518.7,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "lamb",
+     "chicken"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx13",
+   "run": 0,
+   "type": "exception",
+   "text": "两个人5天晚餐，预算80，海鲜里就虾能吃，要低钠",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 610.5,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "fish"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": [
+     "低钠"
+    ]
+   },
+   "status": "ok",
+   "dishes": [
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice",
+    "korean-beef-bowl",
+    "nikujaga"
+   ],
+   "total": 71.15
+  },
+  {
+   "id": "tx14",
+   "run": 0,
+   "type": "exception",
+   "text": "海鲜里就虾能吃。两个人三顿",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 570.7,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "fish"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice"
+   ],
+   "total": 51.65
+  },
+  {
+   "id": "tx15",
+   "run": 0,
+   "type": "exception",
+   "text": "两个人5天晚餐，预算80，海鲜里就鱼能吃，要低钠",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 611.4,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "shellfish"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": [
+     "低钠"
+    ]
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "chicken-broccoli-rice",
+    "teriyaki-salmon",
+    "bacon-mushroom-pasta",
+    "salmon-traybake"
+   ],
+   "total": 76.4
+  },
+  {
+   "id": "tx16",
+   "run": 0,
+   "type": "exception",
+   "text": "海鲜里就鱼能吃。两个人三顿",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 490.9,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "shellfish"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "chicken-broccoli-rice",
+    "teriyaki-salmon"
+   ],
+   "total": 44.7
+  },
+  {
+   "id": "tx17",
+   "run": 0,
+   "type": "exception",
+   "text": "两个人5天晚餐，预算80，红肉里就牛肉能吃，要低钠",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 581.8,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "lamb"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": [
+     "低钠"
+    ]
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice"
+   ],
+   "total": 73.05
+  },
+  {
+   "id": "tx18",
+   "run": 0,
+   "type": "exception",
+   "text": "红肉里就牛肉能吃。两个人三顿",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 496.1,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "lamb"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx19",
+   "run": 0,
+   "type": "exception",
+   "text": "两个人5天晚餐，预算80，红肉里就羊肉能吃，要低钠",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 644.1,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "beef"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": [
+     "低钠"
+    ]
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "chicken-broccoli-rice",
+    "teriyaki-salmon"
+   ],
+   "total": 71.55
+  },
+  {
+   "id": "tx20",
+   "run": 0,
+   "type": "exception",
+   "text": "红肉里就羊肉能吃。两个人三顿",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 532.6,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "beef"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx21",
+   "run": 0,
+   "type": "exception",
+   "text": "两个人5天晚餐，预算80，肉里就鸡肉能吃，要低钠",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 612.9,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "beef",
+     "lamb"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": [
+     "低钠"
+    ]
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "chicken-broccoli-rice",
+    "teriyaki-salmon"
+   ],
+   "total": 71.55
+  },
+  {
+   "id": "tx22",
+   "run": 0,
+   "type": "exception",
+   "text": "肉里就鸡肉能吃。两个人三顿",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 511.9,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "beef",
+     "lamb"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx23",
+   "run": 0,
+   "type": "exception",
+   "text": "两个人5天晚餐，预算80，肉里就牛肉能吃，要低钠",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 596.6,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "lamb",
+     "chicken"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": [
+     "低钠"
+    ]
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "teriyaki-salmon"
+   ],
+   "total": 69.55
+  },
+  {
+   "id": "tx24",
+   "run": 0,
+   "type": "exception",
+   "text": "肉里就牛肉能吃。两个人三顿",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 483.3,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "lamb",
+     "chicken"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx25",
+   "run": 0,
+   "type": "exception",
+   "text": "两个人5天晚餐，预算80，虾可以，其他海鲜不行，要低钠",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 558,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "fish"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": [
+     "低钠"
+    ]
+   },
+   "status": "ok",
+   "dishes": [
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice",
+    "korean-beef-bowl",
+    "nikujaga"
+   ],
+   "total": 71.15
+  },
+  {
+   "id": "tx26",
+   "run": 0,
+   "type": "exception",
+   "text": "虾可以，其他海鲜不行。两个人三顿",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 497.5,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "fish"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice"
+   ],
+   "total": 51.65
+  },
+  {
+   "id": "tx27",
+   "run": 0,
+   "type": "exception",
+   "text": "两个人5天晚餐，预算80，鱼可以，其他海鲜不行，要低钠",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 523,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "shellfish"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": [
+     "低钠"
+    ]
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "chicken-broccoli-rice",
+    "teriyaki-salmon",
+    "bacon-mushroom-pasta",
+    "salmon-traybake"
+   ],
+   "total": 76.4
+  },
+  {
+   "id": "tx28",
+   "run": 0,
+   "type": "exception",
+   "text": "鱼可以，其他海鲜不行。两个人三顿",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 501.3,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "shellfish"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "chicken-broccoli-rice",
+    "teriyaki-salmon"
+   ],
+   "total": 44.7
+  },
+  {
+   "id": "tx29",
+   "run": 0,
+   "type": "exception",
+   "text": "两个人5天晚餐，预算80，牛肉可以，其他红肉不行，要低钠",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 583.3,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "lamb"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": [
+     "低钠"
+    ]
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice"
+   ],
+   "total": 73.05
+  },
+  {
+   "id": "tx30",
+   "run": 0,
+   "type": "exception",
+   "text": "牛肉可以，其他红肉不行。两个人三顿",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 508.5,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "lamb"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx31",
+   "run": 0,
+   "type": "exception",
+   "text": "两个人5天晚餐，预算80，羊肉可以，其他红肉不行，要低钠",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 646.2,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "beef"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": [
+     "低钠"
+    ]
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "chicken-broccoli-rice",
+    "teriyaki-salmon"
+   ],
+   "total": 71.55
+  },
+  {
+   "id": "tx32",
+   "run": 0,
+   "type": "exception",
+   "text": "羊肉可以，其他红肉不行。两个人三顿",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 499.4,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "beef"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx33",
+   "run": 0,
+   "type": "exception",
+   "text": "两个人5天晚餐，预算80，鸡肉可以，其他肉不行，要低钠",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 581.6,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "beef",
+     "lamb"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": [
+     "低钠"
+    ]
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "chicken-broccoli-rice",
+    "teriyaki-salmon"
+   ],
+   "total": 71.55
+  },
+  {
+   "id": "tx34",
+   "run": 0,
+   "type": "exception",
+   "text": "鸡肉可以，其他肉不行。两个人三顿",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 548.9,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "beef",
+     "lamb"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx35",
+   "run": 0,
+   "type": "exception",
+   "text": "两个人5天晚餐，预算80，牛肉可以，其他肉不行，要低钠",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 625.3,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "lamb",
+     "chicken"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": [
+     "低钠"
+    ]
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "teriyaki-salmon"
+   ],
+   "total": 69.55
+  },
+  {
+   "id": "tx36",
+   "run": 0,
+   "type": "exception",
+   "text": "牛肉可以，其他肉不行。两个人三顿",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 528.1,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "lamb",
+     "chicken"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx37",
+   "run": 0,
+   "type": "exception",
+   "text": "2 people, 5 dinners, $80, prawns is ok but no other seafood, under 40 minutes",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 625.8,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": 40,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "fish"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice",
+    "korean-beef-bowl",
+    "nikujaga"
+   ],
+   "total": 71.15
+  },
+  {
+   "id": "tx38",
+   "run": 0,
+   "type": "exception",
+   "text": "prawns is ok but no other seafood. 3 dinners for 2",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 610.4,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "fish"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice"
+   ],
+   "total": 51.65
+  },
+  {
+   "id": "tx39",
+   "run": 0,
+   "type": "exception",
+   "text": "2 people, 5 dinners, $80, fish is ok but no other seafood, under 40 minutes",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 497.3,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": 40,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "shellfish"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "chicken-broccoli-rice",
+    "teriyaki-salmon",
+    "bacon-mushroom-pasta",
+    "salmon-traybake"
+   ],
+   "total": 76.4
+  },
+  {
+   "id": "tx40",
+   "run": 0,
+   "type": "exception",
+   "text": "fish is ok but no other seafood. 3 dinners for 2",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 465.1,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "shellfish"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "chicken-broccoli-rice",
+    "teriyaki-salmon"
+   ],
+   "total": 44.7
+  },
+  {
+   "id": "tx41",
+   "run": 0,
+   "type": "exception",
+   "text": "2 people, 5 dinners, $80, beef is ok but no other red meat, under 40 minutes",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 573.7,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": 40,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "lamb"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice"
+   ],
+   "total": 73.05
+  },
+  {
+   "id": "tx42",
+   "run": 0,
+   "type": "exception",
+   "text": "beef is ok but no other red meat. 3 dinners for 2",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 553.9,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "lamb"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx43",
+   "run": 0,
+   "type": "exception",
+   "text": "2 people, 5 dinners, $80, lamb is ok but no other red meat, under 40 minutes",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 552.3,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": 40,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "beef"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "chicken-broccoli-rice",
+    "teriyaki-salmon"
+   ],
+   "total": 71.55
+  },
+  {
+   "id": "tx44",
+   "run": 0,
+   "type": "exception",
+   "text": "lamb is ok but no other red meat. 3 dinners for 2",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 517.3,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "beef"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx45",
+   "run": 0,
+   "type": "exception",
+   "text": "2 people, 5 dinners, $80, chicken is ok but no other meat, under 40 minutes",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 593.9,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": 40,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "beef",
+     "lamb"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "chicken-broccoli-rice",
+    "teriyaki-salmon"
+   ],
+   "total": 71.55
+  },
+  {
+   "id": "tx46",
+   "run": 0,
+   "type": "exception",
+   "text": "chicken is ok but no other meat. 3 dinners for 2",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 512.2,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "beef",
+     "lamb"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx47",
+   "run": 0,
+   "type": "exception",
+   "text": "2 people, 5 dinners, $80, beef is ok but no other meat, under 40 minutes",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 458.6,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": 40,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "lamb",
+     "chicken"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "teriyaki-salmon"
+   ],
+   "total": 69.55
+  },
+  {
+   "id": "tx48",
+   "run": 0,
+   "type": "exception",
+   "text": "beef is ok but no other meat. 3 dinners for 2",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 545.8,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "lamb",
+     "chicken"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx49",
+   "run": 0,
+   "type": "exception",
+   "text": "2 people, 5 dinners, $80, all seafood is out apart from prawns, under 40 minutes",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 513.8,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": 40,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "fish"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice",
+    "korean-beef-bowl",
+    "nikujaga"
+   ],
+   "total": 71.15
+  },
+  {
+   "id": "tx50",
+   "run": 0,
+   "type": "exception",
+   "text": "all seafood is out apart from prawns. 3 dinners for 2",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 601.7,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "fish"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice"
+   ],
+   "total": 51.65
+  },
+  {
+   "id": "tx51",
+   "run": 0,
+   "type": "exception",
+   "text": "2 people, 5 dinners, $80, all seafood is out apart from fish, under 40 minutes",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 454.8,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": 40,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "shellfish"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "chicken-broccoli-rice",
+    "teriyaki-salmon",
+    "bacon-mushroom-pasta",
+    "salmon-traybake"
+   ],
+   "total": 76.4
+  },
+  {
+   "id": "tx52",
+   "run": 0,
+   "type": "exception",
+   "text": "all seafood is out apart from fish. 3 dinners for 2",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 597,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "shellfish"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "chicken-broccoli-rice",
+    "teriyaki-salmon"
+   ],
+   "total": 44.7
+  },
+  {
+   "id": "tx53",
+   "run": 0,
+   "type": "exception",
+   "text": "2 people, 5 dinners, $80, all red meat is out apart from beef, under 40 minutes",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 585.1,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": 40,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "lamb"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice"
+   ],
+   "total": 73.05
+  },
+  {
+   "id": "tx54",
+   "run": 0,
+   "type": "exception",
+   "text": "all red meat is out apart from beef. 3 dinners for 2",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 600.4,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "lamb"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx55",
+   "run": 0,
+   "type": "exception",
+   "text": "2 people, 5 dinners, $80, all red meat is out apart from lamb, under 40 minutes",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 509.6,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": 40,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "beef"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "chicken-broccoli-rice",
+    "teriyaki-salmon"
+   ],
+   "total": 71.55
+  },
+  {
+   "id": "tx56",
+   "run": 0,
+   "type": "exception",
+   "text": "all red meat is out apart from lamb. 3 dinners for 2",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 526.5,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "beef"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx57",
+   "run": 0,
+   "type": "exception",
+   "text": "2 people, 5 dinners, $80, all meat is out apart from chicken, under 40 minutes",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 482.4,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": 40,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "beef",
+     "lamb"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "chicken-broccoli-rice",
+    "teriyaki-salmon"
+   ],
+   "total": 71.55
+  },
+  {
+   "id": "tx58",
+   "run": 0,
+   "type": "exception",
+   "text": "all meat is out apart from chicken. 3 dinners for 2",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 577.8,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "beef",
+     "lamb"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx59",
+   "run": 0,
+   "type": "exception",
+   "text": "2 people, 5 dinners, $80, all meat is out apart from beef, under 40 minutes",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 460.5,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": 40,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "lamb",
+     "chicken"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "teriyaki-salmon"
+   ],
+   "total": 69.55
+  },
+  {
+   "id": "tx60",
+   "run": 0,
+   "type": "exception",
+   "text": "all meat is out apart from beef. 3 dinners for 2",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 590.2,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "lamb",
+     "chicken"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx61",
+   "run": 0,
+   "type": "exception",
+   "text": "2 people, 5 dinners, $80, skip the seafood unless it's prawns, under 40 minutes",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 606.4,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": 40,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "fish"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice",
+    "korean-beef-bowl",
+    "nikujaga"
+   ],
+   "total": 71.15
+  },
+  {
+   "id": "tx62",
+   "run": 0,
+   "type": "exception",
+   "text": "skip the seafood unless it's prawns. 3 dinners for 2",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 582.6,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "fish"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice"
+   ],
+   "total": 51.65
+  },
+  {
+   "id": "tx63",
+   "run": 0,
+   "type": "exception",
+   "text": "2 people, 5 dinners, $80, skip the seafood unless it's fish, under 40 minutes",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 388,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": 40,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "shellfish"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "chicken-broccoli-rice",
+    "teriyaki-salmon",
+    "bacon-mushroom-pasta",
+    "salmon-traybake"
+   ],
+   "total": 76.4
+  },
+  {
+   "id": "tx64",
+   "run": 0,
+   "type": "exception",
+   "text": "skip the seafood unless it's fish. 3 dinners for 2",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 582,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "shellfish"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "chicken-broccoli-rice",
+    "teriyaki-salmon"
+   ],
+   "total": 44.7
+  },
+  {
+   "id": "tx65",
+   "run": 0,
+   "type": "exception",
+   "text": "2 people, 5 dinners, $80, skip the red meat unless it's beef, under 40 minutes",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 527.8,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": 40,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "lamb"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice"
+   ],
+   "total": 73.05
+  },
+  {
+   "id": "tx66",
+   "run": 0,
+   "type": "exception",
+   "text": "skip the red meat unless it's beef. 3 dinners for 2",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 639.7,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "lamb"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx67",
+   "run": 0,
+   "type": "exception",
+   "text": "2 people, 5 dinners, $80, skip the red meat unless it's lamb, under 40 minutes",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 532.3,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": 40,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "beef"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "chicken-broccoli-rice",
+    "teriyaki-salmon"
+   ],
+   "total": 71.55
+  },
+  {
+   "id": "tx68",
+   "run": 0,
+   "type": "exception",
+   "text": "skip the red meat unless it's lamb. 3 dinners for 2",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 514.1,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "beef"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx69",
+   "run": 0,
+   "type": "exception",
+   "text": "2 people, 5 dinners, $80, skip the meat unless it's chicken, under 40 minutes",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 498.8,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": 40,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "beef",
+     "lamb"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "chicken-broccoli-rice",
+    "teriyaki-salmon"
+   ],
+   "total": 71.55
+  },
+  {
+   "id": "tx70",
+   "run": 0,
+   "type": "exception",
+   "text": "skip the meat unless it's chicken. 3 dinners for 2",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 483.4,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "beef",
+     "lamb"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx71",
+   "run": 0,
+   "type": "exception",
+   "text": "2 people, 5 dinners, $80, skip the meat unless it's beef, under 40 minutes",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 452.6,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": 40,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "lamb",
+     "chicken"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "teriyaki-salmon"
+   ],
+   "total": 69.55
+  },
+  {
+   "id": "tx72",
+   "run": 0,
+   "type": "exception",
+   "text": "skip the meat unless it's beef. 3 dinners for 2",
+   "pass": true,
+   "failed": [],
+   "detail": [],
+   "ms": 524.6,
+   "source": "model",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "lamb",
+     "chicken"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  }
+ ]
+}

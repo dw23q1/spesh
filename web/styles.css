@@ -315,3 +315,25 @@ ol.steps li { margin-bottom: 8px; }
 .tier.free { background: var(--surface); color: var(--text-muted); }
 .quota { display: flex; justify-content: space-between; width: 100%; margin-top: 8px; padding: 10px 12px; border: 0; border-radius: var(--o-radius-s); background: rgba(255, 255, 255, .14); color: inherit; font-size: 13px; font-weight: 700; }
 .quota span { color: var(--highlight); }
+
+/* 本周：一句话排菜 (docs/specs/plan-assistant.md) */
+.wk { display: grid; gap: 12px; padding: 12px var(--gutter) 24px; }
+.wk h4 { margin: 8px 0 0; font-size: 15px; }
+.wk .note { margin: 0; font-size: 13px; line-height: 1.5; }
+.wk-say { font-size: 15px; font-weight: 700; }
+.wk textarea { width: 100%; box-sizing: border-box; border: 1.5px solid var(--line); border-radius: var(--o-radius-m); padding: 12px; font: inherit; font-size: 16px; resize: vertical; background: var(--surface); color: var(--text); }
+.wk-row { display: flex; justify-content: space-between; align-items: center; min-height: var(--tap); font-size: 16px; }
+.wk-money input { width: 96px; min-height: var(--tap); box-sizing: border-box; margin-left: 6px; border: 1.5px solid var(--line); border-radius: var(--o-radius-s); padding: 0 10px; font: inherit; font-size: 16px; background: var(--surface); color: var(--text); }
+.wk-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.wk-chips .chip { min-height: var(--tap); }
+.wk-plan { display: grid; gap: 8px; }
+.wk-dish { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 52px; border: 0; border-bottom: 1px solid var(--line); background: none; padding: 8px 0; text-align: left; font-size: 16px; color: var(--text); }
+.wk-dish small { flex: none; color: var(--text-muted); font-size: 12px; }
+.wk .soon { margin: 0; }
+
+/* Language switch on 我的 and the welcome dialog (docs/specs/english.md) */
+.lang-switch { display: inline-flex; margin: 10px var(--gutter) 0; padding: 3px; border-radius: var(--radius-control); background: var(--surface-sunken); }
+.lang-switch button { min-height: 36px; padding: 0 16px; border: 0; border-radius: var(--radius-control); background: transparent; color: var(--text-muted); font-size: 14px; }
+.lang-switch button.on { background: var(--surface); color: var(--brand); font-weight: 700; box-shadow: 0 1px 4px rgba(0, 0, 0, .12); }
+.onboard .lang-switch { margin: 4px 0 8px; }
+.nowrap { white-space: nowrap; }

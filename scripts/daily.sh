@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run on Daniel's machine or VPS. Example crontab (server clock in Sydney time):
-#   0 7 * * 3   cd /path/to/supermarket-assistant && scripts/daily.sh fetch     # Wednesday: new Coles specials
-#   30 7 * * *  cd /path/to/supermarket-assistant && scripts/daily.sh           # every day: rebuild the feed
+#   0 7 * * 3   cd /path/to/spesh && scripts/daily.sh fetch     # Wednesday: new Coles specials
+#   30 7 * * *  cd /path/to/spesh && scripts/daily.sh           # every day: rebuild the feed
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
