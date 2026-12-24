@@ -98,7 +98,7 @@ export function normalizeRequest(raw) {
       || partly.some((p) => avoidFrom([p?.group], list(p?.allowed)).includes(a))),
     diet: DIETS.includes(r.diet) ? r.diet : null,
     cuisine: PLAN_CUISINES.includes(r.cuisine) ? r.cuisine : null,
-    unsupported: [...unknown.map((x) => `排除 ${x}`), ...list(r.unsupported)].map((s) => s.trim().slice(0, 40)).filter(Boolean).slice(0, 5),
+    unsupported: [...unknown.map((x) => `exclude:${x}`), ...list(r.unsupported)].map((s) => s.trim().slice(0, 40)).filter(Boolean).slice(0, 5),
   };
 }
 
