@@ -14,6 +14,7 @@ web/（无构建步骤的静态网页）→ 下载 today.json，筛选/喜好/�
 - `pipeline/sources.py`：读任何抓取工具的 CSV/JSON，格式以 [docs/DATA_FORMAT.md](docs/DATA_FORMAT.md) 为准。
 - `pipeline/fetch_specials.py`：可选的 Apify 抓取，需要 `APIFY_TOKEN`。
 - `web/js/logic.js`：纯函数（筛选、排序、采购清单、分享编码），所有可测逻辑放这里；`web/js/app.js` 只管界面。
+- `web/js/i18n.js`：中英文（[docs/specs/english.md](docs/specs/english.md)）。界面文字一律写成 `tr("中文")`，同时在 `EN` 字典里加英文；菜谱的英文步骤写在 `recipes_library.json` 的 `stepsEn`，调料英文在 `pipeline/pantry_en.json`。漏了测试会失败。正式名「慧吃 / Spesh」只在 `BRANDS` 里改。
 - 只有 Python 标准库和浏览器原生 JS，没有第三方运行时依赖。加依赖前先在 PR 里说明理由。
 
 ## 命令
@@ -31,7 +32,7 @@ python3 scripts/build_demo.py     # 单文件 demo → dist/demo.html
 2. **先有 SPEC 再写代码**：功能类改动先按 [docs/specs/TEMPLATE.md](docs/specs/TEMPLATE.md) 写一份 `docs/specs/<功能名>.md`，验收标准写清楚。PR 描述里链接 SPEC，逐条对照验收标准。
 3. **小 PR**：一个 PR 只做一件事，尽量控制在几百行以内。
 4. **测试**：改逻辑必须加或改测试。关键逻辑（真打折、蛋白质/价格计算、采购清单合并、以后的订阅权限）的测试用例以 Daniel 用中文写的规则为准，不要为了让测试通过而改测试的预期。
-5. **预览**：每个 PR 会自动发布到 `https://dw23q1.github.io/supermarket-assistant/pr-preview/pr-<编号>/`，Daniel 用手机验收。网页里的路径必须是相对路径（`data/today.json`，不是 `/data/today.json`），否则预览打不开。
+5. **预览**：每个 PR 会自动发布到 `https://dw23q1.github.io/spesh/pr-preview/pr-<编号>/`，Daniel 用手机验收。网页里的路径必须是相对路径（`data/today.json`，不是 `/data/today.json`），否则预览打不开。
 6. **密钥只放 GitHub Secrets**（例如 `APIFY_TOKEN`），不写进代码、提交、PR 描述或聊天。`.env` 已在 `.gitignore`。
 7. **数据诚实**：示例数据（`pipeline/sample/`）是演示价格，界面上必须标明；营养值是估算，上线前要用 AFCD 原始数据核对。不要编造价格或营养数据。
 8. 不抓 Coles 的登录或购物车接口；只给商品链接。

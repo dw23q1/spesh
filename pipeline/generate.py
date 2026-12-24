@@ -111,7 +111,7 @@ def build_products(products, ingredients, history):
                 continue
             deal = assess_deal(p, unit_kg, history.get(str(p["id"]), []))
             chosen[key] = {
-                "id": str(p["id"]), "ingredient": key, "zh": ing["zh"], "name": p["name"],
+                "id": str(p["id"]), "ingredient": key, "zh": ing["zh"], "en": ing["en"], "name": p["name"],
                 "brand": p.get("brand"), "size": p.get("size"), "packG": grams,
                 "price": p["price"], "wasPrice": p.get("wasPrice"),
                 "unitPriceKg": unit_kg, "isOnSpecial": bool(p.get("isOnSpecial")),
@@ -129,7 +129,7 @@ def usual_portion_cost(product: dict, grams: float) -> float:
     return usual * grams / 1000
 
 
-def build_recipe(tpl, chosen, ingredients, stock=None):
+def build_recipe(tpl, chosen, ingredients, stock=None, pantry_en=None):
     lines = []
     for item in tpl["ingredients"]:
         prod = chosen.get(item["key"])
@@ -151,7 +151,8 @@ def build_recipe(tpl, chosen, ingredients, stock=None):
         "id": tpl["id"], "zh": tpl["zh"], "en": tpl["en"], "emoji": tpl.get("emoji", "🍽️"),
         "minutes": tpl["minutes"], "activeMinutes": tpl["activeMinutes"], "cuisine": tpl["cuisine"], "courses": list(tpl["courses"]),
         "ingredients": lines, "pantry": tpl.get("pantry", []),
-        "steps": tpl["steps"],
+        "pantryEn": [(pantry_en or {}).get(x, x) for x in tpl.get("pantry", [])],
+        "steps": tpl["steps"], "stepsEn": tpl.get("stepsEn", tpl["steps"]),
         "proteinPerServing": round(protein, 1), "kcalPerServing": round(kcal),
         "vegServesPerServing": round(veg_g / VEG_SERVE_G, 1),
         "costPerServing": round(cost, 2), "usualCostPerServing": round(usual, 2),
@@ -200,6 +201,20 @@ def check_tags(library, tags) -> None:
             raise ValueError(f"{tpl['id']}: activeMinutes must be between 1 and minutes")
 
 
+def check_english(library, ingredients, tags, pantry_en) -> None:
+    """The English version needs every recipe, step, ingredient, pantry item and tag translated."""
+    missing = [k for k, v in ingredients.items() if not k.startswith("_") and not v.get("en")]
+    missing += [f"tag {t['id']}" for group in ("cuisines", "courses") for t in tags[group] if not t.get("en")]
+    for tpl in library:
+        if not tpl.get("en"):
+            missing.append(f"{tpl['id']}: en")
+        if len(tpl.get("stepsEn", [])) != len(tpl["steps"]):
+            missing.append(f"{tpl['id']}: stepsEn must have one line per step")
+        missing += [f"{tpl['id']}: pantry {x}" for x in tpl.get("pantry", []) if x not in pantry_en]
+    if missing:
+        raise ValueError("missing English: " + "; ".join(missing))
+
+
 def deal_level(lines, real) -> int:
     """0 no real deal, 1 at least one real deal, 2 every main ingredient, 3 every ingredient."""
     if lines and all(real(l) for l in lines):
@@ -220,11 +235,13 @@ def update_history(history: dict, chosen: dict, today: str) -> dict:
     return history
 
 
-def generate(products_path: Path, history_path: Path, store: str):
+def generate(products_path: Path, history_path: Path, store: str, store_en: str = ""):
     ingredients = load_json(PIPE / "ingredients.json")
     library = load_json(PIPE / "recipes_library.json")["recipes"]
     tags = load_json(PIPE / "tags.json")
     check_tags(library, tags)
+    pantry_en = load_json(PIPE / "pantry_en.json")
+    check_english(library, ingredients, tags, pantry_en)
     stock = load_json(STOCK) if STOCK.exists() else None
     products, info = load_products(products_path)
     history = load_json(history_path)["history"] if history_path.exists() else {}
@@ -232,7 +249,7 @@ def generate(products_path: Path, history_path: Path, store: str):
     chosen = build_products(products, ingredients, history)
     recipes, skipped = [], []
     for tpl in library:
-        r, missing = build_recipe(tpl, chosen, ingredients, stock)
+        r, missing = build_recipe(tpl, chosen, ingredients, stock, pantry_en)
         if r:
             recipes.append(r)
         else:
@@ -241,7 +258,9 @@ def generate(products_path: Path, history_path: Path, store: str):
 
     feed = {
         "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "store": store or info["store"] or "Coles", "isSample": info["is_sample"],
+        "store": store or info["store"] or "Coles",
+        "storeEn": (store_en if store else "") or info["store"] or "Coles",
+        "isSample": info["is_sample"],
         "rejectedRows": len(info["rejected"]),
         "products": {p["id"]: p for p in chosen.values()},
         "tags": {"cuisines": tags["cuisines"], "courses": tags["courses"]},
@@ -257,11 +276,13 @@ def main():
     ap.add_argument("--out", type=Path, default=ROOT / "web" / "data" / "today.json")
     ap.add_argument("--store", default="Coles 悉尼 CBD（邮编 2000）",
                     help="label shown in the app; pass an empty string to use the store named in the file")
+    ap.add_argument("--store-en", default="Coles Sydney CBD (2000)",
+                    help="English store label, used with --store")
     ap.add_argument("--update-history", action="store_true",
                     help="append today's unit prices to the history file")
     args = ap.parse_args()
 
-    feed, history, chosen = generate(args.products, args.history, args.store)
+    feed, history, chosen = generate(args.products, args.history, args.store, args.store_en)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(feed, ensure_ascii=False, indent=1), encoding="utf-8")
     if args.update_history:

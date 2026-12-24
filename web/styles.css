@@ -330,3 +330,10 @@ ol.steps li { margin-bottom: 8px; }
 .wk-dish { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 52px; border: 0; border-bottom: 1px solid var(--line); background: none; padding: 8px 0; text-align: left; font-size: 16px; color: var(--text); }
 .wk-dish small { flex: none; color: var(--text-muted); font-size: 12px; }
 .wk .soon { margin: 0; }
+
+/* Language switch on 我的 and the welcome dialog (docs/specs/english.md) */
+.lang-switch { display: inline-flex; margin: 10px var(--gutter) 0; padding: 3px; border-radius: var(--radius-control); background: var(--surface-sunken); }
+.lang-switch button { min-height: 36px; padding: 0 16px; border: 0; border-radius: var(--radius-control); background: transparent; color: var(--text-muted); font-size: 14px; }
+.lang-switch button.on { background: var(--surface); color: var(--brand); font-weight: 700; box-shadow: 0 1px 4px rgba(0, 0, 0, .12); }
+.onboard .lang-switch { margin: 4px 0 8px; }
+.nowrap { white-space: nowrap; }

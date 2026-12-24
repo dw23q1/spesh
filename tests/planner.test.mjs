@@ -80,7 +80,7 @@ test("例外由代码计算; 直接点名的忌口不能被例外取消", () => 
 
 test("模型输出不可信: 乱填的值被丢掉，不会变成方案", () => {
   const r = normalizeRequest({ people: "four", dinners: -2, budget: "80", avoid: ["pork", "unicorn"], diet: "keto", unsupported: "x", price: 0 });
-  assert.deepEqual(r, { ...EMPTY_REQUEST, budget: 80, avoid: ["pork"], unsupported: ["排除 unicorn"] });
+  assert.deepEqual(r, { ...EMPTY_REQUEST, budget: 80, avoid: ["pork"], unsupported: ["exclude:unicorn"] });
   for (const junk of [null, [], "x", 3]) assert.deepEqual(normalizeRequest(junk), { ...EMPTY_REQUEST });
   assert.deepEqual(readJson('Total: {$5}\n```json\n{"people": 2}\n```'), { people: 2 });
   assert.throws(() => readJson("sorry"));

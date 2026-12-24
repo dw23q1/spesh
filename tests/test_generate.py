@@ -147,3 +147,23 @@ def test_veg_serves_count_only_the_vegetable_group():
     assert tuna["vegServesPerServing"] == 2.5
     assert ING["chickpeas_can"].get("group") is None  # legumes count as protein only
     assert all("vegServesPerServing" in r for r in feed["recipes"])
+
+
+def test_feed_has_english_for_every_recipe():
+    feed, _, _ = g.generate(ROOT / "pipeline/sample/coles_specials_sample.json",
+                            ROOT / "pipeline/sample/price_history_sample.json", "Coles 悉尼 CBD", "Coles Sydney CBD")
+    assert feed["storeEn"] == "Coles Sydney CBD"
+    for r in feed["recipes"]:
+        assert len(r["stepsEn"]) == len(r["steps"]) and len(r["pantryEn"]) == len(r["pantry"])
+    assert all(p["en"] for p in feed["products"].values())
+
+
+def test_missing_english_is_an_error():
+    library = [{"id": "x", "zh": "菜", "en": "", "steps": ["a"], "stepsEn": [], "pantry": ["盐"]}]
+    tags = {"cuisines": [{"id": "c", "zh": "中"}], "courses": []}
+    import pytest
+    with pytest.raises(ValueError) as e:
+        g.check_english(library, {"rice": {"zh": "米"}}, tags, {})
+    msg = str(e.value)
+    for part in ("rice", "tag c", "x: en", "stepsEn", "pantry 盐"):
+        assert part in msg

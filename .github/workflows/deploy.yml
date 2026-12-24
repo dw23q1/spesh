@@ -1,4 +1,4 @@
-# Publishes main to https://dw23q1.github.io/supermarket-assistant/
+# Publishes main to https://dw23q1.github.io/spesh/
 # Keeps the pr-preview/ folder so open PR previews survive.
 name: Deploy main
 

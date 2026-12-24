@@ -2,6 +2,7 @@
  "_note": "Nutrition values are per 100 g (or 100 ml) as purchased, rounded estimates in the range published by the Australian Food Composition Database (AFCD, FSANZ). Replace with exact AFCD rows before launch. 'match' keywords map a Coles product name to this ingredient; 'exclude' rejects false matches. 'group': 'veg' marks the Australian Dietary Guidelines vegetable group (1 serve = 75 g); potato and sweet potato count, canned legumes count as protein only.",
  "chicken_breast": {
   "zh": "鸡胸肉",
+  "en": "Chicken breast",
   "protein": 23,
   "kcal": 110,
   "match": [
@@ -18,6 +19,7 @@
  },
  "chicken_thigh": {
   "zh": "鸡腿肉",
+  "en": "Chicken thigh",
   "protein": 19,
   "kcal": 150,
   "match": [
@@ -31,6 +33,7 @@
  },
  "beef_mince": {
   "zh": "牛肉末",
+  "en": "Beef mince",
   "protein": 19,
   "kcal": 210,
   "match": [
@@ -41,6 +44,7 @@
  },
  "beef_strips": {
   "zh": "牛肉条",
+  "en": "Beef stir-fry strips",
   "protein": 21,
   "kcal": 150,
   "match": [
@@ -54,6 +58,7 @@
  },
  "lamb_strips": {
   "zh": "羊肉片",
+  "en": "Lamb strips",
   "protein": 20,
   "kcal": 180,
   "match": [
@@ -66,6 +71,7 @@
  },
  "pork_mince": {
   "zh": "猪肉末",
+  "en": "Pork mince",
   "protein": 18,
   "kcal": 220,
   "match": [
@@ -77,6 +83,7 @@
  },
  "bacon": {
   "zh": "培根",
+  "en": "Bacon",
   "protein": 16,
   "kcal": 250,
   "match": [
@@ -88,6 +95,7 @@
  },
  "salmon": {
   "zh": "三文鱼柳",
+  "en": "Salmon fillet",
   "protein": 20,
   "kcal": 200,
   "match": [
@@ -101,6 +109,7 @@
  },
  "prawns": {
   "zh": "生虾仁",
+  "en": "Raw prawns",
   "protein": 18,
   "kcal": 85,
   "match": [
@@ -114,6 +123,7 @@
  },
  "tuna_can": {
   "zh": "金枪鱼罐头",
+  "en": "Canned tuna",
   "protein": 25,
   "kcal": 120,
   "match": [
@@ -125,6 +135,7 @@
  },
  "eggs": {
   "zh": "鸡蛋",
+  "en": "Eggs",
   "protein": 12.5,
   "kcal": 140,
   "match": [
@@ -138,6 +149,7 @@
  },
  "tofu": {
   "zh": "老豆腐",
+  "en": "Firm tofu",
   "protein": 13,
   "kcal": 120,
   "match": [
@@ -148,6 +160,7 @@
  },
  "chickpeas_can": {
   "zh": "鹰嘴豆罐头",
+  "en": "Canned chickpeas",
   "protein": 7,
   "kcal": 120,
   "match": [
@@ -160,6 +173,7 @@
  },
  "lentils_can": {
   "zh": "扁豆罐头",
+  "en": "Canned lentils",
   "protein": 7,
   "kcal": 100,
   "match": [
@@ -170,6 +184,7 @@
  },
  "greek_yoghurt": {
   "zh": "希腊酸奶",
+  "en": "Greek yoghurt",
   "protein": 9,
   "kcal": 100,
   "match": [
@@ -181,6 +196,7 @@
  },
  "milk": {
   "zh": "牛奶",
+  "en": "Milk",
   "protein": 3.4,
   "kcal": 65,
   "match": [
@@ -192,6 +208,7 @@
  },
  "cheese": {
   "zh": "芝士碎",
+  "en": "Grated cheese",
   "protein": 25,
   "kcal": 400,
   "match": [
@@ -204,6 +221,7 @@
  },
  "rice": {
   "zh": "大米",
+  "en": "Rice",
   "protein": 7,
   "kcal": 355,
   "match": [
@@ -219,6 +237,7 @@
  },
  "pasta": {
   "zh": "意面",
+  "en": "Pasta",
   "protein": 12.5,
   "kcal": 355,
   "match": [
@@ -233,6 +252,7 @@
  },
  "noodles": {
   "zh": "福建面（鲜面）",
+  "en": "Hokkien noodles (fresh)",
   "protein": 5.5,
   "kcal": 165,
   "match": [
@@ -245,6 +265,7 @@
  },
  "oats": {
   "zh": "燕麦",
+  "en": "Rolled oats",
   "protein": 12,
   "kcal": 380,
   "match": [
@@ -256,6 +277,7 @@
  },
  "broccoli": {
   "zh": "西兰花",
+  "en": "Broccoli",
   "protein": 4,
   "kcal": 35,
   "match": [
@@ -269,6 +291,7 @@
  },
  "spinach": {
   "zh": "菠菜",
+  "en": "Spinach",
   "protein": 2.5,
   "kcal": 25,
   "match": [
@@ -281,6 +304,7 @@
  },
  "capsicum": {
   "zh": "彩椒",
+  "en": "Capsicum",
   "protein": 1,
   "kcal": 30,
   "match": [
@@ -293,6 +317,7 @@
  },
  "zucchini": {
   "zh": "西葫芦",
+  "en": "Zucchini",
   "protein": 1.5,
   "kcal": 20,
   "match": [
@@ -304,6 +329,7 @@
  },
  "green_beans": {
   "zh": "四季豆",
+  "en": "Green beans",
   "protein": 2,
   "kcal": 30,
   "match": [
@@ -317,6 +343,7 @@
  },
  "mushrooms": {
   "zh": "蘑菇",
+  "en": "Mushrooms",
   "protein": 3,
   "kcal": 25,
   "match": [
@@ -328,6 +355,7 @@
  },
  "carrot": {
   "zh": "胡萝卜",
+  "en": "Carrot",
   "protein": 1,
   "kcal": 35,
   "match": [
@@ -339,6 +367,7 @@
  },
  "potato": {
   "zh": "土豆",
+  "en": "Potato",
   "protein": 2,
   "kcal": 75,
   "match": [
@@ -355,6 +384,7 @@
  },
  "sweet_potato": {
   "zh": "红薯",
+  "en": "Sweet potato",
   "protein": 1.6,
   "kcal": 80,
   "match": [
@@ -368,6 +398,7 @@
  },
  "tomato_can": {
   "zh": "番茄罐头",
+  "en": "Canned tomatoes",
   "protein": 1,
   "kcal": 25,
   "match": [
@@ -380,6 +411,7 @@
  },
  "tomato": {
   "zh": "番茄",
+  "en": "Tomato",
   "protein": 1,
   "kcal": 20,
   "match": [
@@ -397,6 +429,7 @@
  },
  "frozen_peas": {
   "zh": "冷冻青豆",
+  "en": "Frozen peas",
   "protein": 5,
   "kcal": 70,
   "match": [
@@ -409,6 +442,7 @@
  },
  "banana": {
   "zh": "香蕉",
+  "en": "Banana",
   "protein": 1.2,
   "kcal": 90,
   "match": [
