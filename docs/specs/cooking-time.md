@@ -1,35 +1,35 @@
-# SPEC：菜单的预计做饭时间（几道菜一起做）
+# Spec: estimated cooking time for a menu (several dishes at once)
 
-## 1. 为什么要做
-选了几道菜以后，用户想知道今晚一共要花多久。直接把每道菜的时间加起来会高估，因为炖、煮、烤的时候可以同时准备别的菜。
+## 1. Why
+After choosing a few dishes, users want to know how long tonight's cooking will take in total. Adding up the time for each dish gives too high a number, because you can prepare another dish while one simmers, boils or bakes.
 
-## 3. 做什么
-- 每道菜有两个时间：总时间 `minutes` 和动手时间 `activeMinutes`（切、炒、拌）。两者之差是等待时间（炖、煮、烤、焖）。
-- 底部的菜单条和清单页显示「预计做饭 X 分钟」；清单页再写出比一道一道做省了多少分钟。
-- 菜品卡上的时间后面加「（动手 X）」，前提是这道菜有等待时间。
+## 3. In scope
+- Each dish has two times: total time `minutes` and hands-on time `activeMinutes` (chopping, stir-frying, mixing). The difference is waiting time (simmering, boiling, baking, braising).
+- The menu bar at the bottom and the List page show "About X min of cooking". The List page also shows how many minutes this saves compared with cooking one dish at a time.
+- Dish cards add "(X hands-on)" after the time if the dish has waiting time.
 
-## 4. 不做什么
-- 不考虑灶眼和烤箱数量，也不算共用食材一起切省下的时间。
-- 人数增加时不改变时间。
+## 4. Out of scope
+- The number of burners or ovens, and time saved by chopping shared ingredients together.
+- Times do not change with the number of people.
 
-## 5. 规则和计算
-一个人做饭，动手的事一次只能做一件，等待的时候可以去做别的菜。所以：
+## 5. Rules and calculations
+One person cooks and can do only one hands-on task at a time, but can work on another dish while waiting. So:
 
-预计总时间 = max（所有菜的动手时间之和，最长那道菜的总时间）
+Estimated total time = max(sum of hands-on time for all dishes, total time of the longest dish)
 
-| 情况 | 输入 | 期望结果 |
+| Case | Input | Expected result |
 |---|---|---|
-| 一道菜 | 炖菜 35 分钟（动手 15） | 35 |
-| 炖菜 + 意面 | 35/15 + 20/10 | 35（一道一道做要 55，省 20） |
-| 两道炒菜 | 20/15 + 20/15 | 30（一道一道做要 40，省 10） |
-| 同一道菜两次 | 炖菜 ×2 | 35 |
+| One dish | Stew, 35 min (15 hands-on) | 35 |
+| Stew + pasta | 35/15 + 20/10 | 35 (55 one at a time, saves 20) |
+| Two stir-fries | 20/15 + 20/15 | 30 (40 one at a time, saves 10) |
+| Same dish twice | Stew ×2 | 35 |
 
-16 道菜的动手时间是 Claude 按做法步骤估算的，写在 `pipeline/recipes_library.json` 的 `activeMinutes` 里，Daniel 可以直接改。
+Claude estimated the hands-on time for the 16 dishes from their cooking steps. The values are in `activeMinutes` in `pipeline/recipes_library.json`, and Daniel can change them directly.
 
-## 7. 验收标准
-- [ ] 加两道菜后，底部黑色条显示「约 X 分钟」。
-- [ ] 清单页显示「预计做饭 X 分钟」和省下的分钟数。
-- [ ] 卡片上有等待时间的菜写着「（动手 X）」。
+## 7. Acceptance criteria
+- [ ] After adding two dishes, the black bar at the bottom shows "about X min".
+- [ ] The List page shows "About X min of cooking" and the minutes saved.
+- [ ] Cards for dishes with waiting time show "(X hands-on)".
 
-## 9. 待定问题
-- 是否要考虑灶眼数量（比如两道炒菜只有一个锅）。
+## 9. Open questions
+- Should we consider the number of burners (for example, two stir-fries but only one wok)?

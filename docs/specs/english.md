@@ -1,66 +1,66 @@
-# SPEC：英文版 + 正式中英文名
+# Spec: English version + official Chinese and English names
 
-## 1. 为什么要做
-目标用户在悉尼，很多人不读中文（本地情侣、留学生的室友、家里不会中文的另一半）。现在整个 App 只有中文，分享给 TA 时对方可能看不懂。Daniel 要求做英文版，并定一个正式的中文名和英文名，替换「超市助手」这个工作名。
+## 1. Why
+The target users are in Sydney, and many of them do not read Chinese (local couples, international students' housemates, partners who don't know Chinese). The whole app is only in Chinese, so someone who receives a shared menu may not understand it. Daniel asked for an English version and for official Chinese and English names to replace the working title, "Supermarket Assistant".
 
-## 2. 用户故事
-- 作为不读中文的用户，我打开链接就看到英文界面、英文菜名和英文做法。
-- 作为情侣中会中文的一方，我用中文，TA 用英文，分享的菜单两边都能看懂。
-- 作为中文用户，我手机是英文系统也能一键切回中文。
+## 2. User stories
+- As someone who does not read Chinese, I open the link and see the interface, dish names and methods in English.
+- As the Chinese speaker in a couple, I use Chinese and my partner uses English, and we can both read a shared menu.
+- As a Chinese speaker whose phone is set to English, I can switch back to Chinese in one tap.
 
-## 3. 做什么（范围）
-- **正式名字**：中文「慧吃」（智慧的慧，读音像“会吃”），英文「Spesh」（澳洲口语 “on spesh” = 在打特价）。集中写在 `web/js/i18n.js` 的 `BRAND`，以后改名只改一处。
-- **语言选择**：
-  1. 网址带 `?lang=en` 或 `?lang=zh` 时用它，并记住（方便预览和分享）。
-  2. 否则用上次手动选的语言（存在手机本地 `sa.v1.lang`）。
-  3. 都没有时看手机系统语言：中文（zh-*）→ 中文，其他 → 英文。
-- **切换入口**：「我的」页顶部「中文 / English」；首次欢迎弹窗里也有。切换后页面重新加载。
-- **全部界面文字**有英文：首页、筛选、菜卡、详情、做饭步骤、评价、清单、采购清单、本周、我的、会员弹窗、分享文字、提示。
-- **数据**有英文：菜名（已有）、做法步骤、家里常备调料、食材名、菜系/类型标签、门店名。由 `pipeline/generate.py` 写进 `today.json`（`stepsEn`、`pantryEn`、商品 `en`、标签 `en`、`storeEn`）。
-- 日期按语言显示（中文「12月19日」，英文「19 December」）。
-- 分享出去的链接保留对方自己的语言：不把 `lang` 写进分享链接。
+## 3. In scope
+- **Official names:** 慧吃 (Huì Chī) in Chinese, which combines the character for "wise" with "eat" and sounds like "knows how to eat"; Spesh in English (from the Australian "on spesh", meaning on special). Both are set in one place, `BRANDS` in `web/js/i18n.js`, so a future rename is a single change.
+- **Choosing the language:**
+  1. If the URL has `?lang=en` or `?lang=zh`, use it and remember it (handy for previews and sharing).
+  2. Otherwise use the language last chosen by hand (stored on the phone in `sa.v1.lang`).
+  3. If there is neither, follow the phone's language: Chinese (zh-*) → Chinese, anything else → English.
+- **Where to switch:** a Chinese / English control at the top of the Me page and in the first-launch welcome dialog. The page reloads after switching.
+- **All interface text** has English: home page, filters, dish cards, details, cooking steps, ratings, list, shopping list, This week, Me, membership dialogs, sharing text and messages.
+- **Data** has English: dish names (already done), method steps, pantry items, ingredient names, cuisine and course tags, and the store name. `pipeline/generate.py` writes them to `today.json` (`stepsEn`, `pantryEn`, `en` for products, `en` for tags, `storeEn`).
+- Dates follow the language (for example, "19 December" in English).
+- Shared links keep the other person's own language: `lang` is not written into the link.
 
-## 4. 不做什么
-- 不做第三种语言。
-- 不翻译 Coles 商品原名（本来就是英文）。
-- 不机器翻译：所有英文由人工写在字典里，缺了测试会失败。
-- 不改价格、排序、营养计算和会员规则。
-- 仓库改名由 Daniel 在 GitHub 设置里做（`supermarket-assistant` → `spesh`），网址变成 `https://dw23q1.github.io/spesh/`。网页里全是相对路径，代码不用改；文档和注释里的网址已更新。GitHub 不会把旧的 Pages 网址跳转到新网址。
+## 4. Out of scope
+- A third language.
+- Translating Coles product names (they are already in English).
+- Machine translation: all English is written by hand in the dictionary, and tests fail if anything is missing.
+- Changes to prices, ranking, nutrition calculations or membership rules.
+- Renaming the repository: Daniel does this in the GitHub settings (`supermarket-assistant` → `spesh`), and the URL becomes `https://dw23q1.github.io/spesh/`. All paths in the web app are relative, so the code does not change; URLs in docs and comments are already updated. GitHub does not redirect the old Pages URL to the new one.
 
-## 5. 规则和计算
+## 5. Rules and calculations
 
-| 情况 | 输入 | 期望结果 |
+| Case | Input | Expected result |
 |---|---|---|
-| 网址参数优先 | `?lang=en`，本地存的是 zh | 英文，并把 en 存下来 |
-| 本地记忆 | 无参数，本地存 zh，系统英文 | 中文 |
-| 系统中文 | 无参数无记忆，`navigator.language = zh-CN` | 中文 |
-| 系统其他语言 | 无参数无记忆，`en-AU` / `ko-KR` | 英文 |
-| 无效参数 | `?lang=fr` | 忽略，按下一条规则 |
-| 带变量的句子 | `tr("已加入 {n} 道菜", {n: 3})`，英文 | `Added 3 dishes` |
-| 单复数 | 同上，`n = 1` | `Added 1 dish` |
-| 中文原样 | 中文模式下 `tr(key, vars)` | 只替换变量，不查字典 |
-| 字典缺词 | 英文模式下 key 不在字典 | 显示中文原文（不报错），但测试会失败 |
+| URL parameter comes first | `?lang=en`, zh saved on the phone | English, and en is saved |
+| Saved choice | No parameter, zh saved, system in English | Chinese |
+| System in Chinese | No parameter or saved choice, `navigator.language = zh-CN` | Chinese |
+| System in another language | No parameter or saved choice, `en-AU` / `ko-KR` | English |
+| Invalid parameter | `?lang=fr` | Ignored; the next rule applies |
+| Sentence with a variable | The "added n dishes" key with `{n: 3}`, in English | `Added 3 dishes` |
+| Singular and plural | Same, with `n = 1` | `Added 1 dish` |
+| Chinese stays as written | `tr(key, vars)` in Chinese mode | Only replaces variables; does not use the dictionary |
+| Missing from the dictionary | Key not in the dictionary, in English mode | Shows the Chinese text (no error), but the tests fail |
 
-测试保证：`app.js` 里除了注释和 `tr("…")` 之外不再出现中文；每个 `tr("…")` 的 key、筛选标签、营养名都在英文字典里；每道菜都有和中文步数一样多的英文步骤；每种食材、调料、标签都有英文名。
+The tests make sure that `app.js` contains no Chinese outside comments and `tr("…")`; that every `tr("…")` key, filter label and nutrient name is in the English dictionary; that every dish has as many English steps as Chinese ones; and that every ingredient, pantry item and tag has an English name.
 
-## 6. 界面
-- 布局不变。英文一般比中文长，按钮和标签用短词（例如「特价优先」→ “Deals”，「无特价」→ “Healthy”）。
-- 「我的」页标题下方一行：语言 `中文 | English`（分段按钮，和首页特价切换同款）。
-- 欢迎弹窗标题：中文「欢迎来到慧吃」，英文 “Welcome to Spesh”。
-- 浏览器标题：「慧吃 · 今天吃什么」/ “Spesh · What's for dinner”。
+## 6. Interface
+- The layout does not change. English is usually longer than Chinese, so buttons and labels use short words (such as "Deals" and "Healthy").
+- One row under the title on Me: a Chinese | English language control (segmented buttons in the same style as the deal switch on the home page).
+- Welcome dialog title: "Welcome to Spesh" (the Chinese version uses the Chinese name).
+- Browser title: "Spesh · What's for dinner" (with a matching Chinese version).
 
-## 7. 验收标准（Daniel 在手机预览里逐条检查）
-- [ ] 预览网址加 `?lang=en`：首页、筛选、菜卡全部是英文，菜名是英文。
-- [ ] 点开一道菜：食材、家里常备、做法、营养说明都是英文。
-- [ ] 点「Start cooking」：每一步是英文，最后评价弹窗是英文。
-- [ ] 加几道菜到清单：采购清单、真打折说明、总价说明是英文。
-- [ ] 「Me」页能切回中文，切换后整页变中文，再打开还是中文。
-- [ ] 中文模式下所有文字和以前一样，只是名字从「超市助手」变成「慧吃」。
-- [ ] 390px 宽度下英文没有挤出按钮或换行难看。
+## 7. Acceptance criteria (Daniel checks each one in the phone preview)
+- [ ] With `?lang=en` added to the preview URL, the home page, filters and dish cards are all in English, including dish names.
+- [ ] On a dish's page, the ingredients, pantry items, method and nutrition notes are in English.
+- [ ] After tapping "Start cooking", every step and the final rating dialog are in English.
+- [ ] After adding a few dishes, the shopping list, real-deal notes and total are in English.
+- [ ] Me can switch back to Chinese. The whole page changes and is still in Chinese when reopened.
+- [ ] In Chinese mode all text is the same as before, except that the working title is replaced by the new Chinese name.
+- [ ] At 390px, English text does not push buttons out of place or wrap badly.
 
-## 8. 数据和隐私
-语言选择只存在手机本地（`sa.v1.lang`），不上传。
+## 8. Data and privacy
+The language choice is stored only on the phone (`sa.v1.lang`) and is not uploaded.
 
-## 9. 待定问题
-- 名字：Daniel 2026-12-19 确认「慧吃 / Spesh」（选了智慧的慧）。商标和域名还没查官方库，正式上线前要在 IP Australia（ATMOSS）和域名注册处查一次。
-- 正在审核的 PR 9–14 里新加的中文文字，合并后再补英文（测试会提示漏了哪些）。
+## 9. Open questions
+- Name: Daniel confirmed 慧吃 / Spesh on 2026-12-19 (choosing the character for "wise"). Trade marks and domains have not been checked in the official databases yet; check IP Australia (ATMOSS) and domain registries before the official launch.
+- New Chinese text in PRs 9–14, which are still under review, will get English after they are merged (the tests show what is missing).

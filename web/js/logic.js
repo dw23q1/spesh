@@ -16,7 +16,7 @@ const LIKE_BOOST = 25;
 const FAV_BOOST = 15;
 const STAR_WEIGHT = 4; // (stars - 3) * weight, so 5 stars = +8, 1 star = -8
 
-/** Saved filters from older versions: drop the protein tiers and the old deal levels (strictness 0-3 all become 特价优先). */
+/** Saved filters from older versions: drop the protein tiers and the old deal levels (strictness 0-3 all become Deals). */
 export function normalizeFilters(saved = {}) {
   const f = { ...DEFAULT_FILTERS, ...saved };
   delete f.minProtein;

@@ -1,39 +1,39 @@
-# SPEC：特价二选一 + 新增菜品
+# Spec: two deal modes + new dishes
 
-## 为什么
-Daniel（2026-12-09）：「上边那个直接换成特价优先和无特价」，并且要「多增加一些菜品」。三档打折（有特价 / 主料特价 / 全特价）会把菜藏起来，用户看到的菜少；菜系条里韩餐、日餐、越南菜、泰餐也没有菜。
+## Why
+Daniel (2026-12-09) asked to replace the control at the top with just two options, Deals and Healthy, and to add more dishes. The three deal levels (some specials / main ingredient on special / everything on special) hide dishes, so users see fewer of them. The cuisine bar also has no Korean, Japanese, Vietnamese or Thai dishes.
 
-## 做什么
-- 打折三档换成两个选项：**特价优先**（默认）/ **无特价**。
-- 两个选项都**显示全部菜**，只改排序：
-  - 特价优先：按每天的统一分数排（省钱比例 + 主料真打折 + 蛋白质密度），卡片显示「省 $X」和划线原价。
-  - 无特价：不看特价，按「每 100 千卡的蛋白质」排；卡片不显示「省 $X」和划线原价，价格照常显示。
-  - 「蛋白质优先」打开时仍然按蛋白质克数排，上面两种只用来打平手。
-- 手机里存过旧档位（strictness 0–3）的用户，读出来都变成「特价优先」。
-- 新增 12 道菜，只用现有 34 种食材，调料不计价：
-  - 韩餐：韩式烤牛肉饭、韩式辣炒鸡腿、韩式蒸蛋（配菜）
-  - 日餐：亲子丼、照烧三文鱼饭、土豆炖牛肉（配菜）
-  - 越南菜：香茅鸡饭、番茄豆腐（配菜）
-  - 泰餐：罗勒猪肉饭、虾仁炒饭
-  - 印度菜：番茄鸡肉咖喱
-  - 中餐：蒜蓉西兰花（配菜）
-- 菜系条每个标签后面显示当前条件下有几道菜。
-- 标题跟着排序变：「省得多的排前面」/「按健康程度排」/「蛋白质从高到低」。
+## In scope
+- Replace the three deal levels with two options: **Deals** (default) and **Healthy**.
+- Both options **show every dish** and only change the order:
+  - Deals: ranked by the shared daily score (share saved + main ingredient is a real deal + protein density). Cards show "Save $X" and the crossed-out usual price.
+  - Healthy: ignores specials and ranks by protein per 100 kcal. Cards do not show "Save $X" or the crossed-out price; the price is still shown.
+  - When Protein is on, dishes are still ranked by grams of protein, and the two modes above only break ties.
+- If a phone has an old level saved (strictness 0–3), it is read as Deals.
+- Add 12 dishes that use only the existing 34 ingredients; seasonings are not priced:
+  - Korean: Korean-style beef rice bowl, Korean spicy chicken stir-fry, Korean steamed egg (side)
+  - Japanese: Oyakodon, Teriyaki salmon rice, Nikujaga (side)
+  - Vietnamese: Vietnamese lemongrass chicken rice, Vietnamese tofu in tomato sauce (side)
+  - Thai: Thai basil pork rice, Thai prawn fried rice
+  - Indian: Indian-style tomato chicken curry
+  - Chinese: Garlic broccoli (side)
+- Each cuisine in the bar shows how many dishes match the current filters.
+- The heading follows the order: "Biggest savings first" / "Healthiest first" / "Highest protein first".
 
-## 不做什么
-- 不改真打折规则、成本、营养计算。
-- 新菜暂时没有照片（只显示 emoji），需要 Daniel 挑免费图或以后用 AI 生图；描述词已写进 `pipeline/image_prompts.json`。
-- 新菜的营养值同样是估算。
+## Out of scope
+- No change to the real-deal rule, costs or nutrition calculations.
+- The new dishes have no photos yet (only an emoji). Daniel needs to choose free photos, or AI can generate them later; the prompts are already in `pipeline/image_prompts.json`.
+- Nutrition values for the new dishes are also estimates.
 
-## 验收标准
-| 场景 | 操作 | 期望 |
+## Acceptance criteria
+| Scenario | Action | Expected |
 |---|---|---|
-| 两个选项 | 看首页筛选 | 只有「特价优先」「无特价」，和两个开关排在一行 |
-| 不藏菜 | 切到任一选项 | 都是 28 道菜（示例数据里有没打折的菜，比如韩式蒸蛋，也会显示） |
-| 特价优先 | 默认 | 按每日分数从高到低 |
-| 无特价 | 点「无特价」 | 按每 100 千卡蛋白质从高到低，卡片没有「省 $X」和划线价 |
-| 老用户 | 手机里存的是 strictness 2 | 打开后是「特价优先」 |
-| 新菜系 | 点「韩餐」 | 3 道韩餐 |
+| Two options | Look at the home page filters | Only Deals and Healthy, on one line with the two switches |
+| No hidden dishes | Switch to either option | 28 dishes both times (dishes without a discount in the sample data, such as Korean steamed egg, are also shown) |
+| Deals | Default | Daily score, highest first |
+| Healthy | Tap Healthy | Protein per 100 kcal, highest first; cards have no "Save $X" or crossed-out price |
+| Existing user | Phone has strictness 2 saved | Opens on Deals |
+| New cuisine | Tap Korean | 3 Korean dishes |
 
-- [ ] `npm test`、`python3 scripts/check_feed.py` 通过
-- [ ] 390px 宽度下筛选一行放得下
+- [ ] `npm test` and `python3 scripts/check_feed.py` pass
+- [ ] The filters fit on one line at 390px

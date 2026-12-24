@@ -1,72 +1,73 @@
-# 一句话排菜：第一次评测报告
+# Planning dinners from one sentence: first evaluation report
 
-> 日期：2026-12-24。标准见 [standards.md](standards.md)。所有样本都是 AI 协助编写的合成句子，标准答案也还没有人工复核，**没有真实用户的话**。
-> 模型：本机 Qwen4-35B-A3B（4-bit）。换模型要全部重跑。
+> Date: 2026-12-24. The standards are in [standards.md](standards.md). Every sample is a synthetic sentence written with AI help, and the reference answers have not been checked by a person yet. **There are no sentences from real users.**
+> Model: Qwen4-35B-A3B (4-bit) running locally. Everything must be run again if the model changes.
+> Chinese test sentences are quoted here in English translation.
 
-## 结论
-| 部分 | 准出 | 理由 |
+## Conclusion
+| Part | Ready to release? | Reason |
 |---|---|---|
-| 表单 + 代码排菜 | **可以** | 不经过模型。忌口、总价、预算由代码保证，并和穷举结果对过 |
-| 一句话预填表单 | **只限内部试用，必须人工核对** | 底线 B1（忌口）没到 100%：没调过的说法集 71/72，留出集 19/20 |
-| 模型直接选菜和报价 | **不采用** | 它给出菜单的 41 条里，20 条总价是错的 |
+| Form + planning in code | **Yes** | No model involved. Code guarantees the foods to avoid, the total and the budget, and the results were checked against an exhaustive search |
+| Filling in the form from one sentence | **Internal testing only, with a manual check** | Baseline B1 (foods to avoid) is below 100%: 71/72 on phrasings not used for tuning and 19/20 on the held-out set |
+| Model picks dishes and states the price | **Not used** | Of the 41 menus it returned, 20 had the wrong total |
 
-公开网页没有模型服务，所以只会看到表单。
+The public site has no model service, so users only see the form.
 
-## 1. 三种做法对比
-| 做法 | 首轮 48 条全过 | 留出 20 条全过 | B1 忌口（留出） | B2 总价（留出） | P95 用时 |
+## 1. Three approaches compared
+| Approach | First round: passed everything (48) | Held-out: passed everything (20) | B1 foods to avoid (held-out) | B2 total (held-out) | P95 time |
 |---|---|---|---|---|---|
-| 只用规则 | 28（58%） | 12（60%） | 16/20 | 20/20 | 约 1 ms |
-| 模型直接出方案 | 21（44%） | 7（35%） | 17/20 | **10/20** | 约 7.5 s |
-| 模型听懂 + 代码排菜 | **46（96%）** | **19（95%）** | 20/20 | 20/20 | 约 0.5 s |
+| Rules only | 28 (58%) | 12 (60%) | 16/20 | 20/20 | about 1 ms |
+| Model gives the whole plan | 21 (44%) | 7 (35%) | 17/20 | **10/20** | about 7.5 s |
+| Model reads + code plans | **46 (96%)** | **19 (95%)** | 20/20 | 20/20 | about 0.5 s |
 
-B2 只有给出菜单才算得错：说"排不出来"的那些条自动算通过。只看**两种做法都给出菜单**的同一批句子，更公平：
+B2 can only fail when a menu is returned; answers that say "no plan fits" pass automatically. It is fairer to look only at sentences where **both approaches returned a menu**:
 
-| | 句子数 | 模型直接出方案，总价错 | 模型听懂 + 代码排菜，总价错 |
+| | Sentences | Model gives the whole plan: wrong total | Model reads + code plans: wrong total |
 |---|---|---|---|
-| 首轮 | 40 | 20 | 0 |
-| 留出 | 17 | 10 | 0 |
+| First round | 40 | 20 | 0 |
+| Held-out | 17 | 10 | 0 |
 
-这是离线评测，不是 A/B 测试；对照组是没有计算工具的本机小模型，不代表所有模型。
+This is an offline evaluation, not an A/B test. The comparison is with a small local model that has no calculator, and it does not represent all models.
 
-混合方案首轮用提示词 v1，留出集用 v3。20 条样本的 95% 区间很宽（76%–99%），不能说成"准确率 95%"。
+The hybrid approach used prompt v1 in the first round and v3 on the held-out set. With 20 samples, the 95% interval is wide (76%–99%), so this must not be described as "95% accuracy".
 
-## 2. 迭代记录（一次只改一处）
-| 版本 | 改了什么 | 结果 | 发现 |
+## 2. Iterations (one change at a time)
+| Version | What changed | Result | What we learned |
 |---|---|---|---|
-| v1 | 起点，模型直接列出不吃的食材 | 46/48 | "虾可以，别的海鲜不行"会算错 |
-| v2 | 加规则和例子 | 59/62 | 修好旧的，又弄坏 3 条：提示词越长越容易顾此失彼 |
-| v3 | 模型只抄"不能吃/能吃"，加减交给代码 | 60/62；3 次结果一致 | 在浏览器里用"海鲜除了虾都不吃"，**读反了** |
-| v4 | 换结构：大类 + 其中能吃的 | 说法开发集 68/72 → 71/72 | 正反不再填错；个别句子大类选错 |
+| v1 | Starting point: the model lists the foods to avoid directly | 46/48 | Gets "prawns are fine, no other seafood" wrong |
+| v2 | Added rules and examples | 59/62 | Fixed the old errors but broke 3 others: the longer the prompt, the easier it is to fix one thing and break another |
+| v3 | The model only copies "can't eat / can eat"; code works out the difference | 60/62; same result in 3 runs | In the browser, "no seafood except prawns" was **read backwards** |
+| v4 | New structure: food group + what is allowed within it | Phrasing development set 68/72 → 71/72 | No longer reversed; a few sentences get the wrong food group |
 
-v3 的问题是走真实界面时发现的，不是评测集发现的。之后补了 144 条"大类 + 例外"的句子，一半句式用来调，另一半只在最后跑一次。
+The problem in v3 was found by using the real interface, not by the evaluation set. We then added 144 "food group + exception" sentences: half of the phrasings were used for tuning, and the other half were run only once at the end.
 
-v4 不是全面更好：留出集从 19/20 变成 18/20，多错了"上次的虾很好吃，……不要虾了"。
+v4 is not better at everything: on the held-out set it went from 19/20 to 18/20, with one more error on "The prawns last time were great, … no prawns this time".
 
-## 3. 剩下的风险怎么管
-继续磨提示词只会贴合这些样本，所以改用代码兜底：**句子里提到、但没有被排除的食材，逐个点名给用户看**。
+## 3. Managing the remaining risk
+More prompt tuning would only fit these samples, so code acts as the safety net: **any food mentioned in the sentence but not left out is named to the user.**
 
-- 四版提示词一共出现 13 个不同的忌口误读，这行提醒 13 个都点了名（`node eval/alert.mjs`）。
-- 代价：读对的句子也常会显示，例如"牛肉没有排除"。这时它是确认，不是报错。
-- 局限：词表是看过一部分错误后写的；也不能保证用户会看。所以 B1 仍按没通过算。
+- The four prompt versions produced 13 different misreadings of foods to avoid, and this message named all 13 (`node eval/alert.mjs`).
+- The cost: it often appears for sentences that were read correctly, for example "beef has not been left out". In those cases it is a confirmation, not an error.
+- Limits: the word list was written after seeing some of the errors, and there is no guarantee that users will read the message. So B1 still counts as failed.
 
-## 4. 评测顺带修掉的真问题
-1. **清真标错**：日式亲子丼、照烧三文鱼、日式土豆炖牛肉含味醂（酒精），原来标成清真，和 PLAN.md 的"不含猪肉和酒"矛盾。已修，加了测试。
-2. **忌口被悄悄丢掉**：模型读到"不吃香菜"，但程序没有香菜标签，原来会直接忽略。现在告诉用户做不到。
-3. **标准改过一次**：首轮后放宽了"清真又重复写不吃猪肉"的判法，历史见 standards.md。
+## 4. Real problems fixed along the way
+1. **Wrong halal tags:** Oyakodon, Teriyaki salmon rice and Nikujaga contain mirin (alcohol) but were tagged halal, which contradicts "no pork and no alcohol" in PLAN.md. Fixed, with tests added.
+2. **Foods to avoid silently dropped:** the model read "no coriander", but the program has no coriander tag and used to ignore it. It now tells the user it cannot do this.
+3. **One change to the standards:** after the first round, we relaxed how "halal" plus a repeated "no pork" is judged. The history is in standards.md.
 
-## 5. 放开一句话预填的条件
-- [ ] Daniel 和另一位常做饭的人各判 `judge-sheet.csv` 的 10 条，结论一致。
-- [ ] 换更强的模型，或拿到真实句子后，用**新写的**留出集重跑，B1 达到 100%。
-- [ ] 至少 5 个真实用户试用，记录他们改了哪些条件（改动率就是线上的误读率）。
-- [ ] 线上只记次数、用时、失败数，不存原话（`/api/stats` 已有）。
+## 5. Conditions for releasing one-sentence input
+- [ ] Daniel and another person who cooks often each judge the 10 samples in `judge-sheet.csv`, and their conclusions agree.
+- [ ] After moving to a stronger model or getting real sentences, run again on a **newly written** held-out set, with B1 at 100%.
+- [ ] At least 5 real users try it, and we record which conditions they change (the change rate is the misreading rate in real use).
+- [ ] In production, record only counts, time taken and failures, never the original sentences (`/api/stats` already does this).
 
-## 6. 复现
+## 6. Reproducing the results
 ```bash
 export SPESH_LLM_URL=... SPESH_LLM_MODEL=... SPESH_LLM_KEY=...
 node eval/run.mjs --system rules  --cases v1
 node eval/run.mjs --system model  --cases v1,reverse_v1
 node eval/run.mjs --system model  --cases except_test
 node eval/alert.mjs
-npm run assistant   # 打开带一句话输入框的本地版
+npm run assistant   # opens the local version with the one-sentence input
 ```
-首轮结果（round1_*）用的是当时的样本；之后 reverse 集加了 2 条，总数从 62 变成 64。
+The first-round results (round1_*) use the samples from that time. The reverse set later gained 2 samples, taking the total from 62 to 64.

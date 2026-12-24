@@ -1,114 +1,114 @@
-# SPEC：饮食日志 + 本周营养缺口
+# Spec: meal log + weekly nutrition gaps
 
-> 状态：v3，已实现（PR #4）。
+> Status: v3, implemented (PR #4).
 >
-> Daniel 已定：第一次启动选性别 + 填体重；日志、和上周对比、按缺口排一周备菜都是**会员功能**；营养缺口要影响首页排序，分免费版和会员版两种。
+> Decided by Daniel: on first launch, users choose their sex and enter their weight; the log, the comparison with last week and planning a week of meals around nutrition gaps are all **member features**; nutrition gaps affect the home page order, with separate free and member versions.
 
-## 1. 为什么要做
-Daniel（2026-12-11）：「根据用户吃过的上一餐，计算还缺少什么营养」，做成日志放在「我的」里，和「收藏」并列，让用户**直观感受到自己在这个 App 里变得更健康**。
+## 1. Why
+Daniel (2026-12-11) asked us to work out which nutrients are still missing, based on what the user last ate. This becomes a log under Me, next to Saved dishes, so users can **see for themselves that they are getting healthier with this app**.
 
-现在做完一道菜只记了 `cooked` 次数，没有日期，也没有累计营养，用户看不到“坚持下来的结果”。
+At the moment, finishing a dish only adds to a `cooked` count, with no date and no running nutrition total, so users cannot see the result of sticking with it.
 
-## 2. 用户故事
-- 作为独居上班族，我想看到这周吃了几顿自己做的饭、蛋白质和蔬菜够不够，这样我知道下一顿该补什么。
-- 作为情侣中做饭的一方，我想一键记下“今晚吃了这道”，不用自己算营养。
-- 作为家庭主妇，我想看到这周的饭比上周更均衡，有成就感，愿意继续用。
+## 2. User stories
+- As an office worker living alone, I want to see how many meals I cooked this week and whether I had enough protein and vegetables, so that I know what to add to the next meal.
+- As the one who cooks in a couple, I want to log "we ate this tonight" in one tap, without working out the nutrition myself.
+- As a home cook for a family, I want to see that this week's meals are more balanced than last week's, so that I feel a sense of achievement and keep using the app.
 
-## 3. 做什么（范围）
-- **第一次启动**问两件事（一屏，可改）：性别（女 / 男）、体重（kg，可跳过）。存在本地，「我的」里能改。填资料不会开始试用。这改掉了 MVP 原来“没有 onboarding”的规则。
-- 「我的」页从上到下三栏（Daniel 2026-12-11 定）：**会员状态**（由会员 PR 提供）→ **我的收藏**（免费，横向滑动）→ **烹饪记录**（会员；原名“日志”）。
-- **会员和免费**：
-  - 记录：所有人做完菜都会**在本地记下**（免费用户也记，只是看不到）。这样用户一开会员，马上看到自己过去几周的数据，而不是从零开始。
-  - 查看日志、本周进度、和上周对比、补缺推荐：会员。免费用户点「日志」看到一张模糊的预览卡：“你这周已经记了 3 顿，开通会员看看缺什么”。
-  - 首页排序：免费版 = 现在的排序；会员版 = 现在的排序 + 按本周缺口加分（见第 5 节）。
-  - 30 天免费试用**只在用户点「免费试用」时开始**（Daniel 2026-12-11 定），不在首次填资料时开始。
-  - 所有会员判断只走 `logic.js` 的 `isMember()`。付费墙、支付入口由「做免费版和会员版」那条线另做，接上后只改这一个函数。现在会员状态存本地（第一次启动时间 + 30 天，或 `paid: true`），只是演示用。
-  - 烹饪记录的预览卡按钮暂时是「免费试用 30 天」（点了直接开始试用），等付费墙做好后改成打开付费墙。
-- **什么算“吃过”**：
-  - 烹饪模式做完点「完成」→ 评分弹窗里自动记一条（可撤销）。
-  - 菜品详情页加「我吃过这道」按钮，没走烹饪模式也能记（例如别人做的）。
-  - 每条记录记“我吃的份数”，默认 1 份，可改 0.5 / 1 / 1.5 / 2。营养按**一个人**算，不按做了几人份算。
-  - 日志里每条可删除。
-- **日志页内容**（本周 = 周三到下周二，跟 Coles 特价周和「本周」页一致，按手机本地时间）：
-  1. 顶部一句总结：「本周在家做了 X 顿 · 平均每顿蛋白质 Y 克 · 蔬菜 Z 份」。
-  2. 三个进度条（每顿平均 vs 每顿参考量，见第 5 节）：蛋白质、蔬菜、能量（能量只显示数字，不显示“不足/超标”）。
-  3. 「下一顿建议」：找出本周最缺的一项，用一句话说出来，并给 2 道今天的推荐菜（从 today.json 里挑最能补这项的）。
-  4. 按天列出吃过的菜（菜名、份数、蛋白质、蔬菜份数），可删。
-  5. 和上周比：「蔬菜比上周多 1.2 份/顿」这类一句话（上周有记录才显示）。
-- 管道（generate.py）给每道菜多算一个字段 `vegServesPerServing`（每份含几份蔬菜），食材表加 `group: "veg"` 标记。
+## 3. In scope
+- **First launch** asks two things (one screen, editable later): sex (Female / Male) and weight (kg, can be skipped). They are stored on the phone and can be changed under Me. Filling them in does not start a trial. This changes the MVP's original "no onboarding" rule.
+- The Me page has three sections from top to bottom (decided by Daniel, 2026-12-11): **membership status** (from the membership PR) → **Saved dishes** (free, scrolls sideways) → **Cooking log** (members; originally called "Log").
+- **Members and free users:**
+  - Logging: every finished dish is **logged on the phone** for everyone (free users too; they just cannot see it). A new member therefore sees their past few weeks straight away instead of starting from zero.
+  - Members can see the log, this week's progress, the comparison with last week and suggestions to fill gaps. Free users who tap the log see a blurred preview card: "You've logged 3 meals this week. Become a member to see what's missing."
+  - Home page order: free = the current order; members = the current order + points for this week's gap (see section 5).
+  - The 30-day free trial **starts only when the user taps "Try free"** (decided by Daniel, 2026-12-11), not when they first enter their details.
+  - Every membership check goes through `isMember()` in `logic.js`. The paywall and payment screens belong to the separate free and member versions work; once connected, only this function changes. For now, membership status is stored on the phone (first launch time + 30 days, or `paid: true`) and is for demonstration only.
+  - For now, the button on the Cooking log preview card is "Try free for 30 days" (tapping it starts the trial directly). It will open the paywall once that is ready.
+- **What counts as "eaten":**
+  - Tapping Done at the end of cooking mode → the rating dialog logs the dish automatically (can be undone).
+  - The dish detail page gains an "I ate this" button, so users can log a dish without cooking mode (for example, when someone else cooked).
+  - Each entry records "Serves I ate": 1 by default, or 0.5 / 1 / 1.5 / 2. Nutrition is for **one person**, not for the number of serves cooked.
+  - Every entry in the log can be deleted.
+- **What the log page shows** (this week = Wednesday to the following Tuesday in the phone's local time, matching the Coles specials week and the This week tab):
+  1. A one-line summary at the top: "Cooked X meals at home this week · Y g protein per meal on average · Z serves of veg".
+  2. Three progress bars (average per meal vs reference per meal, see section 5): protein, vegetables and energy (energy only shows the number, never "too low" or "too high").
+  3. "Next meal" suggestion: names this week's biggest gap in one sentence and recommends 2 of today's dishes (those in today.json that fill it best).
+  4. Dishes eaten, by day (name, serves, protein, serves of vegetables); entries can be deleted.
+  5. Comparison with last week: one sentence such as "Vegetables: 1.2 more serves per meal than last week" (only if last week has entries).
+- The pipeline (generate.py) adds one field to each dish, `vegServesPerServing` (serves of vegetables per serve), and the ingredient table marks vegetables with `group: "veg"`.
 
-## 4. 不做什么
-- **不算全天摄入**：App 只知道用户在这里做的饭，不知道早餐、外卖、零食。所以只和「一顿饭的参考量」比，不说“你今天蛋白质不够”。文案要写明“只统计在这里记录的饭”。
-- 不做纤维、铁、钙、钠等微量营养：现在的食材表只有蛋白质和能量（估算值），**没有可靠数据就不显示**。等食材表换成 AFCD 原始数据后再加（另开 SPEC）。
-- 不做减肥/热量缺口建议、不做体重记录（容易误导，也不是我们的定位）。
-- 不上传服务器，不做账号同步。
-- 不改「本周备菜」（week plan）本身，也不在这个 PR 里实现「超过 4 道菜算一周」的规则（见 9，放到一周备菜的 SPEC 里）。
+## 4. Out of scope
+- **Whole-day intake:** the app only knows about meals cooked here, not breakfast, takeaway or snacks. So we only compare with a reference for one meal and never say "you haven't had enough protein today". The text must say that it only counts meals logged here.
+- Fibre, iron, calcium, sodium and other micronutrients: the ingredient table only has (estimated) protein and energy. **If the data is not reliable, we do not show it.** These can be added in a separate spec once the table uses the original AFCD data.
+- Weight loss or calorie deficit advice, and weight tracking (easily misleading, and not what the app is for).
+- Uploading to a server or syncing accounts.
+- The weekly meal plan itself. The "more than 4 dishes counts as a week" rule is not in this PR either (see section 9; it belongs in the weekly plan spec).
 
-## 5. 规则和计算
+## 5. Rules and calculations
 
-### 参考值（来源：澳洲 NHMRC《Nutrient Reference Values》与《Australian Dietary Guidelines》，eatforhealth.gov.au）
-| 项目 | 每日参考 | 每顿参考（= 每日 ÷ 3） | 来源 |
+### Reference values (sources: Australian NHMRC Nutrient Reference Values and Australian Dietary Guidelines, eatforhealth.gov.au)
+| Item | Daily reference | Per-meal reference (= daily ÷ 3) | Source |
 |---|---|---|---|
-| 蛋白质 | 填了体重：女 0.75 g/kg、男 0.84 g/kg；没填：女 46 g / 男 64 g（19–70 岁 RDI） | 每日 ÷ 3，例：70 kg 男 = 58.8 g/天 = 19.6 g/顿 | NRV Protein |
-| 蔬菜 | 女 5 份 / 男 6 份（19–50 岁），1 份 ≈ 75 g | 女 1.7 份 / 男 2 份 | ADG standard serves |
-| 能量 | 因人而异，不设目标 | 只显示数字 | — |
+| Protein | With weight: women 0.75 g/kg, men 0.84 g/kg. Without: women 46 g / men 64 g (RDI, ages 19–70) | Daily ÷ 3, e.g. 70 kg man = 58.8 g/day = 19.6 g/meal | NRV Protein |
+| Vegetables | Women 5 serves / men 6 serves (ages 19–50); 1 serve ≈ 75 g | Women 1.7 serves / men 2 serves | ADG standard serves |
+| Energy | Varies by person; no target | Number only | — |
 
-- 不问年龄，所以 70 岁以上用户的蛋白质参考会偏低（官方是女 0.94 / 男 1.07 g/kg），界面小字说明。
-- 体重不影响蔬菜参考。
-- “每顿 = 每日 ÷ 3”是我们的简化假设，界面上写明。晚饭通常吃得多，所以这个参考是偏宽松的下限。
-- 蔬菜每日份数（5/6）上线前再按 eatforhealth 的 Recommended number of serves 表核对一遍；NHMRC 在 2026 年正在修订 NRV，有新版就跟着改。
-- 土豆、红薯算蔬菜（ADG 把它们算在蔬菜组）；豆类罐头（鹰嘴豆、扁豆）只算蛋白质，不重复算蔬菜。
+- We do not ask for age, so the protein reference is too low for people over 70 (officially 0.94 g/kg for women and 1.07 for men). Small print in the interface explains this.
+- Weight does not affect the vegetable reference.
+- "Per meal = daily ÷ 3" is our own simplification, and the interface says so. People usually eat more at dinner, so this reference is a fairly lenient minimum.
+- Before launch, check the daily vegetable serves (5/6) again against the "Recommended number of serves" table on eatforhealth. The NHMRC is revising the NRVs in 2026; follow the new version when it is out.
+- Potato and sweet potato count as vegetables (the ADG puts them in the vegetable group). Canned legumes (chickpeas, lentils) count only as protein, not as vegetables too.
 
-### 计算
-- 一条记录的营养 = 菜的每份值 × 我吃的份数。
-- 每顿平均 = 本周所有记录的总和 ÷ 记录条数（顿数）。
-- 进度 = 每顿平均 ÷ 每顿参考；≥100% 显示“达标”，70–99% “接近”，<70% “偏少”。
-- 最缺的一项 = 进度最低的那项（只在蛋白质、蔬菜里选）；两项都达标就说“本周很均衡 👍”。
-- **首页排序（会员版）**：最缺那项进度 < 100% 时，每道菜加分 = min(1, 该菜每份含量 ÷ 每顿参考) × 10（特价优先，现有分数约 7–60）；无特价模式下 × 2（健康分约 4–11）。大约是各自分数跨度的五分之一。两项都达标或本周没有记录就不加分。首页顶部一行说明：“本周蔬菜偏少，蔬菜多的菜排前面了”。
-- 补缺推荐 = 今天的菜里，按“最缺那项的每份含量”从高到低取前 2 道（遵守清真/不喜欢等现有筛选）。
+### Calculations
+- Nutrition for one entry = the dish's value per serve × serves I ate.
+- Average per meal = total of this week's entries ÷ number of entries (meals).
+- Progress = average per meal ÷ reference per meal. ≥100% shows "on target", 70–99% "close" and <70% "low".
+- Biggest gap = the item with the lowest progress (protein or vegetables only). If both are on target, show "Nicely balanced this week 👍".
+- **Home page order (members):** when progress on the biggest gap is < 100%, each dish gains min(1, amount per serve ÷ per-meal reference) × 10 points (in Deals mode, where current scores are about 7–60), or × 2 in Healthy mode (health scores are about 4–11). This is about one fifth of each score range. No points are added if both items are on target or there are no entries this week. One line at the top of the home page explains: "Low on vegetables this week, so dishes rich in vegetables come first".
+- Suggestions to fill the gap = the top 2 of today's dishes by amount per serve of the biggest gap (respecting existing filters such as halal and disliked dishes).
 
-| 情况 | 输入 | 期望结果 |
+| Case | Input | Expected result |
 |---|---|---|
-| 正常 | 女性；本周记 2 顿：金枪鱼番茄意面 1 份（蛋白 37.5 g，蔬菜 190 g = 2.5 份）+ 另一道蛋白 12 g、蔬菜 0.5 份 | 每顿平均蛋白 24.8 g（达标），蔬菜 1.5 份（90%，接近）；最缺 = 蔬菜 |
-| 份数 | 同一道菜记 0.5 份 | 营养按一半算 |
-| 跨周 | 周二 23:00 记一条，周三 08:00 打开 | 这条算上周，本周为空 |
-| 空 | 本周没有记录 | 显示空状态：“做完一道菜点「完成」，就会记在这里” |
-| 全达标 | 两项进度都 ≥100% | “本周很均衡 👍”，不给补缺推荐 |
-| 删除 | 删掉一条 | 所有平均值立刻重算 |
-| 体重 | 男 80 kg | 每顿蛋白质参考 = 80 × 0.84 ÷ 3 = 22.4 g |
-| 没填体重 | 女 | 每顿蛋白质参考 = 46 ÷ 3 = 15.3 g |
-| 首页加分 | 会员，本周蔬菜进度 60%，某菜每份 2 份蔬菜，参考 1.7 份 | 加 10 分（封顶） |
-| 免费用户 | 同上 | 不加分，排序和现在一样 |
-| 菜已下架 | 日志里的菜不在今天的 today.json 里 | 照常显示（记录里存了当时的营养值快照） |
+| Normal | Woman; 2 meals logged this week: 1 serve of Tuna tomato pasta (37.5 g protein, 190 g vegetables = 2.5 serves) + another dish with 12 g protein and 0.5 serves of vegetables | Average per meal: 24.8 g protein (on target), 1.5 serves of vegetables (90%, close); biggest gap = vegetables |
+| Serves | 0.5 serves of the same dish | Nutrition is halved |
+| Across weeks | Logged Tuesday 23:00, opened Wednesday 08:00 | The entry belongs to last week; this week is empty |
+| Empty | No entries this week | Empty state: "Tap Done after cooking a dish and it will show up here" |
+| All on target | Both items ≥100% | "Nicely balanced this week 👍", with no suggestions |
+| Delete | Delete one entry | All averages update immediately |
+| Weight | Man, 80 kg | Protein reference per meal = 80 × 0.84 ÷ 3 = 22.4 g |
+| No weight | Woman | Protein reference per meal = 46 ÷ 3 = 15.3 g |
+| Home page points | Member, vegetable progress 60%, dish has 2 serves of vegetables per serve, reference 1.7 serves | Adds 10 points (the maximum) |
+| Free user | Same as above | No points; same order as now |
+| Dish no longer available | A logged dish is not in today's today.json | Still shown (each entry stores a snapshot of its nutrition values) |
 
-## 6. 界面
-- 「我的」页：会员状态卡 → 我的收藏（横滑卡片）→ 烹饪记录。首页顶部的“本周蔬菜偏少”说明点进来直接滚到烹饪记录。
-- 日志页从上到下：总结一句 → 三个进度条 → 「下一顿建议」卡片（2 道菜，可直接加入清单）→ 按天的列表 → 和上周比。
-- 进度条颜色：达标用绿色、接近用橙色、偏少用番茄红（沿用 tokens.css）。
-- 进度条上方一行小字「按 女 · 62 kg 计算 · 修改」。
-- 评分弹窗底部加一行小字「已记入烹饪记录 · 撤销」。
-- 动画不在本 SPEC 里做，沿用另一个 PR 的过渡效果。
+## 6. Interface
+- Me page: membership card → Saved dishes (cards that scroll sideways) → Cooking log. Tapping the "Low on vegetables this week" line on the home page scrolls straight to the Cooking log.
+- Log page from top to bottom: one-line summary → three progress bars → "Next meal" card (2 dishes that can be added straight to the list) → entries by day → comparison with last week.
+- Progress bar colours: green for on target, orange for close, tomato red for low (from tokens.css).
+- One line of small text above the bars: "Based on Female · 62 kg · Edit".
+- One line of small text at the bottom of the rating dialog: "Added to your cooking log · Undo".
+- Animation is not part of this spec; it uses the transitions from another PR.
 
-## 7. 验收标准（Daniel 在手机预览里逐条检查）
-- [ ] 清空本地数据后打开，先看到选性别、填体重的一屏，可跳过体重。
-- [ ] 填完资料后「我的 → 烹饪记录」是模糊预览卡；点「免费试用 30 天」后能看到记录。把会员状态改成过期后，又变回预览卡，首页排序变回免费版。
-- [ ] 会员版首页顶部有“本周 X 偏少”的说明，排在前面的菜该项含量更高。
-- [ ] 做完一道菜点「完成」，「我的 → 烹饪记录」里出现这道菜，日期是今天。
-- [ ] 菜品详情点「我吃过这道」也能记；份数可改成 0.5 / 1.5 / 2，数字跟着变。
-- [ ] 进度条数字和第 5 节的表一致（拿金枪鱼意面验算）。
-- [ ] 「下一顿建议」给的 2 道菜确实是今天菜里最能补缺的那项最多的。
-- [ ] 删除一条后数字立刻变；刷新页面后记录还在。
-- [ ] 页面底部能看到“只统计在这里记录的饭；营养为估算值；参考值来自 NHMRC”。
-- [ ] 390px 宽度下不挤、不溢出。
+## 7. Acceptance criteria (Daniel checks each one in the phone preview)
+- [ ] After clearing local data, the first screen asks for sex and weight, and weight can be skipped.
+- [ ] After that, Me → Cooking log is a blurred preview card. Tapping "Try free for 30 days" shows the entries. After membership is set to expired, the preview card and the free home page order return.
+- [ ] For members, the home page has a "Low on X this week" line at the top, and the dishes listed first contain more of X.
+- [ ] After finishing a dish and tapping Done, it appears in Me → Cooking log with today's date.
+- [ ] "I ate this" on a dish's detail page also logs it. Serves can be changed to 0.5 / 1.5 / 2, and the numbers follow.
+- [ ] The progress bar numbers match the table in section 5 (check with Tuna tomato pasta).
+- [ ] The 2 dishes in the "Next meal" suggestion really are today's best for the biggest gap.
+- [ ] The numbers change as soon as an entry is deleted, and entries are still there after a refresh.
+- [ ] The bottom of the page says that it only counts meals logged here, that nutrition values are estimates and that the reference values come from the NHMRC.
+- [ ] Nothing is cramped or overflows at 390px.
 
-## 8. 数据和隐私
-- 存手机 localStorage，key `log`：`[{id, date: "YYYY-MM-DD", recipeId, zh, emoji, servings, protein, kcal, vegServes}]`。保存营养快照，菜下架也能显示。
-- 只保留最近 12 周，旧的自动清掉。
-- 性别、体重 key `profile`：`{sex, weightKg|null}`；会员状态 key `member`：`{trialStart}`。
-- 不需要密钥，不上传。
-- 饮食记录属于健康类个人信息，以后做账号同步时要在隐私政策里单独写明。
+## 8. Data and privacy
+- Stored in the phone's localStorage under the key `log`: `[{id, date: "YYYY-MM-DD", recipeId, zh, emoji, servings, protein, kcal, vegServes}]`. Each entry stores a nutrition snapshot, so it can still be shown after a dish is removed.
+- Only the last 12 weeks are kept; older entries are deleted automatically.
+- Sex and weight use the key `profile`: `{sex, weightKg|null}`. Membership status uses the key `member`: `{trialStart}`.
+- No key is needed and nothing is uploaded.
+- A meal log is health-related personal information. If accounts are ever synced, the privacy policy must cover it separately.
 
-## 9. 已定事项
-- 免费用户也在后台记录，只是看不到（Daniel 未反对）。
-- 体重可以跳过，用官方默认值。
-- 「清单超过 4 顿」的限制不在这个 SPEC 里，由免费版/会员版那条线做（Daniel 2026-12-11 定：免费清单最多 4 顿，加第 5 顿时弹出升级提示；会员一周备菜不限）。
+## 9. Decided
+- Free users' meals are also logged in the background; they just cannot see them (Daniel did not object).
+- Weight can be skipped, in which case the official default is used.
+- The "more than 4 meals in the list" limit is not in this spec. It belongs to the free and member versions work (decided by Daniel, 2026-12-11: free lists hold up to 4 meals, adding a 5th shows an upgrade prompt, and members can plan a week without a limit).
