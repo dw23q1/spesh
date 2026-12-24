@@ -60,6 +60,9 @@ def test_sample_feed_is_consistent():
     by_id = {r["id"]: r for r in feed["recipes"]}
     assert by_id["bacon-mushroom-pasta"]["halal"] is False
     assert by_id["pork-green-beans"]["halal"] is False
+    # Mirin is alcohol, so these are not halal even though it can be replaced (docs/PLAN.md: no pork, no alcohol).
+    for dish in ("oyakodon", "teriyaki-salmon", "nikujaga"):
+        assert by_id[dish]["halal"] is False
     assert by_id["chickpea-spinach-curry"]["halal"] is True and not by_id["chickpea-spinach-curry"]["hasMeat"]
     # Beef mince carries a fake 'was' price in the sample, so it must not count as a deal.
     beef = next(p for p in feed["products"].values() if p["ingredient"] == "beef_mince")

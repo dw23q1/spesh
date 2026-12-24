@@ -10,7 +10,10 @@ python3 pipeline/generate.py        # 用示例数据生成 web/data/today.json
 python3 -m http.server 8000 -d web  # 打开 http://localhost:8000
 npm test                            # JS + Python 测试
 python3 scripts/build_demo.py       # 打包成单文件 dist/demo.html
+npm run assistant                   # 本地版，「本周」页多一个一句话输入框（要有模型服务，见 agent/llm.mjs）
 ```
+
+「本周」页的一句话排菜：模型只负责听懂，忌口、选菜、算钱都由代码完成。评测结果和准出结论见 [docs/evaluation/round-1.md](docs/evaluation/round-1.md)。
 
 ## 开发流程
 每个改动都走 PR，Daniel 审核后合并到 `main`。规则见 [CLAUDE.md](CLAUDE.md)，新功能先按 [docs/specs/TEMPLATE.md](docs/specs/TEMPLATE.md) 写 SPEC。

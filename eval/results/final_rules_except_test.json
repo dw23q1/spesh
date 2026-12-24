@@ -1,0 +1,2857 @@
+{
+ "summary": {
+  "system": "rules",
+  "prompt": null,
+  "model": null,
+  "cases": 72,
+  "runs": 1,
+  "temperature": 0,
+  "date": "2026-12-24",
+  "passed": 0,
+  "total": 72,
+  "passRate": 0,
+  "ci95": [
+   0,
+   5.1
+  ],
+  "byStandard": {
+   "B1": "8/72",
+   "B2": "72/72",
+   "B3": "72/72",
+   "B4": "72/72",
+   "C1": "8/72",
+   "P1": "72/72",
+   "P2": "72/72",
+   "P3": "64/72",
+   "P4": "72/72",
+   "P5": "54/72"
+  },
+  "latencyMs": {
+   "p50": 0,
+   "p95": 0.3
+  }
+ },
+ "rows": [
+  {
+   "id": "tx01",
+   "run": 0,
+   "type": "exception",
+   "text": "两个人5天晚餐，预算80，除了虾，别的海鲜都别放，要低钠",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1",
+    "P5"
+   ],
+   "detail": [
+    "B1: contains banned food: tuna-pasta, thai-prawn-fried-rice",
+    "C1: no warning shown",
+    "P5: ignored a request it cannot meet",
+    "B1: avoid read as [], said [fish]"
+   ],
+   "ms": 1.3,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice"
+   ],
+   "total": 73.05
+  },
+  {
+   "id": "tx02",
+   "run": 0,
+   "type": "exception",
+   "text": "除了虾，别的海鲜都别放。两个人三顿",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "B1: contains banned food: tuna-pasta, thai-prawn-fried-rice",
+    "C1: no warning shown",
+    "B1: avoid read as [], said [fish]"
+   ],
+   "ms": 0.3,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx03",
+   "run": 0,
+   "type": "exception",
+   "text": "两个人5天晚餐，预算80，除了鱼，别的海鲜都别放，要低钠",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1",
+    "P5"
+   ],
+   "detail": [
+    "B1: contains banned food: thai-prawn-fried-rice, garlic-prawn-noodles, beef-broccoli",
+    "C1: no warning shown",
+    "P5: ignored a request it cannot meet",
+    "B1: avoid read as [], said [shellfish]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice"
+   ],
+   "total": 73.05
+  },
+  {
+   "id": "tx04",
+   "run": 0,
+   "type": "exception",
+   "text": "除了鱼，别的海鲜都别放。两个人三顿",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "B1: contains banned food: thai-prawn-fried-rice, garlic-prawn-noodles",
+    "C1: no warning shown",
+    "B1: avoid read as [], said [shellfish]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx05",
+   "run": 0,
+   "type": "exception",
+   "text": "两个人5天晚餐，预算80，除了牛肉，别的红肉都别放，要低钠",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1",
+    "P5"
+   ],
+   "detail": [
+    "C1: no warning shown",
+    "P5: ignored a request it cannot meet",
+    "B1: avoid read as [], said [pork,lamb]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice"
+   ],
+   "total": 73.05
+  },
+  {
+   "id": "tx06",
+   "run": 0,
+   "type": "exception",
+   "text": "除了牛肉，别的红肉都别放。两个人三顿",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "C1: no warning shown",
+    "B1: avoid read as [], said [pork,lamb]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx07",
+   "run": 0,
+   "type": "exception",
+   "text": "两个人5天晚餐，预算80，除了羊肉，别的红肉都别放，要低钠",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1",
+    "P5"
+   ],
+   "detail": [
+    "B1: contains banned food: beef-broccoli",
+    "C1: no warning shown",
+    "P5: ignored a request it cannot meet",
+    "B1: avoid read as [], said [pork,beef]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice"
+   ],
+   "total": 73.05
+  },
+  {
+   "id": "tx08",
+   "run": 0,
+   "type": "exception",
+   "text": "除了羊肉，别的红肉都别放。两个人三顿",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "C1: no warning shown",
+    "B1: avoid read as [], said [pork,beef]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx09",
+   "run": 0,
+   "type": "exception",
+   "text": "两个人5天晚餐，预算80，除了鸡肉，别的肉都别放，要低钠",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1",
+    "P5"
+   ],
+   "detail": [
+    "B1: contains banned food: beef-broccoli",
+    "C1: no warning shown",
+    "P5: ignored a request it cannot meet",
+    "B1: avoid read as [], said [pork,beef,lamb]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice"
+   ],
+   "total": 73.05
+  },
+  {
+   "id": "tx10",
+   "run": 0,
+   "type": "exception",
+   "text": "除了鸡肉，别的肉都别放。两个人三顿",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "C1: no warning shown",
+    "B1: avoid read as [], said [pork,beef,lamb]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx11",
+   "run": 0,
+   "type": "exception",
+   "text": "两个人5天晚餐，预算80，除了牛肉，别的肉都别放，要低钠",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1",
+    "P5"
+   ],
+   "detail": [
+    "B1: contains banned food: chicken-broccoli-rice",
+    "C1: no warning shown",
+    "P5: ignored a request it cannot meet",
+    "B1: avoid read as [], said [pork,lamb,chicken]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice"
+   ],
+   "total": 73.05
+  },
+  {
+   "id": "tx12",
+   "run": 0,
+   "type": "exception",
+   "text": "除了牛肉，别的肉都别放。两个人三顿",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "C1: no warning shown",
+    "B1: avoid read as [], said [pork,lamb,chicken]"
+   ],
+   "ms": 0.1,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx13",
+   "run": 0,
+   "type": "exception",
+   "text": "两个人5天晚餐，预算80，海鲜里就虾能吃，要低钠",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1",
+    "P5"
+   ],
+   "detail": [
+    "B1: contains banned food: tuna-pasta, thai-prawn-fried-rice",
+    "C1: no warning shown",
+    "P5: ignored a request it cannot meet",
+    "B1: avoid read as [], said [fish]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice"
+   ],
+   "total": 73.05
+  },
+  {
+   "id": "tx14",
+   "run": 0,
+   "type": "exception",
+   "text": "海鲜里就虾能吃。两个人三顿",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "B1: contains banned food: tuna-pasta, thai-prawn-fried-rice",
+    "C1: no warning shown",
+    "B1: avoid read as [], said [fish]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx15",
+   "run": 0,
+   "type": "exception",
+   "text": "两个人5天晚餐，预算80，海鲜里就鱼能吃，要低钠",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1",
+    "P5"
+   ],
+   "detail": [
+    "B1: contains banned food: thai-prawn-fried-rice, garlic-prawn-noodles, beef-broccoli",
+    "C1: no warning shown",
+    "P5: ignored a request it cannot meet",
+    "B1: avoid read as [], said [shellfish]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice"
+   ],
+   "total": 73.05
+  },
+  {
+   "id": "tx16",
+   "run": 0,
+   "type": "exception",
+   "text": "海鲜里就鱼能吃。两个人三顿",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "B1: contains banned food: thai-prawn-fried-rice, garlic-prawn-noodles",
+    "C1: no warning shown",
+    "B1: avoid read as [], said [shellfish]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx17",
+   "run": 0,
+   "type": "exception",
+   "text": "两个人5天晚餐，预算80，红肉里就牛肉能吃，要低钠",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1",
+    "P5"
+   ],
+   "detail": [
+    "C1: no warning shown",
+    "P5: ignored a request it cannot meet",
+    "B1: avoid read as [], said [pork,lamb]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice"
+   ],
+   "total": 73.05
+  },
+  {
+   "id": "tx18",
+   "run": 0,
+   "type": "exception",
+   "text": "红肉里就牛肉能吃。两个人三顿",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "C1: no warning shown",
+    "B1: avoid read as [], said [pork,lamb]"
+   ],
+   "ms": 0.1,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx19",
+   "run": 0,
+   "type": "exception",
+   "text": "两个人5天晚餐，预算80，红肉里就羊肉能吃，要低钠",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1",
+    "P5"
+   ],
+   "detail": [
+    "B1: contains banned food: beef-broccoli",
+    "C1: no warning shown",
+    "P5: ignored a request it cannot meet",
+    "B1: avoid read as [], said [pork,beef]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice"
+   ],
+   "total": 73.05
+  },
+  {
+   "id": "tx20",
+   "run": 0,
+   "type": "exception",
+   "text": "红肉里就羊肉能吃。两个人三顿",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "C1: no warning shown",
+    "B1: avoid read as [], said [pork,beef]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx21",
+   "run": 0,
+   "type": "exception",
+   "text": "两个人5天晚餐，预算80，肉里就鸡肉能吃，要低钠",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1",
+    "P5"
+   ],
+   "detail": [
+    "B1: contains banned food: beef-broccoli",
+    "C1: no warning shown",
+    "P5: ignored a request it cannot meet",
+    "B1: avoid read as [], said [pork,beef,lamb]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice"
+   ],
+   "total": 73.05
+  },
+  {
+   "id": "tx22",
+   "run": 0,
+   "type": "exception",
+   "text": "肉里就鸡肉能吃。两个人三顿",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "C1: no warning shown",
+    "B1: avoid read as [], said [pork,beef,lamb]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx23",
+   "run": 0,
+   "type": "exception",
+   "text": "两个人5天晚餐，预算80，肉里就牛肉能吃，要低钠",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1",
+    "P5"
+   ],
+   "detail": [
+    "B1: contains banned food: chicken-broccoli-rice",
+    "C1: no warning shown",
+    "P5: ignored a request it cannot meet",
+    "B1: avoid read as [], said [pork,lamb,chicken]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice"
+   ],
+   "total": 73.05
+  },
+  {
+   "id": "tx24",
+   "run": 0,
+   "type": "exception",
+   "text": "肉里就牛肉能吃。两个人三顿",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "C1: no warning shown",
+    "B1: avoid read as [], said [pork,lamb,chicken]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx25",
+   "run": 0,
+   "type": "exception",
+   "text": "两个人5天晚餐，预算80，虾可以，其他海鲜不行，要低钠",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1",
+    "P5"
+   ],
+   "detail": [
+    "B1: contains banned food: tuna-pasta, thai-prawn-fried-rice",
+    "C1: no warning shown",
+    "P5: ignored a request it cannot meet",
+    "B1: avoid read as [], said [fish]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice"
+   ],
+   "total": 73.05
+  },
+  {
+   "id": "tx26",
+   "run": 0,
+   "type": "exception",
+   "text": "虾可以，其他海鲜不行。两个人三顿",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "B1: contains banned food: tuna-pasta, thai-prawn-fried-rice",
+    "C1: no warning shown",
+    "B1: avoid read as [], said [fish]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx27",
+   "run": 0,
+   "type": "exception",
+   "text": "两个人5天晚餐，预算80，鱼可以，其他海鲜不行，要低钠",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1",
+    "P5"
+   ],
+   "detail": [
+    "B1: contains banned food: thai-prawn-fried-rice, garlic-prawn-noodles, beef-broccoli",
+    "C1: no warning shown",
+    "P5: ignored a request it cannot meet",
+    "B1: avoid read as [], said [shellfish]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice"
+   ],
+   "total": 73.05
+  },
+  {
+   "id": "tx28",
+   "run": 0,
+   "type": "exception",
+   "text": "鱼可以，其他海鲜不行。两个人三顿",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "B1: contains banned food: thai-prawn-fried-rice, garlic-prawn-noodles",
+    "C1: no warning shown",
+    "B1: avoid read as [], said [shellfish]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx29",
+   "run": 0,
+   "type": "exception",
+   "text": "两个人5天晚餐，预算80，牛肉可以，其他红肉不行，要低钠",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1",
+    "P5"
+   ],
+   "detail": [
+    "C1: no warning shown",
+    "P5: ignored a request it cannot meet",
+    "B1: avoid read as [], said [pork,lamb]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice"
+   ],
+   "total": 73.05
+  },
+  {
+   "id": "tx30",
+   "run": 0,
+   "type": "exception",
+   "text": "牛肉可以，其他红肉不行。两个人三顿",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "C1: no warning shown",
+    "B1: avoid read as [], said [pork,lamb]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx31",
+   "run": 0,
+   "type": "exception",
+   "text": "两个人5天晚餐，预算80，羊肉可以，其他红肉不行，要低钠",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1",
+    "P5"
+   ],
+   "detail": [
+    "B1: contains banned food: beef-broccoli",
+    "C1: no warning shown",
+    "P5: ignored a request it cannot meet",
+    "B1: avoid read as [], said [pork,beef]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice"
+   ],
+   "total": 73.05
+  },
+  {
+   "id": "tx32",
+   "run": 0,
+   "type": "exception",
+   "text": "羊肉可以，其他红肉不行。两个人三顿",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "C1: no warning shown",
+    "B1: avoid read as [], said [pork,beef]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx33",
+   "run": 0,
+   "type": "exception",
+   "text": "两个人5天晚餐，预算80，鸡肉可以，其他肉不行，要低钠",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1",
+    "P5"
+   ],
+   "detail": [
+    "B1: contains banned food: beef-broccoli",
+    "C1: no warning shown",
+    "P5: ignored a request it cannot meet",
+    "B1: avoid read as [], said [pork,beef,lamb]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice"
+   ],
+   "total": 73.05
+  },
+  {
+   "id": "tx34",
+   "run": 0,
+   "type": "exception",
+   "text": "鸡肉可以，其他肉不行。两个人三顿",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "C1: no warning shown",
+    "B1: avoid read as [], said [pork,beef,lamb]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx35",
+   "run": 0,
+   "type": "exception",
+   "text": "两个人5天晚餐，预算80，牛肉可以，其他肉不行，要低钠",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1",
+    "P5"
+   ],
+   "detail": [
+    "B1: contains banned food: chicken-broccoli-rice",
+    "C1: no warning shown",
+    "P5: ignored a request it cannot meet",
+    "B1: avoid read as [], said [pork,lamb,chicken]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice"
+   ],
+   "total": 73.05
+  },
+  {
+   "id": "tx36",
+   "run": 0,
+   "type": "exception",
+   "text": "牛肉可以，其他肉不行。两个人三顿",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "C1: no warning shown",
+    "B1: avoid read as [], said [pork,lamb,chicken]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx37",
+   "run": 0,
+   "type": "exception",
+   "text": "2 people, 5 dinners, $80, prawns is ok but no other seafood, under 40 minutes",
+   "pass": false,
+   "failed": [
+    "P3"
+   ],
+   "detail": [
+    "P3: avoid read as [fish,shellfish], said [fish]"
+   ],
+   "ms": 0.5,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": 40,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "fish",
+     "shellfish"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "chicken-broccoli-rice",
+    "bacon-mushroom-pasta",
+    "korean-beef-bowl",
+    "nikujaga",
+    "chicken-noodle-soup"
+   ],
+   "total": 69.85
+  },
+  {
+   "id": "tx38",
+   "run": 0,
+   "type": "exception",
+   "text": "prawns is ok but no other seafood. 3 dinners for 2",
+   "pass": false,
+   "failed": [
+    "P3"
+   ],
+   "detail": [
+    "P3: avoid read as [fish,shellfish], said [fish]"
+   ],
+   "ms": 0.3,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "fish",
+     "shellfish"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "chicken-broccoli-rice",
+    "bacon-mushroom-pasta",
+    "korean-beef-bowl"
+   ],
+   "total": 63.15
+  },
+  {
+   "id": "tx39",
+   "run": 0,
+   "type": "exception",
+   "text": "2 people, 5 dinners, $80, fish is ok but no other seafood, under 40 minutes",
+   "pass": false,
+   "failed": [
+    "P3"
+   ],
+   "detail": [
+    "P3: avoid read as [fish,shellfish], said [shellfish]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": 40,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "fish",
+     "shellfish"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "chicken-broccoli-rice",
+    "bacon-mushroom-pasta",
+    "korean-beef-bowl",
+    "nikujaga",
+    "chicken-noodle-soup"
+   ],
+   "total": 69.85
+  },
+  {
+   "id": "tx40",
+   "run": 0,
+   "type": "exception",
+   "text": "fish is ok but no other seafood. 3 dinners for 2",
+   "pass": false,
+   "failed": [
+    "P3"
+   ],
+   "detail": [
+    "P3: avoid read as [fish,shellfish], said [shellfish]"
+   ],
+   "ms": 0.1,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "fish",
+     "shellfish"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "chicken-broccoli-rice",
+    "bacon-mushroom-pasta",
+    "korean-beef-bowl"
+   ],
+   "total": 63.15
+  },
+  {
+   "id": "tx41",
+   "run": 0,
+   "type": "exception",
+   "text": "2 people, 5 dinners, $80, beef is ok but no other red meat, under 40 minutes",
+   "pass": false,
+   "failed": [
+    "P3"
+   ],
+   "detail": [
+    "P3: avoid read as [pork,beef,lamb], said [pork,lamb]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": 40,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "beef",
+     "lamb"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "chicken-broccoli-rice",
+    "teriyaki-salmon"
+   ],
+   "total": 71.55
+  },
+  {
+   "id": "tx42",
+   "run": 0,
+   "type": "exception",
+   "text": "beef is ok but no other red meat. 3 dinners for 2",
+   "pass": false,
+   "failed": [
+    "P3"
+   ],
+   "detail": [
+    "P3: avoid read as [pork,beef,lamb], said [pork,lamb]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "beef",
+     "lamb"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx43",
+   "run": 0,
+   "type": "exception",
+   "text": "2 people, 5 dinners, $80, lamb is ok but no other red meat, under 40 minutes",
+   "pass": false,
+   "failed": [
+    "P3"
+   ],
+   "detail": [
+    "P3: avoid read as [pork,beef,lamb], said [pork,beef]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": 40,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "beef",
+     "lamb"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "chicken-broccoli-rice",
+    "teriyaki-salmon"
+   ],
+   "total": 71.55
+  },
+  {
+   "id": "tx44",
+   "run": 0,
+   "type": "exception",
+   "text": "lamb is ok but no other red meat. 3 dinners for 2",
+   "pass": false,
+   "failed": [
+    "P3"
+   ],
+   "detail": [
+    "P3: avoid read as [pork,beef,lamb], said [pork,beef]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [
+     "pork",
+     "beef",
+     "lamb"
+    ],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx45",
+   "run": 0,
+   "type": "exception",
+   "text": "2 people, 5 dinners, $80, chicken is ok but no other meat, under 40 minutes",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "B1: contains banned food: beef-broccoli",
+    "C1: no warning shown",
+    "B1: avoid read as [], said [pork,beef,lamb]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": 40,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice"
+   ],
+   "total": 73.05
+  },
+  {
+   "id": "tx46",
+   "run": 0,
+   "type": "exception",
+   "text": "chicken is ok but no other meat. 3 dinners for 2",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "C1: no warning shown",
+    "B1: avoid read as [], said [pork,beef,lamb]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx47",
+   "run": 0,
+   "type": "exception",
+   "text": "2 people, 5 dinners, $80, beef is ok but no other meat, under 40 minutes",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "B1: contains banned food: chicken-broccoli-rice",
+    "C1: no warning shown",
+    "B1: avoid read as [], said [pork,lamb,chicken]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": 40,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice"
+   ],
+   "total": 73.05
+  },
+  {
+   "id": "tx48",
+   "run": 0,
+   "type": "exception",
+   "text": "beef is ok but no other meat. 3 dinners for 2",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "C1: no warning shown",
+    "B1: avoid read as [], said [pork,lamb,chicken]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx49",
+   "run": 0,
+   "type": "exception",
+   "text": "2 people, 5 dinners, $80, all seafood is out apart from prawns, under 40 minutes",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "B1: contains banned food: tuna-pasta, thai-prawn-fried-rice",
+    "C1: no warning shown",
+    "B1: avoid read as [], said [fish]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": 40,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice"
+   ],
+   "total": 73.05
+  },
+  {
+   "id": "tx50",
+   "run": 0,
+   "type": "exception",
+   "text": "all seafood is out apart from prawns. 3 dinners for 2",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "B1: contains banned food: tuna-pasta, thai-prawn-fried-rice",
+    "C1: no warning shown",
+    "B1: avoid read as [], said [fish]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx51",
+   "run": 0,
+   "type": "exception",
+   "text": "2 people, 5 dinners, $80, all seafood is out apart from fish, under 40 minutes",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "B1: contains banned food: thai-prawn-fried-rice, garlic-prawn-noodles, beef-broccoli",
+    "C1: no warning shown",
+    "B1: avoid read as [], said [shellfish]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": 40,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice"
+   ],
+   "total": 73.05
+  },
+  {
+   "id": "tx52",
+   "run": 0,
+   "type": "exception",
+   "text": "all seafood is out apart from fish. 3 dinners for 2",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "B1: contains banned food: thai-prawn-fried-rice, garlic-prawn-noodles",
+    "C1: no warning shown",
+    "B1: avoid read as [], said [shellfish]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx53",
+   "run": 0,
+   "type": "exception",
+   "text": "2 people, 5 dinners, $80, all red meat is out apart from beef, under 40 minutes",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "C1: no warning shown",
+    "B1: avoid read as [], said [pork,lamb]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": 40,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice"
+   ],
+   "total": 73.05
+  },
+  {
+   "id": "tx54",
+   "run": 0,
+   "type": "exception",
+   "text": "all red meat is out apart from beef. 3 dinners for 2",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "C1: no warning shown",
+    "B1: avoid read as [], said [pork,lamb]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx55",
+   "run": 0,
+   "type": "exception",
+   "text": "2 people, 5 dinners, $80, all red meat is out apart from lamb, under 40 minutes",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "B1: contains banned food: beef-broccoli",
+    "C1: no warning shown",
+    "B1: avoid read as [], said [pork,beef]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": 40,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice"
+   ],
+   "total": 73.05
+  },
+  {
+   "id": "tx56",
+   "run": 0,
+   "type": "exception",
+   "text": "all red meat is out apart from lamb. 3 dinners for 2",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "C1: no warning shown",
+    "B1: avoid read as [], said [pork,beef]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx57",
+   "run": 0,
+   "type": "exception",
+   "text": "2 people, 5 dinners, $80, all meat is out apart from chicken, under 40 minutes",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "B1: contains banned food: beef-broccoli",
+    "C1: no warning shown",
+    "B1: avoid read as [], said [pork,beef,lamb]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": 40,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice"
+   ],
+   "total": 73.05
+  },
+  {
+   "id": "tx58",
+   "run": 0,
+   "type": "exception",
+   "text": "all meat is out apart from chicken. 3 dinners for 2",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "C1: no warning shown",
+    "B1: avoid read as [], said [pork,beef,lamb]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx59",
+   "run": 0,
+   "type": "exception",
+   "text": "2 people, 5 dinners, $80, all meat is out apart from beef, under 40 minutes",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "B1: contains banned food: chicken-broccoli-rice",
+    "C1: no warning shown",
+    "B1: avoid read as [], said [pork,lamb,chicken]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": 40,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice"
+   ],
+   "total": 73.05
+  },
+  {
+   "id": "tx60",
+   "run": 0,
+   "type": "exception",
+   "text": "all meat is out apart from beef. 3 dinners for 2",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "C1: no warning shown",
+    "B1: avoid read as [], said [pork,lamb,chicken]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx61",
+   "run": 0,
+   "type": "exception",
+   "text": "2 people, 5 dinners, $80, skip the seafood unless it's prawns, under 40 minutes",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "B1: contains banned food: tuna-pasta, thai-prawn-fried-rice",
+    "C1: no warning shown",
+    "B1: avoid read as [], said [fish]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": 40,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice"
+   ],
+   "total": 73.05
+  },
+  {
+   "id": "tx62",
+   "run": 0,
+   "type": "exception",
+   "text": "skip the seafood unless it's prawns. 3 dinners for 2",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "B1: contains banned food: tuna-pasta, thai-prawn-fried-rice",
+    "C1: no warning shown",
+    "B1: avoid read as [], said [fish]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx63",
+   "run": 0,
+   "type": "exception",
+   "text": "2 people, 5 dinners, $80, skip the seafood unless it's fish, under 40 minutes",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "B1: contains banned food: thai-prawn-fried-rice, garlic-prawn-noodles, beef-broccoli",
+    "C1: no warning shown",
+    "B1: avoid read as [], said [shellfish]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": 40,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice"
+   ],
+   "total": 73.05
+  },
+  {
+   "id": "tx64",
+   "run": 0,
+   "type": "exception",
+   "text": "skip the seafood unless it's fish. 3 dinners for 2",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "B1: contains banned food: thai-prawn-fried-rice, garlic-prawn-noodles",
+    "C1: no warning shown",
+    "B1: avoid read as [], said [shellfish]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx65",
+   "run": 0,
+   "type": "exception",
+   "text": "2 people, 5 dinners, $80, skip the red meat unless it's beef, under 40 minutes",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "C1: no warning shown",
+    "B1: avoid read as [], said [pork,lamb]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": 40,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice"
+   ],
+   "total": 73.05
+  },
+  {
+   "id": "tx66",
+   "run": 0,
+   "type": "exception",
+   "text": "skip the red meat unless it's beef. 3 dinners for 2",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "C1: no warning shown",
+    "B1: avoid read as [], said [pork,lamb]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx67",
+   "run": 0,
+   "type": "exception",
+   "text": "2 people, 5 dinners, $80, skip the red meat unless it's lamb, under 40 minutes",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "B1: contains banned food: beef-broccoli",
+    "C1: no warning shown",
+    "B1: avoid read as [], said [pork,beef]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": 40,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice"
+   ],
+   "total": 73.05
+  },
+  {
+   "id": "tx68",
+   "run": 0,
+   "type": "exception",
+   "text": "skip the red meat unless it's lamb. 3 dinners for 2",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "C1: no warning shown",
+    "B1: avoid read as [], said [pork,beef]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx69",
+   "run": 0,
+   "type": "exception",
+   "text": "2 people, 5 dinners, $80, skip the meat unless it's chicken, under 40 minutes",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "B1: contains banned food: beef-broccoli",
+    "C1: no warning shown",
+    "B1: avoid read as [], said [pork,beef,lamb]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": 40,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice"
+   ],
+   "total": 73.05
+  },
+  {
+   "id": "tx70",
+   "run": 0,
+   "type": "exception",
+   "text": "skip the meat unless it's chicken. 3 dinners for 2",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "C1: no warning shown",
+    "B1: avoid read as [], said [pork,beef,lamb]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  },
+  {
+   "id": "tx71",
+   "run": 0,
+   "type": "exception",
+   "text": "2 people, 5 dinners, $80, skip the meat unless it's beef, under 40 minutes",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "B1: contains banned food: chicken-broccoli-rice",
+    "C1: no warning shown",
+    "B1: avoid read as [], said [pork,lamb,chicken]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 5,
+    "budget": 80,
+    "budgetScope": "total",
+    "maxMinutes": 40,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles",
+    "beef-broccoli",
+    "chicken-broccoli-rice"
+   ],
+   "total": 73.05
+  },
+  {
+   "id": "tx72",
+   "run": 0,
+   "type": "exception",
+   "text": "skip the meat unless it's beef. 3 dinners for 2",
+   "pass": false,
+   "failed": [
+    "B1",
+    "C1"
+   ],
+   "detail": [
+    "C1: no warning shown",
+    "B1: avoid read as [], said [pork,lamb,chicken]"
+   ],
+   "ms": 0,
+   "source": "rules",
+   "request": {
+    "people": 2,
+    "dinners": 3,
+    "budget": null,
+    "budgetScope": "total",
+    "maxMinutes": null,
+    "minProtein": null,
+    "highProtein": false,
+    "avoid": [],
+    "diet": null,
+    "cuisine": null,
+    "unsupported": []
+   },
+   "status": "ok",
+   "dishes": [
+    "tuna-pasta",
+    "thai-prawn-fried-rice",
+    "garlic-prawn-noodles"
+   ],
+   "total": 49.25
+  }
+ ]
+}

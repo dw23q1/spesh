@@ -29,6 +29,7 @@ PIPE = ROOT / "pipeline"
 REAL_DEAL_THRESHOLD = 0.90  # unit price must be at least 10% under its usual price
 MIN_HISTORY_POINTS = 4      # weeks of regular-price history needed to judge a deal
 HISTORY_WINDOW = 12         # weeks considered when computing the usual price
+ALCOHOL_PANTRY = ("味醂", "料酒", "清酒", "米酒", "黄酒", "红酒", "白葡萄酒")  # docs/PLAN.md: halal means no pork and no alcohol
 VEG_SERVE_G = 75              # Australian Dietary Guidelines: 1 serve of vegetables is about 75 g
 
 
@@ -155,7 +156,8 @@ def build_recipe(tpl, chosen, ingredients, stock=None):
         "vegServesPerServing": round(veg_g / VEG_SERVE_G, 1),
         "costPerServing": round(cost, 2), "usualCostPerServing": round(usual, 2),
         "savingsPct": round(savings_pct),
-        "halal": not any(ingredients[l["key"]].get("pork") for l in lines),
+        "halal": not any(ingredients[l["key"]].get("pork") for l in lines)
+        and not any(word in item for item in tpl.get("pantry", []) for word in ALCOHOL_PANTRY),
         "hasMeat": any(ingredients[l["key"]].get("meat") for l in lines),
         "dealLevel": deal_level(lines, real),
         "realDealCount": sum(1 for l in lines if real(l)),

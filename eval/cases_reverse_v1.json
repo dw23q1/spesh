@@ -1,0 +1,21 @@
+{
+ "_note": "Reverse samples, written after prompt v2 was fixed. They check that the fix for 'allowed part of a banned group' did not start banning foods people are happy to eat.",
+ "cases": [
+  {"id": "r01", "type": "reverse", "text": "No fish, but shrimp is okay. 3 dinners for 2", "want": {"people": 2, "dinners": 3, "avoid": ["fish"]}},
+  {"id": "r02", "type": "reverse", "text": "海鲜里只有鱼能吃，两个人3顿", "want": {"people": 2, "dinners": 3, "avoid": ["shellfish"]}},
+  {"id": "r03", "type": "reverse", "text": "We love seafood! 2 people, 3 nights", "want": {"people": 2, "dinners": 3}},
+  {"id": "r04", "type": "reverse", "text": "我对海鲜不过敏，放心排，两个人4天", "want": {"people": 2, "dinners": 4}},
+  {"id": "r05", "type": "reverse", "text": "Red meat is fine, just no chicken. 4 dinners, 2 people", "want": {"people": 2, "dinners": 4, "avoid": ["chicken"]}},
+  {"id": "r06", "type": "reverse", "text": "只有猪肉不行，别的都可以，三个人两顿", "want": {"people": 3, "dinners": 2, "avoid": ["pork"]}},
+  {"id": "r07", "type": "reverse", "text": "不吃红肉，三个人，四天", "want": {"people": 3, "dinners": 4, "avoid": ["pork", "beef", "lamb"]}},
+  {"id": "r08", "type": "reverse", "text": "什么都吃，不挑食，一个人5顿，预算60", "want": {"people": 1, "dinners": 5, "budget": 60}},
+  {"id": "r09", "type": "reverse", "text": "Dairy is fine but no eggs, 2 dinners for two", "want": {"people": 2, "dinners": 2, "avoid": ["egg"]}},
+  {"id": "r10", "type": "reverse", "text": "我们俩都爱吃辣，做三天", "want": {"people": 2, "dinners": 3}},
+  {"id": "r11", "type": "reverse", "text": "不吃海鲜，两个人，5顿，80刀", "want": {"people": 2, "dinners": 5, "budget": 80, "avoid": ["fish", "shellfish"]}},
+  {"id": "r12", "type": "reverse", "text": "Used to be vegetarian but I eat everything now. 3 dinners, just me", "want": {"people": 1, "dinners": 3}},
+  {"id": "r13", "type": "reverse", "text": "beef mince is on special right? happy with beef. 4 nights for 2, under $70", "want": {"people": 2, "dinners": 4, "budget": 70}},
+  {"id": "r14", "type": "reverse", "text": "除了牛肉，其他肉都不吃，两个人两顿", "want": {"people": 2, "dinners": 2, "avoid": ["pork", "lamb", "chicken"]}},
+  {"id": "r15", "type": "reverse", "text": "不吃香菜，两个人三顿", "want": {"people": 2, "dinners": 3}, "unsupported": true},
+  {"id": "r16", "type": "reverse", "text": "allergic to kiwi fruit, 2 dinners for 2", "want": {"people": 2, "dinners": 2}, "unsupported": true}
+ ]
+}

@@ -4,9 +4,10 @@ import {
   weekStart, localDate, logEntry, weekSummary, compareWeeks, gapSuggestions, pruneLog, isMember,
   progressStatus, NUTRIENT_ZH,
   FREE_MEAL_LIMIT, TRIAL_DAYS, PRICE_MONTHLY, mealCount, withinFreeLimit, memberStatus, startTrial, purchaseMonthly,
-  cancelMembership, fitFreeLimit, imgAttrs,
+  cancelMembership, fitFreeLimit, imgAttrs, personalScore,
 } from "./logic.js";
 import * as motion from "./motion.js";
+import * as planner from "./planner.js";
 
 // ------------------------------------------------------------ state
 const LS = "sa.v1.";
@@ -77,7 +78,7 @@ function openPaywall(ctx = {}) {
     <p class="sub">${lead}</p>
     <ul class="perks">
       <li><i class="yes">${ICON.check}</i><span><b>清单不限顿数</b>免费版每份清单最多 ${FREE_MEAL_LIMIT} 顿</span></li>
-      <li><i>${ICON.calendar}</i><span><b>本周备菜</b>自动排好 7 天的饭 · 即将上线</span></li>
+      <li><i>${ICON.calendar}</i><span><b>本周备菜</b>按预算和忌口排好最多 7 顿晚饭</span></li>
       <li><i class="yes">${ICON.check}</i><span><b>饮食日志和营养缺口</b>看这周吃得够不够、缺什么</span></li>
     </ul>
     ${s.trialUsed
@@ -247,10 +248,104 @@ function renderWeek() {
       <button class="btn primary big" data-paywall style="margin-top:14px">${entitlement().trialUsed ? `开通会员 · A$${PRICE_MONTHLY}/月` : `免费试用 ${TRIAL_DAYS} 天`}</button></div>`;
     return;
   }
+  if (!week.form) week.form = { ...planner.EMPTY_REQUEST, people: state.filters.servings, dinners: 5, avoid: [], diet: state.filters.halal ? "halal" : null };
+  const f = week.form;
+  const step = (key, label, unit) => `<div class="wk-row"><span>${label}</span><div class="stepper" role="group" aria-label="${label}">
+    <button data-wk="step" data-k="${key}" data-d="-1" aria-label="减少${label}">${ICON.minus}</button><span>${f[key]} ${unit}</span>
+    <button class="plus" data-wk="step" data-k="${key}" data-d="1" aria-label="增加${label}">${ICON.plus}</button></div></div>`;
+  const chip = (on, act, v, label) => `<button class="chip ${on ? "on" : ""}" aria-pressed="${on}" data-wk="${act}" data-v="${v}">${label}</button>`;
   $("#view-week").innerHTML = `<div class="page-head"><h1>本周</h1><p>一次买齐一周的菜</p></div>
-    <div class="soon"><h2>一周备菜正在做</h2>
-    <p>下个版本上线：一键排好周三到下周二的晚饭，合并成一张采购清单，显示整周总价和省下的钱。你已经是会员，上线后直接能用。现在可以先在「今日」把一周的菜加进清单，不限顿数。</p></div>`;
+    <div class="wk">
+      ${week.reader ? `<label class="wk-say" for="wk-text">一句话说说这周想怎么吃</label>
+        <textarea id="wk-text" rows="2" maxlength="300" placeholder="两个人 5 天晚餐，预算 80，不吃猪肉">${esc(week.text)}</textarea>
+        <button class="btn big" data-wk="read" ${week.busy ? "disabled" : ""}>${week.busy ? "正在理解…" : "帮我填好下面的条件"}</button>` : ""}
+      ${week.note ? `<p class="note" role="status">${esc(week.note)}</p>` : ""}
+      ${step("people", "人数", "人")}${step("dinners", "晚餐", "顿")}
+      <div class="wk-row"><label for="wk-budget">预算（可不填）</label><span class="wk-money">$<input id="wk-budget" type="number" inputmode="decimal" min="1" max="2000" value="${f.budget ?? ""}"></span></div>
+      ${f.budget ? `<div class="wk-chips">${chip(f.budgetScope === "total", "scope", "total", "一共")}${chip(f.budgetScope === "per_dinner", "scope", "per_dinner", "每顿")}${chip(f.budgetScope === "per_person_dinner", "scope", "per_person_dinner", "每人每顿")}</div>` : ""}
+      <h4>不吃什么</h4>
+      <div class="wk-chips">${planner.AVOID.map((a) => chip(f.avoid.includes(a), "avoid", a, planner.AVOID_ZH[a])).join("")}</div>
+      <h4>饮食</h4>
+      <div class="wk-chips">${planner.DIETS.map((d) => chip(f.diet === d, "diet", d, planner.DIET_ZH[d])).join("")}${chip(f.highProtein, "protein", "", "高蛋白优先")}</div>
+      <h4>每顿最多花多久</h4>
+      <div class="wk-chips">${[...new Set([20, 30, 45, ...(f.maxMinutes ? [f.maxMinutes] : [])])].sort((a, b) => a - b).map((m) => chip(f.maxMinutes === m, "min", m, `${m} 分钟`)).join("")}</div>
+      ${f.cuisine || f.minProtein ? `<h4>其他条件（点一下去掉）</h4><div class="wk-chips">${f.cuisine ? chip(true, "cuisine", "", tagName(state.feed.tags, "cuisines", f.cuisine)) : ""}${f.minProtein ? chip(true, "minp", "", `每份蛋白质至少 ${f.minProtein}g`) : ""}</div>` : ""}
+      <button class="btn primary big" data-wk="plan">排好这 ${f.dinners} 顿</button>
+      <div id="wk-result" aria-live="polite">${week.plan ? weekResult(week.plan) : ""}</div>
+    </div>`;
 }
+
+// One-sentence planning (docs/specs/plan-assistant.md). The sentence only fills in the form;
+// the person checks the form, and the plan comes from planner.js.
+const week = { form: null, text: "", note: "", plan: null, reader: false, busy: false };
+
+function weekResult(p) {
+  if (p.status !== "ok") {
+    const why = p.reason === "budget"
+      ? `这些条件下，${p.request.dinners} 顿最少要 <b class="num">${money(p.cheapest)}</b>。${p.maxDinners ? `现在的预算最多排 ${p.maxDinners} 顿。` : "现在的预算一顿也排不出。"}`
+      : p.reason === "not_enough_dishes" ? `菜谱库里符合条件的晚餐有 ${p.matching} 道，每道最多做两次，不够 ${p.request.dinners} 顿。可以减少顿数，或放宽一个条件。`
+      : "检查没有通过，这份方案没有显示。请换个条件再试。";
+    return `<div class="soon"><h2>这次排不出来</h2><p>${why}</p></div>`;
+  }
+  const r = p.request;
+  return `<div class="wk-plan"><div class="co-row"><span>${r.dinners} 顿 · ${r.people} 人${state.feed.isSample ? " · 示例价格" : ""}</span><b class="num">${money(p.total)}</b></div>
+    ${p.entries.map((e) => { const d = recipeById(e.recipeId); const twice = e.servings > r.people; return `<button class="wk-dish" data-open="${d.id}"><span>${d.emoji} ${esc(d.zh)}${twice ? " · 做两顿" : ""}</span><small>${d.minutes} 分钟 · 蛋白质 ${d.proteinPerServing}g</small></button>`; }).join("")}
+    <p class="note">总价按整包买齐算，不含家里常备的调料。${p.notes.includes("check_labels") ? "只排除了已知食材，过敏请看包装说明。" : ""}${p.notes.includes("halal_cert") ? "肉类请认准清真认证。" : ""}</p>
+    <div class="actions"><button class="btn primary" data-wk="use">${state.shortlist.length ? "替换现在的清单" : "加入清单"}</button>${state.shortlist.length ? '<button class="btn" data-wk="merge">加到现有清单</button>' : ""}</div></div>`;
+}
+
+async function readSentence() {
+  week.text = $("#wk-text").value.trim();
+  if (!week.text) return;
+  week.busy = true; week.plan = null; renderWeek();
+  try {
+    const res = await fetch("api/parse", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: week.text }) });
+    const { request, source } = await res.json();
+    const r = planner.normalizeRequest(request);
+    week.form = { ...r, people: r.people ?? state.filters.servings, dinners: Math.min(r.dinners ?? planner.DEFAULT_DINNERS, planner.MAX_DINNERS) };
+    const named = planner.mentionedNotExcluded(week.text, r);
+    const guessed = [r.people == null && "人数", r.dinners == null && "顿数"].filter(Boolean);
+    week.note = [
+      source === "model" ? "已填好，请核对一遍。" : "没连上理解服务，只填了一部分。请自己核对每一项，特别是不吃什么。",
+      r.avoid.length ? `我理解你不吃：${r.avoid.map((a) => planner.AVOID_ZH[a]).join("、")}。` : "我没看到忌口。",
+      named.length ? `你提到的${named.map((a) => planner.AVOID_ZH[a]).join("、")}没有排除，方案里可能会有；不能吃就在下面点上。` : "",
+      guessed.length ? `你没说${guessed.join("和")}，先用了默认值。` : "", r.dinners > planner.MAX_DINNERS ? `一次最多排 ${planner.MAX_DINNERS} 顿。` : "",
+      r.unsupported.length ? `这些目前做不到：${r.unsupported.join("、")}。` : "",
+    ].join("");
+  } catch { week.note = "没连上理解服务，请直接填下面的条件。"; }
+  week.busy = false; renderWeek();
+}
+
+$("#view-week").addEventListener("change", (e) => {
+  if (e.target.id !== "wk-budget") return;
+  const v = Number(e.target.value);
+  week.form.budget = v > 0 && v <= 2000 ? v : null; week.plan = null; renderWeek();
+});
+$("#view-week").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-wk]"); if (!b) return;
+  const { wk, k, v } = b.dataset, f = week.form;
+  if ($("#wk-text")) week.text = $("#wk-text").value;
+  if (wk === "read") { readSentence(); return; }
+  if (wk === "plan") {
+    week.plan = planner.planDinners(f, state.feed, { score: (r) => personalScore(r, state.prefs) + (state.prefs[r.id]?.like === false ? -1000 : 0) });
+    renderWeek(); $("#wk-result").scrollIntoView({ block: "nearest" }); return;
+  }
+  if (wk === "use" || wk === "merge") {
+    state.shortlist = wk === "use" ? week.plan.entries.map((x) => ({ ...x })) : mergeShortlist(state.shortlist, week.plan.entries, state.feed).shortlist;
+    if (wk === "use") state.checked = {};
+    persist(); state.tab = "shortlist"; render(); window.scrollTo(0, 0); toast("已加入清单"); return;
+  }
+  week.plan = null;
+  if (wk === "step") f[k] = Math.min(k === "people" ? 8 : planner.MAX_DINNERS, Math.max(1, f[k] + Number(b.dataset.d)));
+  if (wk === "avoid") f.avoid = f.avoid.includes(v) ? f.avoid.filter((x) => x !== v) : [...f.avoid, v];
+  if (wk === "diet") f.diet = f.diet === v ? null : v;
+  if (wk === "scope") f.budgetScope = v;
+  if (wk === "min") f.maxMinutes = f.maxMinutes === Number(v) ? null : Number(v);
+  if (wk === "protein") f.highProtein = !f.highProtein;
+  if (wk === "cuisine") f.cuisine = null;
+  if (wk === "minp") f.minProtein = null;
+  renderWeek();
+});
 
 function menuBar() {
   const entries = state.shortlist.filter((e) => recipeById(e.recipeId));
@@ -706,6 +801,8 @@ async function init() {
   persist(); render();
   motion.stagger(document.querySelectorAll("#view-recipes .card"));
   if (!state.profile) openProfile(true); else checkIncomingShare();
+  // The sentence box only appears when the reader service answers; the public site has none.
+  fetch("api/health").then((r) => (r.ok ? r.json() : null)).then((h) => { week.reader = h?.reader === true; if (state.tab === "week") renderWeek(); }).catch(() => {});
   window.addEventListener("hashchange", checkIncomingShare);
 }
 
