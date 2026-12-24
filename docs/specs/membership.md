@@ -1,95 +1,95 @@
-# SPEC：免费版和会员版
+# Spec: free and member versions
 
-> 状态：v1（2026-12-11）。规则来自 Daniel 和项目讨论：免费清单最多 4 顿，加第 5 顿时弹出会员提示（讲“多得到什么”，不讲“超出限制”）；会员不限顿数。
-> 现在没有后端和账号，**支付是模拟的**（界面上写明“演示，不会扣款”）。会员状态只经过一个函数，以后接 Stripe / RevenueCat 时只换这一处。
+> Status: v1 (2026-12-11). The rules come from Daniel and project discussions: free lists hold up to 4 meals, and adding a 5th shows a membership prompt (which talks about what you gain, not about going over a limit); members have no meal limit.
+> There is no backend or account system yet, so **payment is simulated** (the interface says "Demo: you will not be charged"). Membership status goes through a single function, so connecting Stripe or RevenueCat later means replacing only that part.
 
-## 1. 为什么要做
-App 要靠订阅赚钱（目标 A$6/月、免费用一个月）。需要先把“免费能做什么、会员多什么、在哪里付钱、付完解锁”这条路做通，才能让真实用户试，看有没有人愿意付。
+## 1. Why
+The app needs to earn money from subscriptions (target: A$6 a month, first month free). First we need the full path to work: what free users can do, what members gain, where to pay and what unlocks after payment. Then real users can try it and we can see whether anyone is willing to pay.
 
-## 2. 用户故事
-- 作为独居 / 情侣用户，我每次买一两天的菜，免费版够用，不会被打扰。
-- 作为家庭主妇，我想一次把一周的菜买齐；加到第 5 顿时 App 告诉我开会员能一次买齐、还能省多少钱，我可以试用，也可以先不加。
-- 作为想付费的用户，我可以在「我的」里直接开通，不用等弹窗。
+## 2. User stories
+- As someone living alone or in a couple, I shop for a day or two at a time. The free version is enough and does not interrupt me.
+- As a home cook for a family, I want to buy a week of food in one go. When I add a 5th meal, the app tells me that membership lets me buy it all at once and how much I would save. I can try it or decide not to add the dish yet.
+- As someone ready to pay, I can join from the Me page without waiting for a prompt.
 
-## 3. 做什么（范围）
+## 3. In scope
 
-### 免费 / 会员功能表
-| 功能 | 免费 | 会员 |
+### Free and member features
+| Feature | Free | Member |
 |---|---|---|
-| 今日特价菜谱、筛选、菜系、详情和做法 | ✓ | ✓ |
-| 清单（合并采购清单、总价、省多少） | **最多 4 顿** | 不限顿数（一周的菜一次买齐） |
-| 做饭教程、评分、收藏 | ✓ | ✓ |
-| 分享菜单给 TA | ✓ | ✓ |
-| 本周备菜：7 天计划（「本周」页） | 锁住，显示会员介绍 | ✓（功能在另一个 SPEC，未上线前显示“正在做”） |
-| 饮食日志、和上周比、按营养缺口排序 | — | ✓（见 meal-log.md，未上线） |
+| Today's dishes on special, filters, cuisines, details and methods | ✓ | ✓ |
+| List (merged shopping list, total and savings) | **Up to 4 meals** | Unlimited meals (buy a whole week at once) |
+| Step-by-step cooking, ratings, saved dishes | ✓ | ✓ |
+| Sharing a menu with someone | ✓ | ✓ |
+| Weekly meal plan: 7 days (This week tab) | Locked; shows the membership introduction | ✓ (covered by another spec; shows "on the way" until it launches) |
+| Meal log, comparison with last week, ranking by nutrition gap | — | ✓ (see meal-log.md; not live yet) |
 
-- 价格：**A$5.99/月**；新用户可以**免费试用 30 天，不用绑卡**，到期自动回到免费版，每人只能试用一次。
-- 试用从用户**点「免费试用 30 天」那一刻**开始，不是第一次打开 App 就开始。理由：大部分人第一个月用不到第 5 顿，自动开始等于白白浪费试用期；在“想一次买齐”的那一刻开始试用，最能感受到会员的价值。
-- 两个开通入口：① 加第 5 顿时弹出的会员提示；② 「我的」页顶部的会员卡片。首页“一次买齐一周的菜”卡片和「本周」页也打开同一个会员提示。
-- 开通成功后：弹窗关闭，**刚才没加进去的那道菜自动加入清单**，提示“已开通会员”。
+- Price: **A$5.99/month**. New users get a **30-day free trial with no card needed**. It returns to the free plan automatically when it ends, and each person can use it once.
+- The trial starts **when the user taps "Try free for 30 days"**, not when they first open the app. Reason: most people never reach a 5th meal in their first month, so an automatic start would waste the trial. Starting it when someone wants to buy everything at once is when membership feels most valuable.
+- Two ways to join: ① the membership prompt when adding a 5th meal; ② the membership card at the top of the Me page. The "Shop for the whole week at once" card on the home page and the This week tab open the same prompt.
+- After joining, the dialog closes, **the dish that was not added goes into the list automatically** and a message says "You're a member".
 
-## 4. 不做什么
-- 不接真实支付、不做账号（需要后端，见第 9 节）。
-- 不做年费价（还没有数据支持，先只卖月费）。
-- 不限制免费用户的筛选、做法、分享、收藏。
-- 改人数（顶部 “2 人”）后清单变成超过 4 顿，**不倒扣**已加的菜，只拦之后的新增。
+## 4. Out of scope
+- Real payments and accounts (these need a backend, see section 9).
+- An annual price (there is no data to support one yet; start with monthly only).
+- Limits on filters, methods, sharing or saved dishes for free users.
+- If changing the number of people (the "2 people" control at the top) takes the list over 4 meals, dishes already added **are not removed**. Only new additions are blocked.
 
-## 5. 规则和计算
+## 5. Rules and calculations
 
-### 怎么算“顿”
-- 只有**主食**（courses 里有 `main`）算顿，**配菜不算**：一顿饭 = 一道主食 + 随便几道配菜。
-- 一道主食算几顿 = 这道菜的份数 ÷ 人数（顶部人数），四舍五入，**至少 1 顿**。
-  - 例：2 人，红烧鸡做 2 份 = 1 顿；做 4 份（多做一顿明天吃）= 2 顿；做 3 份 = 1.5 → 2 顿。
-- 清单总顿数 = 所有主食的顿数相加。
-- 免费版：加菜、加份数、导入分享菜单之后，如果总顿数 **> 4**，就弹会员提示，这次操作不生效。会员不检查。
+### How meals are counted
+- Only **mains** (`main` in courses) count as meals; **sides do not**. One meal = one main + any number of sides.
+- Meals for one main = serves of the dish ÷ number of people (set at the top), rounded, **at least 1**.
+  - Example for 2 people: 2 serves of braised chicken = 1 meal; 4 serves (extra for tomorrow) = 2 meals; 3 serves = 1.5 → 2 meals.
+- Total meals in the list = the sum over all mains.
+- Free version: if the total is **> 4** after adding a dish, adding serves or importing a shared menu, the membership prompt appears and the action does not go through. Members are not checked.
 
-### 会员状态
-- 存本地 `member`：`{ plan: "trial" | "monthly", start, until, trialUsed, simulated: true }`。
-- 会员有效 = 现在 < `until`。试用 `until` = 开始 + 30 天；月费 `until` = 开始 + 1 个月（演示用，不自动续费）。
-- 「取消会员」（演示用）把 `until` 设为现在，`trialUsed` 保留。
+### Membership status
+- Stored on the phone in `member`: `{ plan: "trial" | "monthly", start, until, trialUsed, simulated: true }`.
+- Membership is active while now < `until`. Trial `until` = start + 30 days; monthly `until` = start + 1 month (for demonstration; it does not renew).
+- "Cancel membership" (demo) sets `until` to now and keeps `trialUsed`.
 
-| 情况 | 输入 | 期望结果 |
+| Case | Input | Expected result |
 |---|---|---|
-| 正常 | 2 人，清单 4 道主食各 2 份，免费 | 4 顿，再加第 5 道主食 → 弹会员提示，没加进去 |
-| 配菜不算 | 同上，再加 1 道配菜 | 加进去了，还是 4 顿 |
-| 多做一顿 | 2 人，1 道主食 4 份 | 算 2 顿 |
-| 四舍五入 | 2 人，1 道主食 3 份 | 算 2 顿；1 人 1 份 = 1 顿；4 人 1 份 = 1 顿（至少 1 顿） |
-| 加份数 | 免费，4 顿，把某道主食从 2 份加到 4 份 | 弹会员提示，份数不变 |
-| 会员 | 会员，第 5、6…顿 | 直接加，不弹 |
-| 试用 | 12 月 1 日点试用 | 12 月 31 日前是会员，31 日到点后回到免费；不能再试用 |
-| 到期后 | 免费，清单里已有 6 顿 | 已有的不删，可以减，但不能再加主食 |
-| 导入分享 | 免费，已有 3 顿，对方分享 3 道主食 | 先导入能放下的 1 道，其余弹会员提示 |
-| 省多少 | 加第 5 顿时 | 提示里显示 “5 顿整包买齐比平时省 $X”，X = 加上这道后的采购清单省的钱；X < $0.50 不显示这句 |
+| Normal | 2 people, 4 mains with 2 serves each in the list, free | 4 meals; adding a 5th main → membership prompt, not added |
+| Sides don't count | As above, add 1 side | Added; still 4 meals |
+| Cooking extra | 2 people, 1 main with 4 serves | Counts as 2 meals |
+| Rounding | 2 people, 1 main with 3 serves | 2 meals; 1 person with 1 serve = 1 meal; 4 people with 1 serve = 1 meal (at least 1) |
+| Adding serves | Free, 4 meals, raise a main from 2 to 4 serves | Membership prompt; serves do not change |
+| Member | Member adds a 5th, 6th… meal | Added directly, no prompt |
+| Trial | Trial started on 1 December | Member until 31 December; returns to free when the time is up on the 31st; cannot start another trial |
+| After expiry | Free, 6 meals already in the list | Existing dishes stay and can be reduced, but no more mains can be added |
+| Importing a shared menu | Free, 3 meals already, shared menu has 3 mains | Imports the 1 that fits; the rest trigger the membership prompt |
+| Savings | Adding a 5th meal | The prompt shows "5 meals in full packs cost $X less than usual", where X = savings on the shopping list including this dish; hidden if X < $0.50 |
 
-## 6. 界面
-- **会员提示（底部弹窗）**，标题「一次买齐一周的菜」：
-  - 一句话：“清单已经有 4 顿了。开通会员，5 顿一起买，整包买齐比平时省 $X。”（从首页卡片 /「本周」/「我的」打开时，换成通用的“一张清单买齐一周的菜，算好总价和省多少。”）
-  - 权益：清单不限顿数 ✓；本周备菜（即将上线）；饮食日志和营养缺口（即将上线）。
-  - 主按钮：没试用过 =「免费试用 30 天」，试用过 =「开通会员 · A$5.99/月」。
-  - 次按钮：「换掉清单里的一道」（去清单页）；文字按钮「先不用」。
-  - 小字：“试用不用绑卡，到期自动回到免费版。演示版：不会真的扣款。”
-- **开通会员（模拟付款页）**：显示 A$5.99/月、“演示版，不会扣款”，按钮「模拟支付成功」。
-- **「我的」页顶部会员卡片**：免费 =「免费版 · 清单最多 4 顿」+ 开通按钮；会员 =「会员 · 试用中 / 月费，到 X 月 X 日」+「取消会员（演示）」。
-- **清单页**：免费用户顶部一行“已用 3 / 4 顿（免费版）”。
-- 首页“一次买齐一周的菜”卡片：会员不显示锁。
-- 「本周」页：免费 = 会员介绍 + 开通按钮；会员 = 现有“正在做”说明。
+## 6. Interface
+- **Membership prompt (bottom sheet)**, titled "Shop for the whole week at once":
+  - One sentence: "Your list already has 4 meals. Become a member to buy all 5 at once, saving $X on full packs." (When opened from the home page card, This week or Me, it uses the general text: "One list for the whole week's food, with the total and your savings worked out.")
+  - Benefits: unlimited meals in your list ✓; weekly meal plan (coming soon); meal log and nutrition gaps (coming soon).
+  - Main button: "Try free for 30 days" if the trial has not been used, otherwise "Join · A$5.99/month".
+  - Second button: "Swap a dish in my list" (opens the List page). Text button: "Not now".
+  - Small print: "No card needed for the trial; you go back to the free plan when it ends. Demo: you will not be charged."
+- **Joining (simulated payment page):** shows A$5.99/month and "Demo: you will not be charged", with a "Simulate payment" button.
+- **Membership card at the top of Me:** free = "Free · Lists up to 4 meals" + a join button; member = "Member · free trial / monthly, until <date>" + "Cancel membership (demo)".
+- **List page:** free users see a line at the top, "3/4 free meals used".
+- "Shop for the whole week at once" card on the home page: no lock for members.
+- This week tab: free = membership introduction + join button; member = the existing "on the way" message.
 
-## 7. 验收标准（Daniel 在手机预览里逐条检查）
-- [ ] 清空数据后，「我的」顶部显示“免费版 · 清单最多 4 顿”。
-- [ ] 加 4 道主食（2 人 2 份）都能加；加第 5 道主食弹出会员提示，写着省多少钱，菜没有加进去。
-- [ ] 加配菜不受限制。
-- [ ] 在提示里点「免费试用 30 天」，提示关闭，刚才那道菜进了清单，「我的」显示“试用中，到 X 月 X 日”。
-- [ ] 点「取消会员（演示）」后回到免费版，再点开通按钮变成「开通会员 · A$5.99/月」→ 模拟付款页 → 「模拟支付成功」后解锁。
-- [ ] 清单页免费用户能看到“已用 X / 4 顿”。
-- [ ] 「本周」页免费时显示会员介绍，会员时显示“正在做”。
-- [ ] 所有付款相关的地方都写着“演示，不会扣款”。
-- [ ] 390px 宽度下不挤、不溢出。
+## 7. Acceptance criteria (Daniel checks each one in the phone preview)
+- [ ] After clearing the data, the top of Me shows "Free · Lists up to 4 meals".
+- [ ] 4 mains (2 people, 2 serves) can all be added. Adding a 5th main shows the membership prompt with the savings, and the dish is not added.
+- [ ] Sides can be added without a limit.
+- [ ] Tapping "Try free for 30 days" closes the prompt, adds that dish to the list, and Me shows the free trial and its end date.
+- [ ] "Cancel membership (demo)" returns to the free plan. The join button is then "Join · A$5.99/month" → simulated payment page → unlocked after "Simulate payment".
+- [ ] Free users see "X/4 free meals used" on the List page.
+- [ ] This week shows the membership introduction to free users and "on the way" to members.
+- [ ] Every payment screen says that this is a demo and nothing will be charged.
+- [ ] Nothing is cramped or overflows at 390px.
 
-## 8. 数据和隐私
-- 只存手机本地（`sa.v1.member`），不上传，不需要密钥。
-- 本地会员状态可以被用户改掉，只能用来演示和测付费意愿，**不能当真的权限**。
+## 8. Data and privacy
+- Stored only on the phone (`sa.v1.member`), not uploaded; no key is needed.
+- Users can edit the membership status stored on their phone, so it is only good for demonstrations and testing willingness to pay. It **must not be used as real access control**.
 
-## 9. 接真实支付需要什么（以后做，需要 Daniel 决定 / 提供）
-- 后端和账号：Supabase（登录 + 存会员状态），会员状态以服务器为准。
-- 网页收款：Stripe Checkout（需要 Daniel 注册 Stripe、绑定澳洲银行账户和 ABN）；以后上 App Store 用 RevenueCat 管内购。
-- Stripe 回调（webhook）写入会员状态 → App 打开时从服务器读。到时只需替换 `app.js` 里的 `entitlement()` 和 `startTrial()/purchase()`。
+## 9. What real payments need (later; Daniel to decide or provide)
+- Backend and accounts: Supabase (sign-in + stored membership status), with the server as the source of truth.
+- Web payments: Stripe Checkout (Daniel needs to register with Stripe and connect an Australian bank account and ABN). For the App Store later, RevenueCat to manage in-app purchases.
+- A Stripe webhook writes the membership status → the app reads it from the server on launch. Only `entitlement()` and `startTrial()/purchase()` in `app.js` will need replacing.

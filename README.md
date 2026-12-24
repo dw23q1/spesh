@@ -1,39 +1,41 @@
-# 超市助手 Supermarket Assistant
+# Spesh
 
-每天根据 Coles（悉尼 CBD）的真实打折商品，生成又便宜又健康的菜单。筛选人数、蛋白质、清真、特价优先或不看特价，加入「清单」后自动合并成采购清单，做完可以评价。
+Spesh turns the real specials at Coles (Sydney CBD) into cheap, healthy dinners every day. Set the number of people, protein and halal filters, choose Deals or Healthy, and add dishes to your list. Spesh merges them into one shopping list, and you can rate each dish after cooking it.
 
-计划书见 [docs/PLAN.md](docs/PLAN.md)。
+**Try it:** [dw23q1.github.io/spesh/?lang=en](https://dw23q1.github.io/spesh/?lang=en) (the app is available in English and Chinese)
 
-## 快速开始
+The product plan is in [docs/PLAN.md](docs/PLAN.md).
+
+## Quick start
 ```bash
-python3 pipeline/generate.py        # 用示例数据生成 web/data/today.json
-python3 -m http.server 8000 -d web  # 打开 http://localhost:8000
-npm test                            # JS + Python 测试
-python3 scripts/build_demo.py       # 打包成单文件 dist/demo.html
-npm run assistant                   # 本地版，「本周」页多一个一句话输入框（要有模型服务，见 agent/llm.mjs）
+python3 pipeline/generate.py        # build web/data/today.json from the sample data
+python3 -m http.server 8000 -d web  # open http://localhost:8000
+npm test                            # JS + Python tests
+python3 scripts/build_demo.py       # bundle everything into dist/demo.html
+npm run assistant                   # local version: adds a one-sentence input to the This week tab (needs a model service, see agent/llm.mjs)
 ```
 
-「本周」页的一句话排菜：模型只负责听懂，忌口、选菜、算钱都由代码完成。评测结果和准出结论见 [docs/evaluation/round-1.md](docs/evaluation/round-1.md)。
+How one-sentence planning works on the This week tab: the model only reads the request. Code handles the foods to leave out, picks the dishes and adds up the cost. The evaluation results and release decision are in [docs/evaluation/round-1.md](docs/evaluation/round-1.md).
 
-## 开发流程
-每个改动都走 PR，Daniel 审核后合并到 `main`。规则见 [CLAUDE.md](CLAUDE.md)，新功能先按 [docs/specs/TEMPLATE.md](docs/specs/TEMPLATE.md) 写 SPEC。
+## Development workflow
+Every change goes through a PR, which Daniel reviews and merges into `main`. The rules are in [CLAUDE.md](CLAUDE.md). New features start with a spec based on [docs/specs/TEMPLATE.md](docs/specs/TEMPLATE.md).
 
-- **自动测试**：每个 PR 都会跑 `npm test` 和数据一致性检查，PR 页面底部显示 ✅ 或 ❌。
-- **预览网址**：每个 PR 自动发布到 `https://dw23q1.github.io/spesh/pr-preview/pr-<编号>/`，机器人会在 PR 里留言附二维码，手机扫码即可验收。PR 关闭后预览自动删除。
-- **正式网址**：合并到 `main` 后发布到 `https://dw23q1.github.io/spesh/`。
+- **Automated tests:** every PR runs `npm test` and a data consistency check. The result (✅ or ❌) appears at the bottom of the PR page.
+- **Preview link:** every PR is published to `https://dw23q1.github.io/spesh/pr-preview/pr-<number>/`. A bot comments on the PR with a QR code, so the change can be checked on a phone. The preview is removed when the PR is closed.
+- **Live site:** merging into `main` publishes to `https://dw23q1.github.io/spesh/`.
 
-## 接真实数据
-用自己的抓取工具（例如 Hermes agent）按 [docs/DATA_FORMAT.md](docs/DATA_FORMAT.md) 的格式输出 `data/raw/coles_YYYY-MM-DD.csv`，然后运行 `scripts/daily.sh`。也可以用 Apify：`APIFY_TOKEN=... scripts/daily.sh fetch`。前 4 周价格历史不足，特价会显示「未核实」。
+## Using real data
+Use your own scraper (for example, a Hermes agent) to write `data/raw/coles_YYYY-MM-DD.csv` in the format described in [docs/DATA_FORMAT.md](docs/DATA_FORMAT.md), then run `scripts/daily.sh`. Apify also works: `APIFY_TOKEN=... scripts/daily.sh fetch`. For the first 4 weeks there is not enough price history, so specials are shown as unverified.
 
-> 示例数据（`pipeline/sample/`）的价格是演示用的，不是 Coles 真实价格。营养值为估算，上线前需用 AFCD 原始数据核对。
+> Prices in the sample data (`pipeline/sample/`) are for demonstration only and are not real Coles prices. Nutrition values are estimates and must be checked against the original AFCD data before launch.
 
-## 目录
-| 路径 | 作用 |
+## Project structure
+| Path | Purpose |
 |---|---|
-| `pipeline/sources.py` | 读取任何抓取工具输出的 CSV/JSON（格式见 [docs/DATA_FORMAT.md](docs/DATA_FORMAT.md)） |
-| `pipeline/fetch_specials.py` | 可选：调 Apify actor `clearpath/coles-scraper` 抓价格 |
-| `pipeline/generate.py` | 匹配食材、判断真打折、算营养与成本、排序，输出 today.json |
-| `pipeline/ingredients.json` | 食材 → 商品匹配规则 + 营养值 |
-| `pipeline/recipes_library.json` | 预设食谱模板 |
-| `web/` | 无构建步骤的静态网页（手机优先） |
-| `scripts/daily.sh` | 每天/每周的定时任务入口 |
+| `pipeline/sources.py` | Reads CSV/JSON from any scraper (format: [docs/DATA_FORMAT.md](docs/DATA_FORMAT.md)) |
+| `pipeline/fetch_specials.py` | Optional: fetches prices with the Apify actor `clearpath/coles-scraper` |
+| `pipeline/generate.py` | Matches ingredients, checks whether deals are real, works out nutrition and cost, ranks dishes and writes today.json |
+| `pipeline/ingredients.json` | Ingredients → product matching rules + nutrition values |
+| `pipeline/recipes_library.json` | Preset recipe templates |
+| `web/` | Static, mobile-first web app with no build step |
+| `scripts/daily.sh` | Entry point for the daily and weekly scheduled jobs |

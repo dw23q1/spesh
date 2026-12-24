@@ -1,49 +1,49 @@
-# SPEC：界面重做（方向 A 番茄红）
+# Spec: UI redesign (direction A, tomato red)
 
-## 1. 为什么要做
-旧界面像表格，不像点餐 App。目标是上架 App Store，所以从这一版开始按 iOS 的规范来做，以后迁到 Expo 时可以直接照搬。
+## 1. Why
+The old interface looks like a spreadsheet, not a food ordering app. The goal is to launch on the App Store, so from this version on we follow iOS conventions, which can be carried over directly when we move to Expo.
 
-## 2. 用户故事
-- 作为第一次打开的用户，我想一眼看到今天最划算的菜和能省多少钱，这样马上就想点进去。
-- 作为忙碌的用户，我想一下就把菜加进清单，不用打开详情。
+## 2. User stories
+- As a first-time user, I want to see today's best-value dishes and how much I can save at a glance, so that I want to tap straight away.
+- As a busy user, I want to add a dish to my list in one tap without opening its details.
 
-## 3. 做什么（范围）
-- 设计变量：`web/tokens.css`，分两层。原始值（`--o-*`）和按用途命名的值（如 `--brand`）。组件只用第二层。
-- 首页：红色头部（门店、人数、标题、平均每份价格、特价优先或无特价、蛋白质优先、清真），下面是吸顶的菜系条和主食/配菜切换。
-- 菜品卡：大图位置（还没有图时先用菜的图标）、黄色“省 $X”（按当前人数算）、蛋白质角标、菜名、菜系 · 类型 · 时间、红色粗体每份价格和划掉的原价、圆形红色加号。
-- 底部导航四个栏目：今日、本周、清单、我的。图标用线条 SVG。「本周」这一版先说明“正在做”，下一个 PR 实现。
-- 动画：加入时按钮弹一下、底部菜单条滑入、详情从下往上弹出。系统开启“减少动态效果”时全部关闭。
-- 「备选」统一改叫「清单」，和底部导航一致。
+## 3. In scope
+- Design tokens in `web/tokens.css`, in two layers: raw values (`--o-*`) and values named by purpose (such as `--brand`). Components use only the second layer.
+- Home page: a red header (store, number of people, title, average price per serve, Deals or Healthy, protein first, halal), then a sticky cuisine bar and a Mains / Sides switch.
+- Dish cards: space for a large photo (the dish's icon until there is one), a yellow "Save $X" badge (for the current number of people), a protein badge, name, cuisine · course · time, price per serve in bold red with the crossed-out usual price, and a round red plus button.
+- Four tabs at the bottom: Today, This week, List and Me, with line icons in SVG. This week says "on the way" in this version and will be built in the next PR.
+- Animation: the button bounces when a dish is added, the bottom menu bar slides in and details slide up from the bottom. All of it is off when "Reduce motion" is on.
+- Rename "Shortlist" to "List" everywhere, to match the bottom tabs.
 
-## 4. 不做什么
-- 菜品照片（等 Daniel 定用 AI 生成还是图库；数据里加了可选的 `image` 字段位置，卡片已支持）。
-- 一周备菜功能本身（见 week-plan.md）。
+## 4. Out of scope
+- Dish photos (waiting for Daniel to choose between AI and stock photos; the data has room for an optional `image` field, and cards already support it).
+- The weekly meal plan itself (see week-plan.md).
 
-## 5. 规则和计算
-- 卡片上的“省 $X” = （平时每份成本 − 现在每份成本）× 人数，小于 $0.50 不显示。
-- 标题下的平均价格 = 当前筛选结果的每份成本平均值。
-- 触控区域不小于 44pt；文字和背景对比度不低于 4.5:1。
+## 5. Rules and calculations
+- "Save $X" on a card = (usual cost per serve − current cost per serve) × number of people; hidden if less than $0.50.
+- Average price under the title = the average cost per serve of the dishes that match the current filters.
+- Touch targets are at least 44pt; text contrast is at least 4.5:1.
 
-## 6. 界面
-见视觉预览 https://claude.ai/artifact/Di1H739EBXnfZVZmFw7HTU 的 A 方案。
+## 6. Interface
+See option A in the visual preview: https://claude.ai/artifact/Di1H739EBXnfZVZmFw7HTU
 
-## 7. 验收标准（Daniel 在手机预览里逐条检查）
-- [ ] 首页是红色头部、黄色“省”标签、大卡片、圆形红色加号。
-- [ ] 点加号后变成绿色对勾，底部出现黑色菜单条，显示总价。
-- [ ] 菜系条往上滑时会吸在顶部。
-- [ ] 底部导航有今日、本周、清单、我的，四个都能点。
-- [ ] 价格旁边写着“示例价格”。
+## 7. Acceptance criteria (Daniel checks each one in the phone preview)
+- [ ] The home page has a red header, yellow "Save" badges, large cards and round red plus buttons.
+- [ ] Tapping the plus turns it into a green tick, and a black menu bar with the total appears at the bottom.
+- [ ] The cuisine bar sticks to the top when scrolling.
+- [ ] The bottom has Today, This week, List and Me, and all four can be tapped.
+- [ ] "Sample prices" is shown next to the prices.
 
-## 8. 数据和隐私
-没有新数据。字体 Archivo Black 从 Google Fonts 加载，只用于数字，加载失败时用系统字体。
+## 8. Data and privacy
+No new data. The Archivo Black font is loaded from Google Fonts and used only for numbers; if it fails to load, the system font is used.
 
-## 9. 待定问题
-- 菜品图片方案。
+## 9. Open questions
+- What to use for dish photos.
 
-## 2026-12-09 更新：两列卡片
-Daniel 发了参考图，要「两个菜并排」。
-- 首页和「我的」的菜品列表改成两列网格，卡片为白底细边框，方形图片在上。
-- 卡片从上到下：「省 $X」角标（在图上）、大号蛋白质克数、菜名（最多两行）、菜系 · 类型 · 分钟 · 清真、每份价格和加号按钮。
-- 卡片里的长说明换成一行短字：清单为空时写「整包 $X」，清单不为空时写「加入 +$X」，已加入写「已在清单」。总价解释仍在底部菜单栏。
-- 列表上方加「一次买齐一周的菜」入口卡（带锁），点开进「本周」tab，作为以后的会员入口。
-- 验收：390px 宽度下两列不挤、加号至少 44pt、菜名过长时截成两行。
+## Update, 2026-12-09: two-column cards
+Daniel sent a reference image and asked for two dishes side by side.
+- The dish lists on the home page and Me become a two-column grid of white cards with a thin border and a square photo at the top.
+- Each card shows, from top to bottom: "Save $X" badge (on the photo), protein in large type, name (up to two lines), cuisine · course · minutes · halal, price per serve and the plus button.
+- The long explanation on each card becomes one short line: "Full packs $X" when the list is empty, "Add +$X" when it is not, and "In your list" once added. The total is still explained in the bottom menu bar.
+- Add a "Shop for the whole week at once" card (with a lock) above the list. It opens the This week tab and will be an entry point for membership.
+- Acceptance: two columns are not cramped at 390px, the plus is at least 44pt, and long names are cut off after two lines.

@@ -1,51 +1,51 @@
-# SPEC：交互过渡效果
+# Spec: interaction transitions
 
-## 1. 为什么要做
-要录 60 秒演示视频。现在切换页面、打开关闭面板、切换「特价优先 / 无特价」都是瞬间跳变，看起来生硬。目标是“顺滑、不突兀”，不是“炫”。
+## 1. Why
+We are recording a 60-second demo video. Switching pages, opening and closing sheets, and switching between Deals and Healthy all jump instantly and feel stiff. The goal is smooth and unobtrusive, not flashy.
 
-## 2. 用户故事
-- 作为看演示视频的人，我想看清点了什么、页面怎么变的，这样能跟上主流程。
-- 作为用户，我想在切换「特价优先 / 无特价」时看到菜是怎么重新排序的，而不是整页突然换掉。
+## 2. User stories
+- As someone watching the demo, I want to see what was tapped and how the page changed so that I can follow the main flow.
+- As a user switching between Deals and Healthy, I want to see how the dishes are reordered instead of the whole page changing at once.
 
-## 3. 做什么（范围）
-- **特价优先 ↔ 无特价（重点）**：开关下面的白色滑块滑到新位置；菜品卡片从旧位置移动到新位置；「省 $X」和划线原价先淡出（切到无特价）或在排好后淡入（切到特价优先）。其他筛选（菜系、类型、清真、蛋白质优先）也用同一种重新排序动画。
-- **底部面板**（菜品详情、评价、分享）：背景淡入，面板从下往上滑出；关闭时滑下去；点背景、点 ✕、或在面板顶部向下拖都能关闭。面板内容更新（加入清单、点星星）时不再重播进入动画，也不跳回顶部。
-- **做饭模式**：从右侧滑入，退出向右滑出；下一步内容从右边进来，上一步从左边进来；进度条平滑变化。
-- **点击反馈**：所有按钮按下时缩小到 0.97；「分享给 TA」点了以后显示“分享中…”并禁用，防止连点。
-- **列表出现**：首次打开时卡片依次淡入加上移，总时长不超过 300ms；照片加载完淡入，已经加载过的照片不再闪。
-- **tab 切换**：淡入 150ms（tab 是平级页面，不左右滑）。
-- 底部黑色菜单条只在第一次出现时上升，之后不重播。
+## 3. In scope
+- **Deals ↔ Healthy (the priority):** the white slider under the switch moves to its new position, and dish cards move from their old positions to their new ones. "Save $X" and the crossed-out price fade out first (switching to Healthy) or fade in after the cards settle (switching to Deals). Other filters (cuisine, course, halal, protein) use the same reordering animation.
+- **Bottom sheets** (dish details, rating, sharing): the background fades in and the sheet slides up from the bottom; on closing, it slides down. Tapping the background, tapping ✕ or dragging down from the top of the sheet all close it. Updating the sheet (adding to the list, tapping stars) no longer replays the opening animation or jumps back to the top.
+- **Cooking mode:** slides in from the right and out to the right. The next step comes in from the right, the previous step from the left, and the progress bar changes smoothly.
+- **Tap feedback:** every button shrinks to 0.97 when pressed. After tapping Share, the button shows "Sharing…" and is disabled to prevent repeated taps.
+- **List appearance:** on first load, cards fade in and move up one after another, within 300ms in total. Photos fade in once loaded, and photos already loaded no longer flash.
+- **Tab changes:** a 150ms fade (tabs are at the same level, so they do not slide sideways).
+- The black menu bar at the bottom slides up only the first time it appears.
 
-## 4. 不做什么
-- 不改业务逻辑、数据结构、接口和文案（“分享中…”是加载状态，除外）。
-- 不把筛选改成底部面板（Daniel 2026-12-11 决定保留在红色头部）。
-- 不做启动页动画、弹性曲线、手机返回手势关闭面板。
-- 不加第三方库。
+## 4. Out of scope
+- Changes to business logic, data structures, interfaces or text (except "Sharing…", which is a loading state).
+- Moving the filters into a bottom sheet (Daniel decided on 2026-12-11 to keep them in the red header).
+- Launch animation, spring curves, and closing sheets with the phone's back gesture.
+- Third-party libraries.
 
-## 5. 规则和计算
-| 参数 | 值 |
+## 5. Rules and calculations
+| Parameter | Value |
 |---|---|
-| 时长 | 150 / 220 / 280ms，统一在 `web/motion.css` |
-| 曲线 | 进入 ease-out，退出 ease-in |
-| 列表依次出现 | 单项 200ms，延迟合计不超过 100ms，总时长 ≤ 300ms |
-| 下滑关闭 | 拖动超过 80px 或快速下滑即关闭，否则弹回 |
-| 动画属性 | 只用 transform 和 opacity |
-| 系统开启“减少动态效果” | 去掉所有位移和缩放，只保留淡入淡出 |
+| Duration | 150 / 220 / 280ms, all set in `web/motion.css` |
+| Easing | ease-out to enter, ease-in to leave |
+| Staggered list | 200ms per item, up to 100ms of delay in total, ≤ 300ms overall |
+| Drag to close | Closes after dragging more than 80px or on a fast downward swipe; otherwise springs back |
+| Animated properties | transform and opacity only |
+| "Reduce motion" is on | No movement or scaling; fades only |
 
-## 6. 界面
-没有新的页面或按钮。面板顶部多一个灰色小横条（拖动把手）。
+## 6. Interface
+No new pages or buttons. Sheets gain a small grey bar at the top (the drag handle).
 
-## 7. 验收标准（Daniel 在手机预览里逐条检查）
-- [ ] 在今日页点「特价优先」↔「无特价」：白色滑块滑过去，卡片移动到新位置，「省 $X」淡出/淡入，没有整页闪一下。
-- [ ] 点菜品照片：面板从下往上滑出；点加入清单后面板不跳、不重播动画。
-- [ ] 面板能用 ✕、点背景、向下拖三种方式关闭，关闭时向下滑走。
-- [ ] 清单 → 开始做：做饭页从右边滑入；下一步/上一步方向正确；✕ 退出时向右滑出；做好了 → 评价面板从下往上出现；点星星不跳。
-- [ ] 按任何按钮都有轻微缩小；连点「分享给 TA」只弹一次分享。
-- [ ] 点加号时底部菜单条不再每次重新弹出。
-- [ ] iPhone 设置 → 辅助功能 → 动态效果 → 打开“减弱动态效果”后，只剩淡入淡出。
+## 7. Acceptance criteria (Daniel checks each one in the phone preview)
+- [ ] Switching Deals ↔ Healthy on Today: the white slider moves across, cards move to their new positions, "Save $X" fades in or out, and the page does not flash.
+- [ ] Tapping a dish photo slides the sheet up from the bottom; adding to the list does not make the sheet jump or replay its animation.
+- [ ] The sheet closes in three ways (✕, tapping the background, dragging down) and slides down each time.
+- [ ] List → Cook: the cooking page slides in from the right; Next and Back move in the correct direction; ✕ slides it out to the right; Done! → the rating sheet comes up from the bottom; tapping stars does not make it jump.
+- [ ] Every button shrinks slightly when pressed; tapping Share repeatedly opens sharing only once.
+- [ ] Tapping the plus no longer makes the bottom menu bar pop up again each time.
+- [ ] After turning on iPhone Settings → Accessibility → Motion → Reduce Motion, only fades remain.
 
-## 8. 数据和隐私
-不涉及数据。
+## 8. Data and privacy
+No data involved.
 
-## 9. 待定问题
-- 无。
+## 9. Open questions
+- None.

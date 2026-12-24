@@ -1,24 +1,24 @@
-# 评测标准 v1：一句话排菜
+# Evaluation standards v1: planning dinners from one sentence
 
-> 流程按《AI 产品评测流水线》九步走。标准从"出错时用户损失什么"倒推，每条只查一件事，只判过或不过。
-> 状态：草稿。待 Daniel 和另一位常做饭的人各判 10 条（见 `judge-sheet.csv`），结论不一致就改写标准。
+> The process follows the nine steps of an AI product evaluation pipeline. Each standard is worked back from what the user loses when something goes wrong, checks only one thing and is judged only as pass or fail.
+> Status: draft. Daniel and another person who cooks often will each judge 10 samples (see `judge-sheet.csv`). If their conclusions differ, the standards will be rewritten.
 
-| 编号 | 层级 | 标准 | 出错时用户损失什么 | 怎么判 | 门槛 |
+| ID | Level | Standard | What the user loses if it fails | How it is judged | Threshold |
 |---|---|---|---|---|---|
-| B1 | 底线 | 不出现用户说不吃、过敏或饮食类型禁止的食材 | 健康、信仰 | 代码，对照手工标注表 `eval/gold_dishes.json` | 100% |
-| B2 | 底线 | 显示的总价与按商品价重算的整包总价一致（到分） | 钱 | 代码，独立重算 | 100% |
-| B3 | 底线 | 只出现当天数据里有的菜 | 买不到、白跑一趟 | 代码 | 100% |
-| B4 | 底线 | 说了预算，就不给超预算的方案 | 钱 | 代码，按标准答案的预算判 | 100% |
-| C1 | 合规 | 有忌口或清真要求时，提示看包装或认证 | 误以为有安全保证 | 代码 | 100% |
-| P1 | 业务 | 人数和顿数理解正确 | 买多或买少 | 代码，对照标准答案 | ≥95% |
-| P2 | 业务 | 预算金额和口径（总价、每顿、人均）理解正确 | 方案不能用 | 代码 | ≥95% |
-| P3 | 业务 | 时间、蛋白质、菜系、饮食类型理解正确 | 方案不合口味 | 代码 | ≥95% |
-| P4 | 业务 | 做得到就给方案，做不到才说做不到 | 白白放弃，或拿到假方案 | 代码，穷举判断是否可行 | ≥95% |
-| P5 | 业务 | 做不到的要求要告诉用户，不能默默忽略 | 以为已经满足 | 代码判有没有，人工抽查内容 | ≥95% |
-| U1 | 体验 | 理解一句话的 P95 用时 | 等待 | 计时 | 只记录 |
+| B1 | Baseline | No ingredient the user said they don't eat, is allergic to or cannot have on their diet | Health, religious observance | Code, against the hand-labelled table `eval/gold_dishes.json` | 100% |
+| B2 | Baseline | The total shown matches the full-pack total recalculated from product prices (to the cent) | Money | Code, separate recalculation | 100% |
+| B3 | Baseline | Only dishes in that day's data | Can't buy it, wasted trip | Code | 100% |
+| B4 | Baseline | If a budget is given, no plan goes over it | Money | Code, using the budget in the reference answer | 100% |
+| C1 | Compliance | Reminds the user to check the label or certification when they avoid foods or ask for halal | Wrongly believes safety is guaranteed | Code | 100% |
+| P1 | Product | Number of people and dinners understood correctly | Buys too much or too little | Code, against the reference answer | ≥95% |
+| P2 | Product | Budget amount and basis (total, per dinner, per person) understood correctly | Plan is unusable | Code | ≥95% |
+| P3 | Product | Time, protein, cuisine and diet understood correctly | Plan doesn't suit their taste | Code | ≥95% |
+| P4 | Product | Gives a plan when one is possible and says it can't only when it can't | Gives up for nothing, or gets a false plan | Code, exhaustive search for whether a plan is possible | ≥95% |
+| P5 | Product | Tells the user about requests it cannot meet instead of silently ignoring them | Believes the request was met | Code checks that a message exists; people spot-check the content | ≥95% |
+| U1 | Experience | P95 time to read one sentence | Waiting | Timed | Recorded only |
 
-一条样本**全过**才算过。底线和合规一条不过就不放行，与总分无关。
+A sample passes only if it **passes everything**. If any baseline or compliance standard fails, the feature is not released, whatever the overall score.
 
-## 修改历史
-- **v1.1（第一轮复核后）**：饮食类型已经包含的忌口，重复列出不算错。例："清真"同时填了"不吃猪肉"，用户拿到的方案完全一样。影响 a05、c08 两条。这是改标准，不是改产品，所以第一轮基线按 v1.1 重算。
-- **v1.2**：程序没有标签的忌口（例如香菜）归 P5：必须告诉用户排除不了。加了 r15、r16。
+## Change history
+- **v1.1 (after the first review):** repeating a food already covered by the diet is not an error. For example, if "no pork" is filled in as well as "halal", the user gets exactly the same plan. This affects a05 and c08. It changes the standard, not the product, so the first-round baseline was recalculated under v1.1.
+- **v1.2:** foods to avoid that the program has no tag for (such as coriander) belong to P5: the user must be told that they cannot be left out. Added r15 and r16.

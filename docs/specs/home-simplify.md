@@ -1,54 +1,54 @@
-# SPEC：首页和菜卡简化 + 头部筛选液态玻璃
+# Spec: simpler home page and dish cards + glass header filters
 
-## 1. 为什么要做
-首页第一张菜卡要到 435px 才出现（390×844 屏幕），首屏一半是控件；一张卡上价格说了三遍（省$、划线原价、整包价）。Daniel 选了「先做首页和菜卡」，并要求头部筛选控件也用液态玻璃。
+## 1. Why
+The first dish card starts 435px down the home page (on a 390×844 screen), so half of the first screen is controls. Each card also gives the price three ways ($ saved, crossed-out usual price and full-pack price). Daniel chose to start with the home page and dish cards, and asked for the header filters to use Liquid Glass too.
 
-## 2. 用户故事
-- 作为用户，我打开 App 第一眼就能看到菜，每张卡一眼读懂：叫什么、多少蛋白质、几分钟、每份多少钱、省多少。
+## 2. User stories
+- As a user, I want to see dishes as soon as I open the app and understand each card at a glance: what it is, how much protein, how many minutes, the price per serve and how much I save.
 
-## 3. 做什么（范围）
-- 删掉头部「28 道菜，平均每份 $2.89」。
-- 删掉「省得多的排前面 / 蛋白质从高到低」小标题（只是复述筛选状态）。
-- 「全部/主食/配菜」并进菜系那一行末尾，用分隔线隔开；再点一次已选的主食/配菜即取消。
-- 「一次买齐一周的菜」横幅从卡片上方移到第 4 张卡之后（不足 4 张则放在最后）。
-- 头部三个筛选控件改成液态玻璃风格（半透明 + 模糊 + 高光边）；选中态统一为亮白玻璃 + 红字（清真原来是黄色，一并统一）。
-- 菜卡：
-  - 删划线原价（「省 $X」角标已表达）。
-  - 整包价从卡片移到详情页（详情页新增「整包买齐 $X」）。清单不为空时仍显示「加入 +$X」。
-  - 元信息只留一行：「37.5g 蛋白质 · 20 分钟」，配菜前面加「配菜」；菜系和清真不再写在卡上（清真写在详情页）。
-  - 价格是卡片唯一的粗体大数字；蛋白质改为常规字号。
-  - 加号从大红方块改为照片右下角的白色圆形按钮，加入后变红。
+## 3. In scope
+- Remove "28 dishes, $2.89 per serve on average" from the header.
+- Remove the small heading "Biggest savings first / Highest protein first" (it only repeats the filter state).
+- Move All / Mains / Sides to the end of the cuisine row, after a divider. Tapping the selected Mains or Sides again clears it.
+- Move the "Shop for the whole week at once" banner from above the cards to after the 4th card (or to the end if there are fewer than 4).
+- Give the three header filters a Liquid Glass style (translucent + blur + highlighted edge). All selected states use bright white glass with red text (Halal used to be yellow and now matches).
+- Dish cards:
+  - Remove the crossed-out usual price (the "Save $X" badge already covers it).
+  - Move the full-pack price from the card to the detail page (which gains "Full packs $X"). When the list is not empty, the card still shows "Add +$X".
+  - Keep one line of information: "37.5g protein · 20 min", with "Sides" in front for side dishes. Cuisine and halal are no longer on the card (halal is on the detail page).
+  - The price is the only large bold number on the card; protein uses the regular size.
+  - Change the add button from a large red square to a white circle at the bottom right of the photo. It turns red after the dish is added.
 
-## 4. 不做什么
-- 不改清单页（下一个 PR）。
-- 筛选不收进按钮（原建议），因为 Daniel 随后要求筛选控件本身做成玻璃，保留在头部更直接。
-- 不改排序、筛选逻辑和价格计算。
+## 4. Out of scope
+- The List page (next PR).
+- Moving the filters behind a button (the original suggestion). Daniel later asked for the filters themselves to be glass, so keeping them in the header is more direct.
+- Ranking, filter logic and price calculations.
 
-## 5. 规则和计算
-无新计算。角标「省 $X」与原逻辑相同；「加入 +$X」与原逻辑相同。
+## 5. Rules and calculations
+No new calculations. The "Save $X" badge and "Add +$X" work as before.
 
-| 情况 | 期望结果 |
+| Case | Expected result |
 |---|---|
-| 清单为空 | 卡片不显示整包价那行 |
-| 清单不为空、本菜未加入 | 显示「加入 +$X」 |
-| 本菜已加入 | 显示「已在清单」，加号变红色对勾 |
-| 选中「主食」再点一次 | 回到全部类型 |
-| 结果 ≤ 4 道 | 一周横幅显示在最后 |
+| List is empty | Cards do not show the full-pack price line |
+| List is not empty, this dish not added | Shows "Add +$X" |
+| This dish already added | Shows "In your list" and the plus becomes a red tick |
+| Mains selected, then tapped again | Back to all courses |
+| 4 results or fewer | The weekly banner is at the end |
 
-## 6. 界面
-见 PR 截图。
+## 6. Interface
+See the screenshots in the PR.
 
-## 7. 验收标准（Daniel 在手机预览里逐条检查）
-- [ ] 打开首页，第一排菜卡在首屏上半部分就能看到（约 260px 处开始）。
-- [ ] 头部只有：门店/日期、人数、标题、三个玻璃筛选控件。
-- [ ] 菜系行最右边有「主食」「配菜」，点一下筛选，再点取消。
-- [ ] 菜卡上只有一个价格（红色大字）+「省 $X」角标，没有划线价、没有整包价。
-- [ ] 点白色加号，加号变红色对勾，底部出现汇总条。
-- [ ] 点菜卡照片，详情页能看到「整包买齐 $X」和「清真」（如适用）。
-- [ ] 一周横幅在第 4 张卡之后。
+## 7. Acceptance criteria (Daniel checks each one in the phone preview)
+- [ ] On the home page, the first row of cards is visible in the top half of the first screen (starting at about 260px).
+- [ ] The header only has: store and date, number of people, the title and three glass filters.
+- [ ] Mains and Sides are at the far right of the cuisine row; one tap filters and another tap clears it.
+- [ ] Each card has only one price (large, red) plus the "Save $X" badge, with no crossed-out price or full-pack price.
+- [ ] Tapping the white plus turns it into a red tick, and the summary bar appears at the bottom.
+- [ ] Tapping a card's photo opens the detail page, which shows "Full packs $X" and "Halal" (where it applies).
+- [ ] The weekly banner is after the 4th card.
 
-## 8. 数据和隐私
-无。纯界面改动。
+## 8. Data and privacy
+None. This only changes the interface.
 
-## 9. 待定问题
-- 头部是红色纯色背景，玻璃没有可透出的内容，效果主要是半透明和高光，比菜单栏弱。
+## 9. Open questions
+- The header is solid red, so the glass has nothing to show through. The effect is mostly translucency and highlights, and weaker than on the tab bar.

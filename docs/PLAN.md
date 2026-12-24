@@ -1,37 +1,37 @@
-# 超市助手 MVP 计划（Sydney CBD · Coles）
+# Spesh MVP plan (Sydney CBD · Coles)
 
-## 目标
-用户打开 App 直接看到「今天用 Coles 特价能做的好吃、健康的菜」，选进「备选」，得到一张合并好的采购清单，回家照教程做，做完评价。
+## Goal
+When users open the app, they immediately see tasty, healthy dishes they can make from today's Coles specials. They add dishes to their list, get one merged shopping list, cook from the step-by-step method at home and rate the result.
 
-## 不做（这一版）
-注册/引导页、付费订阅、Woolworths（官网仍因网络攻击停摆）、直接加入 Coles 购物车（没有公开 API，只给商品链接）、AI 实时生成。
+## Not in this version
+Sign-up or onboarding screens, paid subscriptions, Woolworths (its website is still down after a cyberattack), adding directly to a Coles cart (there is no public API, so we only link to products) and live AI generation.
 
-## 架构：每天生成一次，所有人共用
+## Architecture: generate once a day, share with everyone
 ```
-周三 07:00  fetch_specials.py  → Apify clearpath/coles-scraper（邮编 2000 最近门店）→ data/raw/coles_日期.json
-每天 07:30  generate.py        → 匹配食材、判断真假折扣、算蛋白质和成本、排序 → web/data/today.json
-用户打开    静态网页            → 下载一个 JSON，筛选/喜好/备选都在手机本地完成（localStorage）
+Wed 07:00    fetch_specials.py  → Apify clearpath/coles-scraper (store nearest postcode 2000) → data/raw/coles_<date>.json
+Daily 07:30  generate.py        → match ingredients, check for real deals, work out protein and cost, rank → web/data/today.json
+User opens   static web page    → downloads one JSON file; filters, preferences and the list are handled on the phone (localStorage)
 ```
-优点：打开速度只取决于一个约 35 KB 的 JSON；服务器零计算；每月数据成本约 4 次 × US$0.75（按 actor 公开价，约 510 条结果/次，推断）。
+Benefits: loading speed depends only on one JSON file of about 35 KB, the server does no computation, and data costs about 4 × US$0.75 a month (inferred from the actor's public price, at about 510 results per run).
 
-## 关键规则
-- **真打折**：只看单价（$/kg），与该商品过去 12 周「非特价周」的单价中位数比，低 10% 以上才算。标着特价但单价没降的，标「标着特价，但单价和平时一样」（对应 ACCC 起诉 Coles/Woolworths 的虚假折扣问题）。历史不足 4 周的特价标「未核实」，不计入打折筛选。
-- **特价**：特价优先（按省钱排）/ 无特价（按蛋白质密度排）；两种都显示全部菜（2026-12 改，见 [SPEC](specs/deal-modes-and-more-dishes.md)）。
-- **蛋白质优先**：一个开关，打开后按每份蛋白质从高到低排，不隐藏菜。
-- **标签**：每道菜一个菜系、至少一个类型（主食/配菜），名称在 `pipeline/tags.json`。
-- **蛋白质**：每份克数 × AFCD 每 100g 估算值；筛选按每份计。
-- **清真**：不含猪肉和酒的菜才显示；含肉的菜提示「肉需认准清真认证」，因为抓取数据无法确认认证。
-- **人数**：食材按人数放大；成本分两个数：本餐用量成本、整包采购价。
-- **完成烹饪**：点「做好了」后这道菜自动移出备选，只属于它的已勾选商品也一并取消。
-- **喜好**：喜欢 +25 分、收藏 +15、星级 ±8；不喜欢直接隐藏（可恢复）。
+## Key rules
+- **Real deals:** we look only at the unit price ($/kg) and compare it with the median unit price of the same product in non-special weeks over the past 12 weeks. It must be at least 10% lower to count. A product marked as a special whose unit price has not dropped is labelled "Marked as a special, but the unit price is the same as usual" (this relates to the misleading discounts behind the ACCC's case against Coles and Woolworths). Specials with less than 4 weeks of history are labelled as unverified and do not count in the deal filter.
+- **Specials:** Deals (ranked by savings) or Healthy (ranked by protein density). Both show every dish (changed in December 2026, see the [spec](specs/deal-modes-and-more-dishes.md)).
+- **Protein first:** one switch that ranks dishes by protein per serve, highest first. It does not hide any dishes.
+- **Tags:** each dish has one cuisine and at least one course (Mains or Sides). The names are in `pipeline/tags.json`.
+- **Protein:** grams per serve × the estimated AFCD value per 100 g. Filters use the amount per serve.
+- **Halal:** only dishes without pork or alcohol are shown. Dishes with meat include a reminder to look for halal certification, because the scraped data cannot confirm it.
+- **Number of people:** ingredient amounts scale with the number of people. There are two costs: the cost of what the meal uses, and the price of buying full packs.
+- **Finishing a dish:** tapping "Done!" removes the dish from the list and unticks products that only that dish needed.
+- **Preferences:** liked +25 points, saved +15, star rating ±8. Disliked dishes are hidden (and can be restored).
 
-## 食谱来源
-第一版：16 个预设模板（pipeline/recipes_library.json），每天根据特价重新挑选和排序，不调用大模型，成本为零。
-下一步：每周用 Claude Haiku 依据当周特价生成 5–10 个新模板，人工抽查后加入模板库（模板库只增不改，保证质量）。
+## Where recipes come from
+First version: 16 preset templates (pipeline/recipes_library.json), selected and ranked again each day based on the specials. No large language model is called, so the cost is zero.
+Next: each week, use Claude Haiku to generate 5–10 new templates from that week's specials, and add them to the library after manual spot checks. To protect quality, templates are only added, never changed.
 
-## 迭代路线
-1. 接上真实 Apify 数据，积累 4 周价格历史后「真打折」判断才完全生效。
-2. 固定步骤卡片（图片/计时器）、更多菜谱。
-3. 情侣共享：现在分享的是只能用本 App 打开的链接（菜单编码在链接里），对方打开后一键加入自己的备选。下一步加账号和云同步，让两人的备选实时同步。
-4. Woolworths 恢复后加第二家，按单价比价。
-5. 订阅（每月 $6，首月免费）。
+## Roadmap
+1. Connect real Apify data. The real-deal check only works fully after 4 weeks of price history.
+2. Fixed step cards (images and timers) and more recipes.
+3. Sharing for couples: at the moment users share a link that only opens in this app (the menu is encoded in the link), and the other person adds it to their own list in one tap. Next, add accounts and cloud sync so both lists stay up to date in real time.
+4. When Woolworths is back, add it as the second store and compare unit prices.
+5. Subscription ($6 a month, first month free).

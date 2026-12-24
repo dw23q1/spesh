@@ -1,38 +1,38 @@
-# SPEC：<功能名>
+# Spec: <feature name>
 
-> 复制这个文件为 `docs/specs/<功能名>.md` 再填写。写不清楚的地方先空着，标「待定」，不要让 AI 猜。
+> Copy this file to `docs/specs/<feature-name>.md` and fill it in. Leave anything unclear blank and mark it "to be decided". Do not let the AI guess.
 
-## 1. 为什么要做
-一两句话：谁遇到了什么问题。
+## 1. Why
+One or two sentences: who has what problem?
 
-## 2. 用户故事
-- 作为 <独居 / 情侣 / 家庭主妇>，我想 <做什么>，这样 <得到什么>。
+## 2. User stories
+- As a <person living alone / couple / home cook for a family>, I want to <do something> so that <benefit>.
 
-## 3. 做什么（范围）
+## 3. In scope
 -
 
-## 4. 不做什么
+## 4. Out of scope
 -
 
-## 5. 规则和计算
-具体到数字。例如「单价比过去 12 周非特价中位数低 10% 以上才算真打折」。
+## 5. Rules and calculations
+Be specific, with numbers. For example: "A deal is real only if the unit price is at least 10% below the median for non-special weeks over the past 12 weeks."
 
-| 情况 | 输入 | 期望结果 |
+| Case | Input | Expected result |
 |---|---|---|
-| 例子 1 | | |
-| 例子 2（边界情况） | | |
+| Example 1 | | |
+| Example 2 (edge case) | | |
 
-这张表会直接变成测试用例。
+This table becomes the test cases directly.
 
-## 6. 界面
-在哪个页面、加什么按钮、文字怎么写。可以贴草图或截图。
+## 6. Interface
+Which page, which buttons to add and what the text says. Sketches or screenshots are welcome.
 
-## 7. 验收标准（Daniel 在手机预览里逐条检查）
+## 7. Acceptance criteria (Daniel checks each one in the phone preview)
 - [ ]
 - [ ]
 
-## 8. 数据和隐私
-用到哪些数据、存在哪里（手机本地 / 服务器）、要不要密钥（只放 GitHub Secrets）。
+## 8. Data and privacy
+What data is used, where it is stored (on the phone or a server) and whether a key is needed (only in GitHub Secrets).
 
-## 9. 待定问题
+## 9. Open questions
 -

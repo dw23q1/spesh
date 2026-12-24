@@ -1,49 +1,49 @@
-# SPEC：液态玻璃底部菜单栏
+# Spec: Liquid Glass bottom tab bar
 
-## 1. 为什么要做
-Daniel 想要 iOS 26 那种 Liquid Glass 质感，但只放在最该放的地方：底部菜单栏。苹果 HIG 也说 Liquid Glass 只用于浮在内容上方的导航和控件层，要“少用”，不要用在内容层。
+## 1. Why
+Daniel wants the Liquid Glass look of iOS 26, but only where it belongs most: the bottom tab bar. Apple's HIG also says to use Liquid Glass only for the navigation and control layer that floats above content, to use it sparingly and to keep it out of the content layer.
 
-## 2. 用户故事
-- 作为用户，我滑动菜品时能隐约看到内容从菜单栏下面透过去，感觉轻、精致，但菜单文字始终看得清。
+## 2. User stories
+- As a user, when I scroll through dishes I can faintly see them pass under the tab bar. It feels light and polished, and the tab labels are always readable.
 
-## 3. 做什么（范围）
-- 底部菜单栏改成悬浮胶囊：左右留 16px，离底部安全区一点距离，圆角胶囊。
-- 玻璃效果：半透明白 + `backdrop-filter` 模糊/提亮饱和度 + 顶部高光细边 + 柔和阴影。
-- 当前 tab 用一块“镜片”底色标出，切换 tab 时镜片滑过去（略带回弹）。
-- 菜单栏改成单色：选中 = 深色字 + 镜片，未选中 = 灰色字；角标保持红色。
-- 底部加一层渐隐（scroll edge），内容滑到菜单栏后面时变淡，保证文字可读。
-- 「这顿」汇总条跟着上移，贴在胶囊上方。
+## 3. In scope
+- Turn the bottom tab bar into a floating capsule with 16px on each side, a small gap above the bottom safe area and rounded ends.
+- Glass effect: translucent white + `backdrop-filter` blur and extra saturation + a thin highlight along the top edge + a soft shadow.
+- Mark the current tab with a "lens" background that slides (with a slight bounce) when the tab changes.
+- Make the tab bar monochrome: selected = dark text + lens, not selected = grey text. The badge stays red.
+- Add a fade at the bottom (scroll edge), so content becomes lighter behind the tab bar and the labels stay readable.
+- Move the menu summary bar up so that it sits just above the capsule.
 
-## 4. 不做什么
-- 其他地方不加玻璃（卡片、头部、弹窗、汇总条都不加）。
-- 不做真正的折射/透镜变形（需要 SVG 滤镜放进 backdrop-filter，Safari 不支持）。
-- 不做滚动时菜单栏缩小（HIG 里这个行为是给带附件的菜单栏用的，以后汇总条变成附件时再考虑）。
-- 不加深色模式。
+## 4. Out of scope
+- Glass anywhere else (cards, header, dialogs or summary bar).
+- Real refraction or lens distortion (this needs an SVG filter inside backdrop-filter, which Safari does not support).
+- Shrinking the tab bar on scroll (in the HIG this is for tab bars with an accessory; we can reconsider it if the summary bar becomes one).
+- Dark mode.
 
-## 5. 规则和计算
-苹果没有公布 Liquid Glass 的模糊半径、透明度等数值；`web/tokens.css` 里 `--glass-*` 是我们自己调的值。
+## 5. Rules and calculations
+Apple has not published the blur radius, opacity or other values for Liquid Glass. The `--glass-*` values in `web/tokens.css` are our own.
 
-| 情况 | 期望结果 |
+| Case | Expected result |
 |---|---|
-| 浏览器支持 backdrop-filter | 半透明 + 模糊玻璃 |
-| 不支持 backdrop-filter | 几乎不透明的白色胶囊，样子一致 |
-| 系统开了“降低透明度”（Chrome/Edge 才能读到；iOS Safari 读不到） | 不透明白色，无模糊 |
-| 系统开了“增强对比度”（prefers-contrast: more） | 白底 + 深色描边，未选中文字也用深色 |
-| 系统开了“减弱动态效果” | 镜片不滑动，按压不缩放 |
+| Browser supports backdrop-filter | Translucent, blurred glass |
+| Browser does not support backdrop-filter | An almost opaque white capsule with the same shape |
+| "Reduce transparency" is on (only Chrome/Edge can detect it; iOS Safari cannot) | Opaque white, no blur |
+| "Increase contrast" is on (prefers-contrast: more) | White background + dark outline; unselected labels are dark too |
+| "Reduce motion" is on | The lens does not slide, and buttons do not shrink when pressed |
 
-## 6. 界面
-见 PR 截图。只改 `web/index.html`（加镜片元素）、`web/styles.css`、`web/tokens.css`。
+## 6. Interface
+See the screenshots in the PR. Only `web/index.html` (adds the lens element), `web/styles.css` and `web/tokens.css` change.
 
-## 7. 验收标准（Daniel 在手机预览里逐条检查）
-- [ ] 底部菜单栏是悬浮的胶囊，下面的菜品图滑过时能透出颜色，但「今日/本周/清单/我的」四个字清楚。
-- [ ] 点不同 tab，深色镜片滑到对应位置；按下时按钮轻微缩小。
-- [ ] 加菜后，「这顿」汇总条在胶囊上方，不重叠。
-- [ ] 清单角标仍是红色数字。
-- [ ] 卡片、头部、弹窗没有任何玻璃效果。
-- [ ] iPhone 设置 → 辅助功能 → 显示与文字大小 → 增强对比度 打开后，菜单栏变成不透明带描边。
+## 7. Acceptance criteria (Daniel checks each one in the phone preview)
+- [ ] The bottom tab bar is a floating capsule. Colour from dish photos shows through as they scroll past, but Today, This week, List and Me stay readable.
+- [ ] Tapping a tab slides the dark lens to it, and the button shrinks slightly while pressed.
+- [ ] After adding a dish, the menu summary bar is above the capsule and does not overlap it.
+- [ ] The List badge is still a red number.
+- [ ] Cards, header and dialogs have no glass effect.
+- [ ] After turning on iPhone Settings → Accessibility → Display & Text Size → Increase Contrast, the tab bar becomes opaque with an outline.
 
-## 8. 数据和隐私
-无。纯样式改动。
+## 8. Data and privacy
+None. This only changes styles.
 
-## 9. 待定问题
-- 选中色用深色（按 HIG：内容色彩丰富时菜单栏用单色）还是番茄红？改 `.tabs button.active` 一行即可。
+## 9. Open questions
+- Should the selected colour be dark (the HIG recommends a monochrome tab bar over colourful content) or tomato red? It is one line to change: `.tabs button.active`.
