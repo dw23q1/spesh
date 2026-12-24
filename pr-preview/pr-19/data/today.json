@@ -1,0 +1,2845 @@
+{
+ "generatedAt": "2026-12-24T16:23:28+00:00",
+ "store": "Coles 悉尼 CBD（邮编 2000）",
+ "storeEn": "Coles Sydney CBD (2000)",
+ "isSample": true,
+ "rejectedRows": 0,
+ "products": {
+  "9001": {
+   "id": "9001",
+   "ingredient": "chicken_breast",
+   "zh": "鸡胸肉",
+   "en": "Chicken breast",
+   "name": "RSPCA Approved Chicken Breast Fillets",
+   "brand": "Coles",
+   "size": "1kg",
+   "packG": 1000.0,
+   "price": 11.0,
+   "wasPrice": 14.5,
+   "unitPriceKg": 11.0,
+   "isOnSpecial": true,
+   "offer": "Save $3.50",
+   "url": "https://www.coles.com.au/search/products?q=RSPCA%20Approved%20Chicken%20Breast%20Fillets",
+   "deal": {
+    "status": "real",
+    "usualUnitPrice": 14.5,
+    "pctBelowUsual": 24
+   }
+  },
+  "9002": {
+   "id": "9002",
+   "ingredient": "chicken_thigh",
+   "zh": "鸡腿肉",
+   "en": "Chicken thigh",
+   "name": "RSPCA Approved Chicken Thigh Fillets",
+   "brand": "Coles",
+   "size": "1kg",
+   "packG": 1000.0,
+   "price": 13.0,
+   "wasPrice": null,
+   "unitPriceKg": 13.0,
+   "isOnSpecial": false,
+   "offer": null,
+   "url": "https://www.coles.com.au/search/products?q=RSPCA%20Approved%20Chicken%20Thigh%20Fillets",
+   "deal": {
+    "status": "none",
+    "usualUnitPrice": 13.0,
+    "pctBelowUsual": 0
+   }
+  },
+  "9003": {
+   "id": "9003",
+   "ingredient": "beef_mince",
+   "zh": "牛肉末",
+   "en": "Beef mince",
+   "name": "Beef Mince 3 Star",
+   "brand": "Coles",
+   "size": "500g",
+   "packG": 500.0,
+   "price": 6.5,
+   "wasPrice": 8.0,
+   "unitPriceKg": 13.0,
+   "isOnSpecial": true,
+   "offer": "Save $1.50",
+   "url": "https://www.coles.com.au/search/products?q=Beef%20Mince%203%20Star",
+   "deal": {
+    "status": "nominal",
+    "usualUnitPrice": 13.0,
+    "pctBelowUsual": 0
+   }
+  },
+  "9004": {
+   "id": "9004",
+   "ingredient": "beef_strips",
+   "zh": "牛肉条",
+   "en": "Beef stir-fry strips",
+   "name": "Australian Beef Stir Fry Strips",
+   "brand": "Coles",
+   "size": "500g",
+   "packG": 500.0,
+   "price": 9.0,
+   "wasPrice": 12.0,
+   "unitPriceKg": 18.0,
+   "isOnSpecial": true,
+   "offer": "Save $3.00",
+   "url": "https://www.coles.com.au/search/products?q=Australian%20Beef%20Stir%20Fry%20Strips",
+   "deal": {
+    "status": "real",
+    "usualUnitPrice": 24.0,
+    "pctBelowUsual": 25
+   }
+  },
+  "9005": {
+   "id": "9005",
+   "ingredient": "lamb_strips",
+   "zh": "羊肉片",
+   "en": "Lamb strips",
+   "name": "Australian Lamb Stir Fry Strips",
+   "brand": "Coles",
+   "size": "400g",
+   "packG": 400.0,
+   "price": 10.5,
+   "wasPrice": null,
+   "unitPriceKg": 26.25,
+   "isOnSpecial": false,
+   "offer": null,
+   "url": "https://www.coles.com.au/search/products?q=Australian%20Lamb%20Stir%20Fry%20Strips",
+   "deal": {
+    "status": "none",
+    "usualUnitPrice": 26.25,
+    "pctBelowUsual": 0
+   }
+  },
+  "9006": {
+   "id": "9006",
+   "ingredient": "pork_mince",
+   "zh": "猪肉末",
+   "en": "Pork mince",
+   "name": "Pork Mince",
+   "brand": "Coles",
+   "size": "500g",
+   "packG": 500.0,
+   "price": 5.5,
+   "wasPrice": null,
+   "unitPriceKg": 11.0,
+   "isOnSpecial": false,
+   "offer": null,
+   "url": "https://www.coles.com.au/search/products?q=Pork%20Mince",
+   "deal": {
+    "status": "none",
+    "usualUnitPrice": 11.0,
+    "pctBelowUsual": 0
+   }
+  },
+  "9007": {
+   "id": "9007",
+   "ingredient": "bacon",
+   "zh": "培根",
+   "en": "Bacon",
+   "name": "Middle Bacon Rashers",
+   "brand": "Coles",
+   "size": "250g",
+   "packG": 250.0,
+   "price": 4.5,
+   "wasPrice": 6.0,
+   "unitPriceKg": 18.0,
+   "isOnSpecial": true,
+   "offer": "Save $1.50",
+   "url": "https://www.coles.com.au/search/products?q=Middle%20Bacon%20Rashers",
+   "deal": {
+    "status": "real",
+    "usualUnitPrice": 24.0,
+    "pctBelowUsual": 25
+   }
+  },
+  "9008": {
+   "id": "9008",
+   "ingredient": "salmon",
+   "zh": "三文鱼柳",
+   "en": "Salmon fillet",
+   "name": "Tasmanian Atlantic Salmon Portions Skin On",
+   "brand": "Coles",
+   "size": "240g",
+   "packG": 240.0,
+   "price": 7.5,
+   "wasPrice": 10.0,
+   "unitPriceKg": 31.25,
+   "isOnSpecial": true,
+   "offer": "Save $2.50",
+   "url": "https://www.coles.com.au/search/products?q=Tasmanian%20Atlantic%20Salmon%20Portions%20Skin%20On",
+   "deal": {
+    "status": "real",
+    "usualUnitPrice": 41.67,
+    "pctBelowUsual": 25
+   }
+  },
+  "9009": {
+   "id": "9009",
+   "ingredient": "prawns",
+   "zh": "生虾仁",
+   "en": "Raw prawns",
+   "name": "Raw Prawn Meat",
+   "brand": "Coles",
+   "size": "400g",
+   "packG": 400.0,
+   "price": 9.0,
+   "wasPrice": 18.0,
+   "unitPriceKg": 22.5,
+   "isOnSpecial": true,
+   "offer": "Save $9.00",
+   "url": "https://www.coles.com.au/search/products?q=Raw%20Prawn%20Meat",
+   "deal": {
+    "status": "real",
+    "usualUnitPrice": 45.0,
+    "pctBelowUsual": 50
+   }
+  },
+  "9010": {
+   "id": "9010",
+   "ingredient": "tuna_can",
+   "zh": "金枪鱼罐头",
+   "en": "Canned tuna",
+   "name": "Tuna In Springwater",
+   "brand": "John West",
+   "size": "95g",
+   "packG": 95.0,
+   "price": 1.25,
+   "wasPrice": 2.5,
+   "unitPriceKg": 13.16,
+   "isOnSpecial": true,
+   "offer": "Save $1.25",
+   "url": "https://www.coles.com.au/search/products?q=Tuna%20In%20Springwater",
+   "deal": {
+    "status": "real",
+    "usualUnitPrice": 23.16,
+    "pctBelowUsual": 43
+   }
+  },
+  "9011": {
+   "id": "9011",
+   "ingredient": "eggs",
+   "zh": "鸡蛋",
+   "en": "Eggs",
+   "name": "Free Range Eggs 12 Pack",
+   "brand": "Coles",
+   "size": "700g",
+   "packG": 700.0,
+   "price": 6.2,
+   "wasPrice": null,
+   "unitPriceKg": 8.86,
+   "isOnSpecial": false,
+   "offer": null,
+   "url": "https://www.coles.com.au/search/products?q=Free%20Range%20Eggs%2012%20Pack",
+   "deal": {
+    "status": "none",
+    "usualUnitPrice": 8.86,
+    "pctBelowUsual": 0
+   }
+  },
+  "9012": {
+   "id": "9012",
+   "ingredient": "tofu",
+   "zh": "老豆腐",
+   "en": "Firm tofu",
+   "name": "Firm Tofu",
+   "brand": "Evergreen",
+   "size": "500g",
+   "packG": 500.0,
+   "price": 3.2,
+   "wasPrice": null,
+   "unitPriceKg": 6.4,
+   "isOnSpecial": false,
+   "offer": null,
+   "url": "https://www.coles.com.au/search/products?q=Firm%20Tofu",
+   "deal": {
+    "status": "none",
+    "usualUnitPrice": 6.4,
+    "pctBelowUsual": 0
+   }
+  },
+  "9013": {
+   "id": "9013",
+   "ingredient": "chickpeas_can",
+   "zh": "鹰嘴豆罐头",
+   "en": "Canned chickpeas",
+   "name": "Chickpeas",
+   "brand": "Coles",
+   "size": "400g",
+   "packG": 400.0,
+   "price": 0.9,
+   "wasPrice": null,
+   "unitPriceKg": 2.25,
+   "isOnSpecial": false,
+   "offer": null,
+   "url": "https://www.coles.com.au/search/products?q=Chickpeas",
+   "deal": {
+    "status": "none",
+    "usualUnitPrice": 2.25,
+    "pctBelowUsual": 0
+   }
+  },
+  "9014": {
+   "id": "9014",
+   "ingredient": "lentils_can",
+   "zh": "扁豆罐头",
+   "en": "Canned lentils",
+   "name": "Lentils",
+   "brand": "Coles",
+   "size": "400g",
+   "packG": 400.0,
+   "price": 0.9,
+   "wasPrice": null,
+   "unitPriceKg": 2.25,
+   "isOnSpecial": false,
+   "offer": null,
+   "url": "https://www.coles.com.au/search/products?q=Lentils",
+   "deal": {
+    "status": "none",
+    "usualUnitPrice": 2.25,
+    "pctBelowUsual": 0
+   }
+  },
+  "9015": {
+   "id": "9015",
+   "ingredient": "greek_yoghurt",
+   "zh": "希腊酸奶",
+   "en": "Greek yoghurt",
+   "name": "Greek Style Yoghurt",
+   "brand": "Coles",
+   "size": "1kg",
+   "packG": 1000.0,
+   "price": 4.5,
+   "wasPrice": 6.0,
+   "unitPriceKg": 4.5,
+   "isOnSpecial": true,
+   "offer": "Save $1.50",
+   "url": "https://www.coles.com.au/search/products?q=Greek%20Style%20Yoghurt",
+   "deal": {
+    "status": "real",
+    "usualUnitPrice": 6.0,
+    "pctBelowUsual": 25
+   }
+  },
+  "9016": {
+   "id": "9016",
+   "ingredient": "milk",
+   "zh": "牛奶",
+   "en": "Milk",
+   "name": "Full Cream Milk",
+   "brand": "Coles",
+   "size": "2L",
+   "packG": 2000.0,
+   "price": 3.3,
+   "wasPrice": null,
+   "unitPriceKg": 1.65,
+   "isOnSpecial": false,
+   "offer": null,
+   "url": "https://www.coles.com.au/search/products?q=Full%20Cream%20Milk",
+   "deal": {
+    "status": "none",
+    "usualUnitPrice": 1.65,
+    "pctBelowUsual": 0
+   }
+  },
+  "9017": {
+   "id": "9017",
+   "ingredient": "cheese",
+   "zh": "芝士碎",
+   "en": "Grated cheese",
+   "name": "Grated Tasty Cheese",
+   "brand": "Coles",
+   "size": "500g",
+   "packG": 500.0,
+   "price": 6.5,
+   "wasPrice": null,
+   "unitPriceKg": 13.0,
+   "isOnSpecial": false,
+   "offer": null,
+   "url": "https://www.coles.com.au/search/products?q=Grated%20Tasty%20Cheese",
+   "deal": {
+    "status": "none",
+    "usualUnitPrice": 13.0,
+    "pctBelowUsual": 0
+   }
+  },
+  "9018": {
+   "id": "9018",
+   "ingredient": "rice",
+   "zh": "大米",
+   "en": "Rice",
+   "name": "Jasmine Rice",
+   "brand": "SunRice",
+   "size": "2kg",
+   "packG": 2000.0,
+   "price": 7.0,
+   "wasPrice": 9.0,
+   "unitPriceKg": 3.5,
+   "isOnSpecial": true,
+   "offer": "Save $2.00",
+   "url": "https://www.coles.com.au/search/products?q=Jasmine%20Rice",
+   "deal": {
+    "status": "real",
+    "usualUnitPrice": 4.5,
+    "pctBelowUsual": 22
+   }
+  },
+  "9019": {
+   "id": "9019",
+   "ingredient": "pasta",
+   "zh": "意面",
+   "en": "Pasta",
+   "name": "Spaghetti No.5",
+   "brand": "San Remo",
+   "size": "500g",
+   "packG": 500.0,
+   "price": 1.75,
+   "wasPrice": 3.5,
+   "unitPriceKg": 3.5,
+   "isOnSpecial": true,
+   "offer": "Save $1.75",
+   "url": "https://www.coles.com.au/search/products?q=Spaghetti%20No.5",
+   "deal": {
+    "status": "real",
+    "usualUnitPrice": 7.0,
+    "pctBelowUsual": 50
+   }
+  },
+  "9021": {
+   "id": "9021",
+   "ingredient": "noodles",
+   "zh": "福建面（鲜面）",
+   "en": "Hokkien noodles (fresh)",
+   "name": "Hokkien Noodles",
+   "brand": "Coles",
+   "size": "450g",
+   "packG": 450.0,
+   "price": 2.2,
+   "wasPrice": null,
+   "unitPriceKg": 4.89,
+   "isOnSpecial": false,
+   "offer": null,
+   "url": "https://www.coles.com.au/search/products?q=Hokkien%20Noodles",
+   "deal": {
+    "status": "none",
+    "usualUnitPrice": 4.89,
+    "pctBelowUsual": 0
+   }
+  },
+  "9022": {
+   "id": "9022",
+   "ingredient": "oats",
+   "zh": "燕麦",
+   "en": "Rolled oats",
+   "name": "Rolled Oats",
+   "brand": "Coles",
+   "size": "750g",
+   "packG": 750.0,
+   "price": 1.9,
+   "wasPrice": null,
+   "unitPriceKg": 2.53,
+   "isOnSpecial": false,
+   "offer": null,
+   "url": "https://www.coles.com.au/search/products?q=Rolled%20Oats",
+   "deal": {
+    "status": "none",
+    "usualUnitPrice": 2.53,
+    "pctBelowUsual": 0
+   }
+  },
+  "9023": {
+   "id": "9023",
+   "ingredient": "broccoli",
+   "zh": "西兰花",
+   "en": "Broccoli",
+   "name": "Broccoli",
+   "brand": "Coles",
+   "size": "each ~350g",
+   "packG": 350.0,
+   "price": 1.9,
+   "wasPrice": 2.9,
+   "unitPriceKg": 5.43,
+   "isOnSpecial": true,
+   "offer": "Save $1.00",
+   "url": "https://www.coles.com.au/search/products?q=Broccoli",
+   "deal": {
+    "status": "real",
+    "usualUnitPrice": 8.29,
+    "pctBelowUsual": 34
+   }
+  },
+  "9024": {
+   "id": "9024",
+   "ingredient": "spinach",
+   "zh": "菠菜",
+   "en": "Spinach",
+   "name": "Baby Spinach",
+   "brand": "Coles",
+   "size": "280g",
+   "packG": 280.0,
+   "price": 4.0,
+   "wasPrice": 5.0,
+   "unitPriceKg": 14.29,
+   "isOnSpecial": true,
+   "offer": "Save $1.00",
+   "url": "https://www.coles.com.au/search/products?q=Baby%20Spinach",
+   "deal": {
+    "status": "real",
+    "usualUnitPrice": 17.86,
+    "pctBelowUsual": 20
+   }
+  },
+  "9025": {
+   "id": "9025",
+   "ingredient": "capsicum",
+   "zh": "彩椒",
+   "en": "Capsicum",
+   "name": "Red Capsicum",
+   "brand": "Coles",
+   "size": "each ~200g",
+   "packG": 200.0,
+   "price": 1.5,
+   "wasPrice": null,
+   "unitPriceKg": 7.5,
+   "isOnSpecial": false,
+   "offer": null,
+   "url": "https://www.coles.com.au/search/products?q=Red%20Capsicum",
+   "deal": {
+    "status": "none",
+    "usualUnitPrice": 7.5,
+    "pctBelowUsual": 0
+   }
+  },
+  "9026": {
+   "id": "9026",
+   "ingredient": "zucchini",
+   "zh": "西葫芦",
+   "en": "Zucchini",
+   "name": "Zucchini Green",
+   "brand": "Coles",
+   "size": "per 500g",
+   "packG": 500.0,
+   "price": 3.45,
+   "wasPrice": null,
+   "unitPriceKg": 6.9,
+   "isOnSpecial": false,
+   "offer": null,
+   "url": "https://www.coles.com.au/search/products?q=Zucchini%20Green",
+   "deal": {
+    "status": "none",
+    "usualUnitPrice": 6.9,
+    "pctBelowUsual": 0
+   }
+  },
+  "9027": {
+   "id": "9027",
+   "ingredient": "green_beans",
+   "zh": "四季豆",
+   "en": "Green beans",
+   "name": "Green Beans",
+   "brand": "Coles",
+   "size": "per 500g",
+   "packG": 500.0,
+   "price": 4.95,
+   "wasPrice": null,
+   "unitPriceKg": 9.9,
+   "isOnSpecial": false,
+   "offer": null,
+   "url": "https://www.coles.com.au/search/products?q=Green%20Beans",
+   "deal": {
+    "status": "none",
+    "usualUnitPrice": 9.9,
+    "pctBelowUsual": 0
+   }
+  },
+  "9028": {
+   "id": "9028",
+   "ingredient": "mushrooms",
+   "zh": "蘑菇",
+   "en": "Mushrooms",
+   "name": "Cup Mushrooms",
+   "brand": "Coles",
+   "size": "500g",
+   "packG": 500.0,
+   "price": 6.0,
+   "wasPrice": null,
+   "unitPriceKg": 12.0,
+   "isOnSpecial": false,
+   "offer": null,
+   "url": "https://www.coles.com.au/search/products?q=Cup%20Mushrooms",
+   "deal": {
+    "status": "none",
+    "usualUnitPrice": 12.0,
+    "pctBelowUsual": 0
+   }
+  },
+  "9029": {
+   "id": "9029",
+   "ingredient": "carrot",
+   "zh": "胡萝卜",
+   "en": "Carrot",
+   "name": "Carrots",
+   "brand": "Coles",
+   "size": "1kg",
+   "packG": 1000.0,
+   "price": 2.0,
+   "wasPrice": null,
+   "unitPriceKg": 2.0,
+   "isOnSpecial": false,
+   "offer": null,
+   "url": "https://www.coles.com.au/search/products?q=Carrots",
+   "deal": {
+    "status": "none",
+    "usualUnitPrice": 2.0,
+    "pctBelowUsual": 0
+   }
+  },
+  "9030": {
+   "id": "9030",
+   "ingredient": "potato",
+   "zh": "土豆",
+   "en": "Potato",
+   "name": "Washed Potatoes",
+   "brand": "Coles",
+   "size": "2kg",
+   "packG": 2000.0,
+   "price": 4.5,
+   "wasPrice": null,
+   "unitPriceKg": 2.25,
+   "isOnSpecial": false,
+   "offer": null,
+   "url": "https://www.coles.com.au/search/products?q=Washed%20Potatoes",
+   "deal": {
+    "status": "none",
+    "usualUnitPrice": 2.25,
+    "pctBelowUsual": 0
+   }
+  },
+  "9031": {
+   "id": "9031",
+   "ingredient": "sweet_potato",
+   "zh": "红薯",
+   "en": "Sweet potato",
+   "name": "Sweet Potato Gold",
+   "brand": "Coles",
+   "size": "per 1kg",
+   "packG": 1000.0,
+   "price": 3.9,
+   "wasPrice": null,
+   "unitPriceKg": 3.9,
+   "isOnSpecial": false,
+   "offer": null,
+   "url": "https://www.coles.com.au/search/products?q=Sweet%20Potato%20Gold",
+   "deal": {
+    "status": "none",
+    "usualUnitPrice": 3.9,
+    "pctBelowUsual": 0
+   }
+  },
+  "9032": {
+   "id": "9032",
+   "ingredient": "tomato_can",
+   "zh": "番茄罐头",
+   "en": "Canned tomatoes",
+   "name": "Diced Tomatoes",
+   "brand": "Coles",
+   "size": "400g",
+   "packG": 400.0,
+   "price": 0.95,
+   "wasPrice": null,
+   "unitPriceKg": 2.38,
+   "isOnSpecial": false,
+   "offer": null,
+   "url": "https://www.coles.com.au/search/products?q=Diced%20Tomatoes",
+   "deal": {
+    "status": "none",
+    "usualUnitPrice": 2.38,
+    "pctBelowUsual": 0
+   }
+  },
+  "9033": {
+   "id": "9033",
+   "ingredient": "tomato",
+   "zh": "番茄",
+   "en": "Tomato",
+   "name": "Truss Tomatoes",
+   "brand": "Coles",
+   "size": "per 500g",
+   "packG": 500.0,
+   "price": 3.5,
+   "wasPrice": null,
+   "unitPriceKg": 7.0,
+   "isOnSpecial": false,
+   "offer": null,
+   "url": "https://www.coles.com.au/search/products?q=Truss%20Tomatoes",
+   "deal": {
+    "status": "none",
+    "usualUnitPrice": 7.0,
+    "pctBelowUsual": 0
+   }
+  },
+  "9034": {
+   "id": "9034",
+   "ingredient": "frozen_peas",
+   "zh": "冷冻青豆",
+   "en": "Frozen peas",
+   "name": "Frozen Garden Peas",
+   "brand": "Birds Eye",
+   "size": "1kg",
+   "packG": 1000.0,
+   "price": 3.2,
+   "wasPrice": 4.5,
+   "unitPriceKg": 3.2,
+   "isOnSpecial": true,
+   "offer": "Save $1.30",
+   "url": "https://www.coles.com.au/search/products?q=Frozen%20Garden%20Peas",
+   "deal": {
+    "status": "real",
+    "usualUnitPrice": 4.5,
+    "pctBelowUsual": 29
+   }
+  },
+  "9035": {
+   "id": "9035",
+   "ingredient": "banana",
+   "zh": "香蕉",
+   "en": "Banana",
+   "name": "Cavendish Bananas",
+   "brand": "Coles",
+   "size": "per 1kg",
+   "packG": 1000.0,
+   "price": 3.9,
+   "wasPrice": null,
+   "unitPriceKg": 3.9,
+   "isOnSpecial": false,
+   "offer": null,
+   "url": "https://www.coles.com.au/search/products?q=Cavendish%20Bananas",
+   "deal": {
+    "status": "none",
+    "usualUnitPrice": 3.9,
+    "pctBelowUsual": 0
+   }
+  }
+ },
+ "tags": {
+  "cuisines": [
+   {
+    "id": "chinese",
+    "zh": "中餐",
+    "en": "Chinese"
+   },
+   {
+    "id": "korean",
+    "zh": "韩餐",
+    "en": "Korean"
+   },
+   {
+    "id": "vietnamese",
+    "zh": "越南菜",
+    "en": "Vietnamese"
+   },
+   {
+    "id": "japanese",
+    "zh": "日料",
+    "en": "Japanese"
+   },
+   {
+    "id": "thai",
+    "zh": "泰餐",
+    "en": "Thai"
+   },
+   {
+    "id": "indian",
+    "zh": "印度菜",
+    "en": "Indian"
+   },
+   {
+    "id": "western",
+    "zh": "西餐",
+    "en": "Western"
+   }
+  ],
+  "courses": [
+   {
+    "id": "main",
+    "zh": "主食",
+    "en": "Mains"
+   },
+   {
+    "id": "side",
+    "zh": "配菜",
+    "en": "Sides"
+   }
+  ]
+ },
+ "recipes": [
+  {
+   "id": "tuna-pasta",
+   "zh": "金枪鱼番茄意面",
+   "en": "Tuna tomato pasta",
+   "emoji": "🥫",
+   "minutes": 20,
+   "activeMinutes": 10,
+   "cuisine": "western",
+   "courses": [
+    "main"
+   ],
+   "ingredients": [
+    {
+     "key": "tuna_can",
+     "g": 95,
+     "main": true,
+     "productId": "9010"
+    },
+    {
+     "key": "pasta",
+     "g": 90,
+     "main": true,
+     "productId": "9019"
+    },
+    {
+     "key": "tomato_can",
+     "g": 150,
+     "main": false,
+     "productId": "9032"
+    },
+    {
+     "key": "spinach",
+     "g": 40,
+     "main": false,
+     "productId": "9024"
+    }
+   ],
+   "pantry": [
+    "蒜",
+    "橄榄油",
+    "盐",
+    "黑胡椒"
+   ],
+   "pantryEn": [
+    "Garlic",
+    "Olive oil",
+    "Salt",
+    "Black pepper"
+   ],
+   "steps": [
+    "按包装煮意面。",
+    "橄榄油炒蒜，加入番茄罐头煮 5 分钟。",
+    "加入沥干的金枪鱼和菠菜，拌匀。",
+    "拌入意面，盐和黑胡椒调味。"
+   ],
+   "stepsEn": [
+    "Cook the pasta as per the packet.",
+    "Fry the garlic in olive oil, add the canned tomatoes and simmer for 5 minutes.",
+    "Add the drained tuna and the spinach and stir through.",
+    "Toss in the pasta and season with salt and pepper."
+   ],
+   "proteinPerServing": 37.5,
+   "kcalPerServing": 481,
+   "vegServesPerServing": 2.5,
+   "costPerServing": 2.49,
+   "usualCostPerServing": 3.9,
+   "savingsPct": 36,
+   "halal": true,
+   "hasMeat": false,
+   "dealLevel": 2,
+   "realDealCount": 3,
+   "mainRealDealCount": 2,
+   "image": "https://images.unsplash.com/photo-1606325625602-2efd3bc49abd?w=900&h=600&fit=crop&q=70&auto=format",
+   "imageCredit": "https://unsplash.com/photos/pasta-dish-on-white-ceramic-bowl-dHS6ftEzzJA",
+   "score": 59.91
+  },
+  {
+   "id": "thai-prawn-fried-rice",
+   "zh": "泰式虾仁炒饭",
+   "en": "Thai prawn fried rice",
+   "emoji": "🍤",
+   "minutes": 20,
+   "activeMinutes": 15,
+   "cuisine": "thai",
+   "courses": [
+    "main"
+   ],
+   "ingredients": [
+    {
+     "key": "prawns",
+     "g": 120,
+     "main": true,
+     "productId": "9009"
+    },
+    {
+     "key": "rice",
+     "g": 90,
+     "main": false,
+     "productId": "9018"
+    },
+    {
+     "key": "eggs",
+     "g": 55,
+     "main": false,
+     "productId": "9011"
+    },
+    {
+     "key": "frozen_peas",
+     "g": 50,
+     "main": false,
+     "productId": "9034"
+    }
+   ],
+   "pantry": [
+    "鱼露",
+    "蒜",
+    "葱",
+    "青柠（可选）"
+   ],
+   "pantryEn": [
+    "Fish sauce",
+    "Garlic",
+    "Spring onion",
+    "Lime (optional)"
+   ],
+   "steps": [
+    "米饭提前煮好摊凉（隔夜饭最好）。",
+    "虾去壳去虾线；蒜切末。",
+    "热锅下油，虾仁大火炒至变红卷曲，盛出。",
+    "打入鸡蛋炒散，加米饭和青豆炒散，加 1 勺鱼露调味。",
+    "倒回虾仁，撒葱花，挤青柠汁。"
+   ],
+   "stepsEn": [
+    "Cook the rice ahead and spread it out to cool (day-old rice is best).",
+    "Peel and devein the prawns; mince the garlic.",
+    "Heat oil in a wok and stir-fry the prawns on high until pink and curled. Set aside.",
+    "Crack in the eggs and scramble, add the rice and peas and break up, then season with 1 tbsp fish sauce.",
+    "Return the prawns, sprinkle with spring onion and squeeze over lime juice."
+   ],
+   "proteinPerServing": 37.3,
+   "kcalPerServing": 534,
+   "vegServesPerServing": 0.7,
+   "costPerServing": 3.66,
+   "usualCostPerServing": 6.52,
+   "savingsPct": 44,
+   "halal": true,
+   "hasMeat": false,
+   "dealLevel": 2,
+   "realDealCount": 3,
+   "mainRealDealCount": 1,
+   "image": "https://images.unsplash.com/photo-1680674774705-90b4904b3a7f?w=900&h=600&fit=crop&q=70&auto=format",
+   "imageCredit": "https://unsplash.com/photos/a-plate-of-rice-with-shrimp-and-vegetables-o6Oq7rBMqVc",
+   "score": 58.8
+  },
+  {
+   "id": "garlic-prawn-noodles",
+   "zh": "蒜蓉虾仁炒面",
+   "en": "Garlic prawn noodles",
+   "emoji": "🍤",
+   "minutes": 20,
+   "activeMinutes": 15,
+   "cuisine": "chinese",
+   "courses": [
+    "main"
+   ],
+   "ingredients": [
+    {
+     "key": "prawns",
+     "g": 120,
+     "main": true,
+     "productId": "9009"
+    },
+    {
+     "key": "noodles",
+     "g": 150,
+     "main": false,
+     "productId": "9021"
+    },
+    {
+     "key": "zucchini",
+     "g": 120,
+     "main": false,
+     "productId": "9026"
+    }
+   ],
+   "pantry": [
+    "蒜",
+    "生抽",
+    "蚝油（可选）",
+    "食用油"
+   ],
+   "pantryEn": [
+    "Garlic",
+    "Light soy sauce",
+    "Oyster sauce (optional)",
+    "Cooking oil"
+   ],
+   "steps": [
+    "面条用热水烫开沥干；西葫芦切条。",
+    "热油爆香大量蒜末，下虾仁炒至变红卷曲（约 3 分钟）。",
+    "加西葫芦炒 2 分钟。",
+    "加面条、生抽和蚝油大火翻炒均匀。"
+   ],
+   "stepsEn": [
+    "Loosen the noodles in hot water and drain; cut the zucchini into strips.",
+    "Fry plenty of minced garlic in hot oil, add the prawns and cook until pink and curled (about 3 minutes).",
+    "Add the zucchini and stir-fry for 2 minutes.",
+    "Add the noodles, light soy sauce and oyster sauce and toss on high heat."
+   ],
+   "proteinPerServing": 31.7,
+   "kcalPerServing": 374,
+   "vegServesPerServing": 1.6,
+   "costPerServing": 4.26,
+   "usualCostPerServing": 6.96,
+   "savingsPct": 39,
+   "halal": true,
+   "hasMeat": false,
+   "dealLevel": 2,
+   "realDealCount": 1,
+   "mainRealDealCount": 1,
+   "image": "https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=900&h=600&fit=crop&q=70&auto=format",
+   "imageCredit": "https://unsplash.com/photos/cooked-noodles-with-shrimps-r01ZopTiEV8",
+   "score": 55.26
+  },
+  {
+   "id": "garlic-broccoli",
+   "zh": "蒜蓉西兰花",
+   "en": "Garlic broccoli",
+   "emoji": "🥦",
+   "minutes": 10,
+   "activeMinutes": 8,
+   "cuisine": "chinese",
+   "courses": [
+    "side"
+   ],
+   "ingredients": [
+    {
+     "key": "broccoli",
+     "g": 200,
+     "main": true,
+     "productId": "9023"
+    }
+   ],
+   "pantry": [
+    "蒜",
+    "盐",
+    "食用油"
+   ],
+   "pantryEn": [
+    "Garlic",
+    "Salt",
+    "Cooking oil"
+   ],
+   "steps": [
+    "西兰花切小朵，沸水加盐焯 1 分钟捞出。",
+    "热锅下油，小火炒香蒜末。",
+    "倒入西兰花大火翻炒 1 分钟，加盐出锅。"
+   ],
+   "stepsEn": [
+    "Cut the broccoli into small florets and blanch in salted boiling water for 1 minute, then drain.",
+    "Heat oil in a wok and gently fry the minced garlic until fragrant.",
+    "Add the broccoli and toss on high heat for 1 minute, season with salt and serve."
+   ],
+   "proteinPerServing": 8.0,
+   "kcalPerServing": 70,
+   "vegServesPerServing": 2.7,
+   "costPerServing": 1.09,
+   "usualCostPerServing": 1.66,
+   "savingsPct": 35,
+   "halal": true,
+   "hasMeat": false,
+   "dealLevel": 3,
+   "realDealCount": 1,
+   "mainRealDealCount": 1,
+   "image": "https://images.unsplash.com/photo-1766323106504-6b44debfa313?w=900&h=600&fit=crop&q=70&auto=format",
+   "imageCredit": "https://unsplash.com/photos/steamed-green-vegetables-with-garlic-on-a-white-plate-SlTylsFk63I",
+   "score": 53.95
+  },
+  {
+   "id": "beef-broccoli",
+   "zh": "西兰花炒牛肉",
+   "en": "Beef & broccoli stir-fry",
+   "emoji": "🥦",
+   "minutes": 20,
+   "activeMinutes": 15,
+   "cuisine": "chinese",
+   "courses": [
+    "side"
+   ],
+   "ingredients": [
+    {
+     "key": "beef_strips",
+     "g": 130,
+     "main": true,
+     "productId": "9004"
+    },
+    {
+     "key": "broccoli",
+     "g": 150,
+     "main": true,
+     "productId": "9023"
+    },
+    {
+     "key": "rice",
+     "g": 80,
+     "main": false,
+     "productId": "9018"
+    }
+   ],
+   "pantry": [
+    "生抽",
+    "蚝油",
+    "蒜",
+    "淀粉",
+    "食用油"
+   ],
+   "pantryEn": [
+    "Light soy sauce",
+    "Oyster sauce",
+    "Garlic",
+    "Cornflour",
+    "Cooking oil"
+   ],
+   "steps": [
+    "煮米饭。",
+    "牛肉条用生抽、淀粉、少许油抓匀腌 10 分钟。",
+    "西兰花焯水 1 分钟。",
+    "大火快炒牛肉至变色盛出。",
+    "炒西兰花，倒回牛肉，加蚝油翻匀出锅。"
+   ],
+   "stepsEn": [
+    "Cook the rice.",
+    "Mix the beef strips with light soy sauce, cornflour and a little oil and marinate for 10 minutes.",
+    "Blanch the broccoli for 1 minute.",
+    "Stir-fry the beef on high until it changes colour. Set aside.",
+    "Stir-fry the broccoli, return the beef, add oyster sauce, toss and serve."
+   ],
+   "proteinPerServing": 38.9,
+   "kcalPerServing": 532,
+   "vegServesPerServing": 2.0,
+   "costPerServing": 3.43,
+   "usualCostPerServing": 4.72,
+   "savingsPct": 27,
+   "halal": true,
+   "hasMeat": true,
+   "dealLevel": 3,
+   "realDealCount": 3,
+   "mainRealDealCount": 2,
+   "image": "https://images.unsplash.com/photo-1783375175952-705a0600e05c?w=900&h=600&fit=crop&q=70&auto=format",
+   "imageCredit": "https://unsplash.com/photos/a-bowl-of-beef-and-broccoli-with-white-rice-BA2UZ6w8JfY",
+   "score": 50.61
+  },
+  {
+   "id": "chicken-broccoli-rice",
+   "zh": "西兰花鸡胸炒饭",
+   "en": "Chicken & broccoli fried rice",
+   "emoji": "🍚",
+   "minutes": 25,
+   "activeMinutes": 15,
+   "cuisine": "chinese",
+   "courses": [
+    "main"
+   ],
+   "ingredients": [
+    {
+     "key": "chicken_breast",
+     "g": 150,
+     "main": true,
+     "productId": "9001"
+    },
+    {
+     "key": "broccoli",
+     "g": 120,
+     "main": true,
+     "productId": "9023"
+    },
+    {
+     "key": "rice",
+     "g": 80,
+     "main": false,
+     "productId": "9018"
+    },
+    {
+     "key": "eggs",
+     "g": 55,
+     "main": false,
+     "productId": "9011"
+    }
+   ],
+   "pantry": [
+    "生抽",
+    "蒜",
+    "食用油",
+    "盐"
+   ],
+   "pantryEn": [
+    "Light soy sauce",
+    "Garlic",
+    "Cooking oil",
+    "Salt"
+   ],
+   "steps": [
+    "米饭提前煮好并摊凉（隔夜饭最好）。",
+    "鸡胸切 2cm 丁，用 1 勺生抽和少许油腌 10 分钟。",
+    "西兰花切小朵，沸水焯 1 分钟捞出。",
+    "热锅下油，鸡丁大火炒至全熟变白（约 5 分钟），盛出。",
+    "锅中打入鸡蛋炒散，加米饭炒散，加生抽调味。",
+    "倒回鸡丁和西兰花翻炒 1 分钟，出锅。"
+   ],
+   "stepsEn": [
+    "Cook the rice ahead and spread it out to cool (day-old rice is best).",
+    "Cut the chicken breast into 2 cm cubes and marinate with 1 tbsp light soy sauce and a little oil for 10 minutes.",
+    "Cut the broccoli into small florets and blanch in boiling water for 1 minute, then drain.",
+    "Heat oil in a wok and stir-fry the chicken on high until cooked through and white (about 5 minutes). Set aside.",
+    "Crack the eggs into the wok and scramble, add the rice and break it up, then season with light soy sauce.",
+    "Return the chicken and broccoli, toss for 1 minute and serve."
+   ],
+   "proteinPerServing": 51.8,
+   "kcalPerServing": 568,
+   "vegServesPerServing": 1.6,
+   "costPerServing": 3.07,
+   "usualCostPerServing": 4.02,
+   "savingsPct": 24,
+   "halal": true,
+   "hasMeat": true,
+   "dealLevel": 2,
+   "realDealCount": 3,
+   "mainRealDealCount": 2,
+   "image": "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=900&h=600&fit=crop&q=70&auto=format",
+   "imageCredit": "https://unsplash.com/photos/bowl-of-fried-rice-oT7_v-I0hHg",
+   "score": 48.73
+  },
+  {
+   "id": "teriyaki-salmon",
+   "zh": "照烧三文鱼饭",
+   "en": "Teriyaki salmon rice",
+   "emoji": "🍣",
+   "minutes": 25,
+   "activeMinutes": 12,
+   "cuisine": "japanese",
+   "courses": [
+    "main"
+   ],
+   "ingredients": [
+    {
+     "key": "salmon",
+     "g": 120,
+     "main": true,
+     "productId": "9008"
+    },
+    {
+     "key": "rice",
+     "g": 80,
+     "main": false,
+     "productId": "9018"
+    },
+    {
+     "key": "broccoli",
+     "g": 100,
+     "main": false,
+     "productId": "9023"
+    }
+   ],
+   "pantry": [
+    "生抽",
+    "味醂（可用糖代替）",
+    "糖",
+    "蒜"
+   ],
+   "pantryEn": [
+    "Light soy sauce",
+    "Mirin (or sugar)",
+    "Sugar",
+    "Garlic"
+   ],
+   "steps": [
+    "米饭煮上。生抽、味醂各 1 勺加少许糖调成照烧汁。",
+    "西兰花切小朵，沸水焯 1–2 分钟。",
+    "三文鱼皮朝下中火煎 4 分钟，翻面再煎 2–3 分钟。",
+    "倒入照烧汁，小火收汁到浓稠裹满鱼块。",
+    "配米饭和西兰花。"
+   ],
+   "stepsEn": [
+    "Start the rice. Mix 1 tbsp each of light soy sauce and mirin with a little sugar to make teriyaki sauce.",
+    "Cut the broccoli into small florets and blanch for 1–2 minutes.",
+    "Pan-fry the salmon skin side down on medium for 4 minutes, then flip and cook 2–3 minutes more.",
+    "Pour in the teriyaki sauce and reduce on low until thick and glossy on the fish.",
+    "Serve with rice and broccoli."
+   ],
+   "proteinPerServing": 33.6,
+   "kcalPerServing": 559,
+   "vegServesPerServing": 1.3,
+   "costPerServing": 4.57,
+   "usualCostPerServing": 6.19,
+   "savingsPct": 26,
+   "halal": false,
+   "hasMeat": false,
+   "dealLevel": 3,
+   "realDealCount": 3,
+   "mainRealDealCount": 1,
+   "image": "https://images.unsplash.com/photo-1771384552858-feb0574f958d?w=900&h=600&fit=crop&q=70&auto=format",
+   "imageCredit": "https://unsplash.com/photos/a-delicious-meal-of-grilled-salmon-with-rice-and-vegetables-fahnPDK0GQA",
+   "score": 40.13
+  },
+  {
+   "id": "bacon-mushroom-pasta",
+   "zh": "培根蘑菇意面",
+   "en": "Bacon & mushroom pasta",
+   "emoji": "🥓",
+   "minutes": 25,
+   "activeMinutes": 15,
+   "cuisine": "western",
+   "courses": [
+    "main"
+   ],
+   "ingredients": [
+    {
+     "key": "bacon",
+     "g": 60,
+     "main": true,
+     "productId": "9007"
+    },
+    {
+     "key": "mushrooms",
+     "g": 100,
+     "main": false,
+     "productId": "9028"
+    },
+    {
+     "key": "pasta",
+     "g": 90,
+     "main": true,
+     "productId": "9019"
+    },
+    {
+     "key": "milk",
+     "g": 100,
+     "main": false,
+     "productId": "9016"
+    },
+    {
+     "key": "cheese",
+     "g": 25,
+     "main": false,
+     "productId": "9017"
+    }
+   ],
+   "pantry": [
+    "蒜",
+    "黑胡椒",
+    "黄油或橄榄油"
+   ],
+   "pantryEn": [
+    "Garlic",
+    "Black pepper",
+    "Butter or olive oil"
+   ],
+   "steps": [
+    "按包装煮意面。",
+    "培根切条煎至微焦，加入蘑菇片炒软。",
+    "倒入牛奶和芝士，小火搅至浓稠。",
+    "拌入意面，黑胡椒调味。"
+   ],
+   "stepsEn": [
+    "Cook the pasta as per the packet.",
+    "Cut the bacon into strips and fry until lightly crisp, then add the sliced mushrooms and cook until soft.",
+    "Pour in the milk and cheese and stir on low heat until thick.",
+    "Toss in the pasta and season with black pepper."
+   ],
+   "proteinPerServing": 33.5,
+   "kcalPerServing": 660,
+   "vegServesPerServing": 1.3,
+   "costPerServing": 3.08,
+   "usualCostPerServing": 3.76,
+   "savingsPct": 18,
+   "halal": false,
+   "hasMeat": true,
+   "dealLevel": 2,
+   "realDealCount": 2,
+   "mainRealDealCount": 2,
+   "image": "https://images.unsplash.com/photo-1791410300150-0752bc56717c?w=900&h=600&fit=crop&q=70&auto=format",
+   "imageCredit": "https://unsplash.com/photos/pasta-with-creamy-mushroom-sauce-G99JLO2lDyQ",
+   "score": 39.03
+  },
+  {
+   "id": "salmon-traybake",
+   "zh": "烤三文鱼配红薯西兰花",
+   "en": "Salmon, sweet potato & broccoli traybake",
+   "emoji": "🐟",
+   "minutes": 35,
+   "activeMinutes": 10,
+   "cuisine": "western",
+   "courses": [
+    "main"
+   ],
+   "ingredients": [
+    {
+     "key": "salmon",
+     "g": 120,
+     "main": true,
+     "productId": "9008"
+    },
+    {
+     "key": "sweet_potato",
+     "g": 200,
+     "main": false,
+     "productId": "9031"
+    },
+    {
+     "key": "broccoli",
+     "g": 120,
+     "main": false,
+     "productId": "9023"
+    }
+   ],
+   "pantry": [
+    "橄榄油",
+    "盐",
+    "黑胡椒",
+    "柠檬（可选）"
+   ],
+   "pantryEn": [
+    "Olive oil",
+    "Salt",
+    "Black pepper",
+    "Lemon (optional)"
+   ],
+   "steps": [
+    "烤箱预热 200°C。",
+    "红薯切 2cm 块，拌油盐，先烤 15 分钟。",
+    "加入西兰花小朵和三文鱼（皮朝下），撒盐和黑胡椒。",
+    "再烤 12–15 分钟，至三文鱼中心不透明。",
+    "挤柠檬汁上桌。"
+   ],
+   "stepsEn": [
+    "Preheat the oven to 200°C.",
+    "Cut the sweet potato into 2 cm chunks, toss with oil and salt, and roast for 15 minutes first.",
+    "Add the broccoli florets and the salmon (skin side down), and season with salt and pepper.",
+    "Roast for another 12–15 minutes until the salmon is opaque in the centre.",
+    "Squeeze over lemon juice and serve."
+   ],
+   "proteinPerServing": 32.0,
+   "kcalPerServing": 442,
+   "vegServesPerServing": 4.3,
+   "costPerServing": 5.18,
+   "usualCostPerServing": 6.78,
+   "savingsPct": 24,
+   "halal": true,
+   "hasMeat": false,
+   "dealLevel": 2,
+   "realDealCount": 2,
+   "mainRealDealCount": 1,
+   "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=900&h=600&fit=crop&q=70&auto=format",
+   "imageCredit": "https://unsplash.com/photos/grilled-fish-cooked-vegetables-and-fork-on-plate-bpPTlXWTOvg",
+   "score": 38.76
+  },
+  {
+   "id": "korean-beef-bowl",
+   "zh": "韩式烤牛肉饭",
+   "en": "Korean-style beef rice bowl",
+   "emoji": "🥩",
+   "minutes": 25,
+   "activeMinutes": 15,
+   "cuisine": "korean",
+   "courses": [
+    "main"
+   ],
+   "ingredients": [
+    {
+     "key": "beef_strips",
+     "g": 130,
+     "main": true,
+     "productId": "9004"
+    },
+    {
+     "key": "rice",
+     "g": 80,
+     "main": false,
+     "productId": "9018"
+    },
+    {
+     "key": "carrot",
+     "g": 50,
+     "main": false,
+     "productId": "9029"
+    },
+    {
+     "key": "spinach",
+     "g": 60,
+     "main": false,
+     "productId": "9024"
+    }
+   ],
+   "pantry": [
+    "生抽",
+    "糖",
+    "蒜",
+    "香油",
+    "白芝麻（可选）"
+   ],
+   "pantryEn": [
+    "Light soy sauce",
+    "Sugar",
+    "Garlic",
+    "Sesame oil",
+    "Sesame seeds (optional)"
+   ],
+   "steps": [
+    "米饭煮上。牛肉条用 1 勺生抽、半勺糖、蒜末、少许香油腌 10 分钟。",
+    "胡萝卜切丝；菠菜沸水焯 30 秒，挤干水，拌少许盐和香油。",
+    "热锅下油，胡萝卜丝炒软盛出。",
+    "大火下牛肉条，摊开煎 1 分钟再翻炒至全熟（约 3–4 分钟）。",
+    "米饭盛碗，铺上牛肉、胡萝卜和菠菜，撒芝麻。"
+   ],
+   "stepsEn": [
+    "Start the rice. Marinate the beef strips with 1 tbsp light soy sauce, ½ tbsp sugar, minced garlic and a little sesame oil for 10 minutes.",
+    "Julienne the carrot; blanch the spinach for 30 seconds, squeeze dry and toss with a little salt and sesame oil.",
+    "Heat oil in a pan, stir-fry the carrot until soft and set aside.",
+    "Add the beef on high heat, spread it out and sear for 1 minute, then stir-fry until cooked through (about 3–4 minutes).",
+    "Fill bowls with rice, top with the beef, carrot and spinach, and sprinkle with sesame seeds."
+   ],
+   "proteinPerServing": 34.9,
+   "kcalPerServing": 512,
+   "vegServesPerServing": 1.5,
+   "costPerServing": 3.58,
+   "usualCostPerServing": 4.65,
+   "savingsPct": 23,
+   "halal": true,
+   "hasMeat": true,
+   "dealLevel": 2,
+   "realDealCount": 3,
+   "mainRealDealCount": 1,
+   "image": "https://images.unsplash.com/photo-1781976250672-87b5f123c031?w=900&h=600&fit=crop&q=70&auto=format",
+   "imageCredit": "https://unsplash.com/photos/japanese-rice-bowl-with-grilled-meat-and-side-dishes-RGuVnG9zbcs",
+   "score": 37.92
+  },
+  {
+   "id": "nikujaga",
+   "zh": "日式土豆炖牛肉",
+   "en": "Nikujaga (beef & potato stew)",
+   "emoji": "🥔",
+   "minutes": 35,
+   "activeMinutes": 12,
+   "cuisine": "japanese",
+   "courses": [
+    "side"
+   ],
+   "ingredients": [
+    {
+     "key": "beef_strips",
+     "g": 100,
+     "main": true,
+     "productId": "9004"
+    },
+    {
+     "key": "potato",
+     "g": 150,
+     "main": true,
+     "productId": "9030"
+    },
+    {
+     "key": "carrot",
+     "g": 60,
+     "main": false,
+     "productId": "9029"
+    }
+   ],
+   "pantry": [
+    "洋葱",
+    "生抽",
+    "味醂（可用糖代替）",
+    "糖"
+   ],
+   "pantryEn": [
+    "Onion",
+    "Light soy sauce",
+    "Mirin (or sugar)",
+    "Sugar"
+   ],
+   "steps": [
+    "土豆、胡萝卜切滚刀块，洋葱切块。",
+    "锅中下油，牛肉炒至变色。",
+    "加入土豆、胡萝卜、洋葱翻炒 1 分钟。",
+    "加水没过一半，加 2 勺生抽、1 勺味醂、1 勺糖。",
+    "盖盖小火炖 20 分钟，至土豆软糯。"
+   ],
+   "stepsEn": [
+    "Cut the potato and carrot into chunks and the onion into wedges.",
+    "Heat oil in a pot and brown the beef.",
+    "Add the potato, carrot and onion and stir for 1 minute.",
+    "Add water to come halfway up, then 2 tbsp light soy sauce, 1 tbsp mirin and 1 tbsp sugar.",
+    "Cover and simmer on low for 20 minutes until the potato is tender."
+   ],
+   "proteinPerServing": 24.6,
+   "kcalPerServing": 284,
+   "vegServesPerServing": 2.8,
+   "costPerServing": 2.26,
+   "usualCostPerServing": 2.86,
+   "savingsPct": 21,
+   "halal": false,
+   "hasMeat": true,
+   "dealLevel": 1,
+   "realDealCount": 1,
+   "mainRealDealCount": 1,
+   "image": "https://images.unsplash.com/photo-1689860892307-7db54ab276ba?w=900&h=600&fit=crop&q=70&auto=format",
+   "imageCredit": "https://unsplash.com/photos/a-bowl-of-stew-with-potatoes-carrots-and-meat-WgrOML7JhSU",
+   "score": 37.67
+  },
+  {
+   "id": "chicken-noodle-soup",
+   "zh": "鸡肉蔬菜汤面",
+   "en": "Chicken noodle soup",
+   "emoji": "🍜",
+   "minutes": 25,
+   "activeMinutes": 12,
+   "cuisine": "chinese",
+   "courses": [
+    "main"
+   ],
+   "ingredients": [
+    {
+     "key": "chicken_breast",
+     "g": 120,
+     "main": true,
+     "productId": "9001"
+    },
+    {
+     "key": "noodles",
+     "g": 150,
+     "main": false,
+     "productId": "9021"
+    },
+    {
+     "key": "carrot",
+     "g": 60,
+     "main": false,
+     "productId": "9029"
+    },
+    {
+     "key": "spinach",
+     "g": 50,
+     "main": false,
+     "productId": "9024"
+    }
+   ],
+   "pantry": [
+    "高汤块",
+    "姜",
+    "生抽",
+    "葱（可选）"
+   ],
+   "pantryEn": [
+    "Stock cube",
+    "Ginger",
+    "Light soy sauce",
+    "Spring onion (optional)"
+   ],
+   "steps": [
+    "锅中加水 400ml/份、高汤块和姜片煮开。",
+    "鸡胸整块放入，小火煮 12 分钟至全熟，捞出撕成丝。",
+    "汤中加胡萝卜片煮 3 分钟，再加面条煮 2 分钟。",
+    "加菠菜和鸡丝，生抽调味。"
+   ],
+   "stepsEn": [
+    "Bring 400 ml water per serving to the boil with a stock cube and a few slices of ginger.",
+    "Add the whole chicken breast and simmer on low for 12 minutes until cooked through, then lift out and shred.",
+    "Add the sliced carrot to the soup for 3 minutes, then the noodles for 2 minutes.",
+    "Add the spinach and shredded chicken and season with light soy sauce."
+   ],
+   "proteinPerServing": 37.7,
+   "kcalPerServing": 413,
+   "vegServesPerServing": 1.5,
+   "costPerServing": 2.89,
+   "usualCostPerServing": 3.49,
+   "savingsPct": 17,
+   "halal": true,
+   "hasMeat": true,
+   "dealLevel": 2,
+   "realDealCount": 2,
+   "mainRealDealCount": 1,
+   "image": "https://images.unsplash.com/photo-1555126634-323283e090fa?w=900&h=600&fit=crop&q=70&auto=format",
+   "imageCredit": "https://unsplash.com/photos/noddle-dish-on-white-ceramic-bowl-H5Hj8QV2Tx4",
+   "score": 34.31
+  },
+  {
+   "id": "chickpea-spinach-curry",
+   "zh": "鹰嘴豆菠菜咖喱",
+   "en": "Chickpea & spinach curry",
+   "emoji": "🍛",
+   "minutes": 25,
+   "activeMinutes": 15,
+   "cuisine": "indian",
+   "courses": [
+    "side"
+   ],
+   "ingredients": [
+    {
+     "key": "chickpeas_can",
+     "g": 200,
+     "main": true,
+     "productId": "9013"
+    },
+    {
+     "key": "spinach",
+     "g": 70,
+     "main": true,
+     "productId": "9024"
+    },
+    {
+     "key": "tomato_can",
+     "g": 100,
+     "main": false,
+     "productId": "9032"
+    },
+    {
+     "key": "rice",
+     "g": 70,
+     "main": false,
+     "productId": "9018"
+    },
+    {
+     "key": "greek_yoghurt",
+     "g": 50,
+     "main": false,
+     "productId": "9015"
+    }
+   ],
+   "pantry": [
+    "咖喱粉",
+    "洋葱",
+    "蒜",
+    "食用油",
+    "盐"
+   ],
+   "pantryEn": [
+    "Curry powder",
+    "Onion",
+    "Garlic",
+    "Cooking oil",
+    "Salt"
+   ],
+   "steps": [
+    "煮米饭。",
+    "洋葱、蒜切碎，油中炒软，加 1–2 勺咖喱粉炒香。",
+    "加入番茄罐头和沥干的鹰嘴豆，小火煮 10 分钟。",
+    "关火前放入菠菜拌至变软，盐调味。",
+    "配米饭，上面放一勺希腊酸奶。"
+   ],
+   "stepsEn": [
+    "Cook the rice.",
+    "Finely chop the onion and garlic, soften them in oil, then add 1–2 tbsp curry powder and fry until fragrant.",
+    "Add the canned tomatoes and drained chickpeas and simmer for 10 minutes.",
+    "Stir in the spinach just before turning off the heat until wilted. Season with salt.",
+    "Serve with rice and a spoonful of Greek yoghurt on top."
+   ],
+   "proteinPerServing": 26.1,
+   "kcalPerServing": 581,
+   "vegServesPerServing": 2.3,
+   "costPerServing": 2.16,
+   "usualCostPerServing": 2.55,
+   "savingsPct": 15,
+   "halal": true,
+   "hasMeat": false,
+   "dealLevel": 1,
+   "realDealCount": 3,
+   "mainRealDealCount": 1,
+   "image": "https://images.unsplash.com/photo-1654199903998-e49181b41a95?w=900&h=600&fit=crop&q=70&auto=format",
+   "imageCredit": "https://unsplash.com/photos/a-bowl-of-food-with-broccoli-and-chickpeas-IA0iyiBPfDM",
+   "score": 28.0
+  },
+  {
+   "id": "overnight-oats",
+   "zh": "酸奶燕麦杯（早餐）",
+   "en": "Yoghurt overnight oats",
+   "emoji": "🥣",
+   "minutes": 5,
+   "activeMinutes": 5,
+   "cuisine": "western",
+   "courses": [
+    "main"
+   ],
+   "ingredients": [
+    {
+     "key": "oats",
+     "g": 50,
+     "main": true,
+     "productId": "9022"
+    },
+    {
+     "key": "greek_yoghurt",
+     "g": 150,
+     "main": true,
+     "productId": "9015"
+    },
+    {
+     "key": "milk",
+     "g": 100,
+     "main": false,
+     "productId": "9016"
+    },
+    {
+     "key": "banana",
+     "g": 100,
+     "main": false,
+     "productId": "9035"
+    }
+   ],
+   "pantry": [
+    "蜂蜜（可选）"
+   ],
+   "pantryEn": [
+    "Honey (optional)"
+   ],
+   "steps": [
+    "燕麦、酸奶、牛奶在杯中拌匀。",
+    "盖上冷藏过夜（至少 4 小时）。",
+    "早上切香蕉放上面，按口味加蜂蜜。"
+   ],
+   "stepsEn": [
+    "Mix the oats, yoghurt and milk in a jar or cup.",
+    "Cover and refrigerate overnight (at least 4 hours).",
+    "In the morning top with sliced banana and add honey to taste."
+   ],
+   "proteinPerServing": 24.1,
+   "kcalPerServing": 495,
+   "vegServesPerServing": 0.0,
+   "costPerServing": 1.36,
+   "usualCostPerServing": 1.58,
+   "savingsPct": 14,
+   "halal": true,
+   "hasMeat": false,
+   "dealLevel": 1,
+   "realDealCount": 1,
+   "mainRealDealCount": 1,
+   "image": "https://images.unsplash.com/photo-1490371475955-4cb3bfc72f71?w=900&h=600&fit=crop&q=70&auto=format",
+   "imageCredit": "https://unsplash.com/photos/granola-and-yoghurt-filled-mason-jar-LzrMzmVWhJw",
+   "score": 27.09
+  },
+  {
+   "id": "beef-bolognese",
+   "zh": "番茄牛肉意面",
+   "en": "Beef bolognese",
+   "emoji": "🍝",
+   "minutes": 35,
+   "activeMinutes": 15,
+   "cuisine": "western",
+   "courses": [
+    "main"
+   ],
+   "ingredients": [
+    {
+     "key": "beef_mince",
+     "g": 125,
+     "main": true,
+     "productId": "9003"
+    },
+    {
+     "key": "pasta",
+     "g": 90,
+     "main": true,
+     "productId": "9019"
+    },
+    {
+     "key": "tomato_can",
+     "g": 200,
+     "main": false,
+     "productId": "9032"
+    },
+    {
+     "key": "carrot",
+     "g": 50,
+     "main": false,
+     "productId": "9029"
+    }
+   ],
+   "pantry": [
+    "洋葱",
+    "蒜",
+    "橄榄油",
+    "盐",
+    "黑胡椒"
+   ],
+   "pantryEn": [
+    "Onion",
+    "Garlic",
+    "Olive oil",
+    "Salt",
+    "Black pepper"
+   ],
+   "steps": [
+    "胡萝卜、洋葱切碎，蒜拍碎。",
+    "锅中下油，炒香洋葱和蒜，加胡萝卜炒 3 分钟。",
+    "加入牛肉末炒散至变色。",
+    "倒入番茄罐头，小火炖 20 分钟，盐和黑胡椒调味。",
+    "同时按包装时间煮意面，沥干后拌入酱汁。"
+   ],
+   "stepsEn": [
+    "Finely chop the carrot and onion; crush the garlic.",
+    "Heat oil in a pan, fry the onion and garlic until fragrant, then add the carrot and cook for 3 minutes.",
+    "Add the beef mince and break it up until browned.",
+    "Pour in the canned tomatoes and simmer on low for 20 minutes. Season with salt and pepper.",
+    "Meanwhile cook the pasta as per the packet, drain and toss through the sauce."
+   ],
+   "proteinPerServing": 37.5,
+   "kcalPerServing": 650,
+   "vegServesPerServing": 3.3,
+   "costPerServing": 2.52,
+   "usualCostPerServing": 2.83,
+   "savingsPct": 11,
+   "halal": true,
+   "hasMeat": true,
+   "dealLevel": 1,
+   "realDealCount": 1,
+   "mainRealDealCount": 1,
+   "image": "https://images.unsplash.com/photo-1761545832779-bc0b4290fc5e?w=900&h=600&fit=crop&q=70&auto=format",
+   "imageCredit": "https://unsplash.com/photos/spaghetti-bolognese-served-on-a-teal-plate-with-garnishes-rQCBC9EgoDE",
+   "score": 24.94
+  },
+  {
+   "id": "lentil-soup",
+   "zh": "扁豆蔬菜汤",
+   "en": "Lentil & vegetable soup",
+   "emoji": "🍲",
+   "minutes": 30,
+   "activeMinutes": 10,
+   "cuisine": "western",
+   "courses": [
+    "side"
+   ],
+   "ingredients": [
+    {
+     "key": "lentils_can",
+     "g": 200,
+     "main": true,
+     "productId": "9014"
+    },
+    {
+     "key": "carrot",
+     "g": 80,
+     "main": false,
+     "productId": "9029"
+    },
+    {
+     "key": "tomato_can",
+     "g": 150,
+     "main": false,
+     "productId": "9032"
+    },
+    {
+     "key": "spinach",
+     "g": 40,
+     "main": false,
+     "productId": "9024"
+    },
+    {
+     "key": "cheese",
+     "g": 20,
+     "main": false,
+     "productId": "9017"
+    }
+   ],
+   "pantry": [
+    "洋葱",
+    "蒜",
+    "高汤块",
+    "橄榄油"
+   ],
+   "pantryEn": [
+    "Onion",
+    "Garlic",
+    "Stock cube",
+    "Olive oil"
+   ],
+   "steps": [
+    "洋葱、胡萝卜切丁，油中炒软。",
+    "加入番茄罐头、沥干的扁豆、高汤块和 300ml 水/份。",
+    "小火煮 15 分钟。",
+    "加入菠菜煮软，撒芝士上桌。"
+   ],
+   "stepsEn": [
+    "Dice the onion and carrot and soften them in oil.",
+    "Add the canned tomatoes, drained lentils, a stock cube and 300 ml water per serving.",
+    "Simmer on low for 15 minutes.",
+    "Add the spinach until wilted and serve topped with cheese."
+   ],
+   "proteinPerServing": 22.3,
+   "kcalPerServing": 356,
+   "vegServesPerServing": 3.6,
+   "costPerServing": 1.8,
+   "usualCostPerServing": 1.94,
+   "savingsPct": 7,
+   "halal": true,
+   "hasMeat": false,
+   "dealLevel": 1,
+   "realDealCount": 1,
+   "mainRealDealCount": 0,
+   "image": "https://images.unsplash.com/photo-1605909388460-74ec8b204127?w=900&h=600&fit=crop&q=70&auto=format",
+   "imageCredit": "https://unsplash.com/photos/soup-in-white-ceramic-bowl-KGw62KtHzxA",
+   "score": 13.68
+  },
+  {
+   "id": "chicken-tikka-curry",
+   "zh": "印式番茄鸡肉咖喱",
+   "en": "Indian-style tomato chicken curry",
+   "emoji": "🍛",
+   "minutes": 35,
+   "activeMinutes": 15,
+   "cuisine": "indian",
+   "courses": [
+    "main"
+   ],
+   "ingredients": [
+    {
+     "key": "chicken_thigh",
+     "g": 150,
+     "main": true,
+     "productId": "9002"
+    },
+    {
+     "key": "tomato_can",
+     "g": 150,
+     "main": false,
+     "productId": "9032"
+    },
+    {
+     "key": "greek_yoghurt",
+     "g": 50,
+     "main": false,
+     "productId": "9015"
+    },
+    {
+     "key": "rice",
+     "g": 80,
+     "main": false,
+     "productId": "9018"
+    }
+   ],
+   "pantry": [
+    "咖喱粉",
+    "洋葱",
+    "蒜",
+    "姜"
+   ],
+   "pantryEn": [
+    "Curry powder",
+    "Onion",
+    "Garlic",
+    "Ginger"
+   ],
+   "steps": [
+    "米饭煮上。鸡腿肉切块，用一半酸奶和 1 勺咖喱粉拌匀腌 10 分钟。",
+    "洋葱切碎，蒜姜切末，下锅炒软。",
+    "加 1 勺咖喱粉炒香，倒入番茄罐头煮 5 分钟。",
+    "放入鸡肉，小火煮 12–15 分钟至全熟。",
+    "关火拌入剩下的酸奶，配米饭。"
+   ],
+   "stepsEn": [
+    "Start the rice. Cut the chicken thighs into pieces and marinate with half the yoghurt and 1 tbsp curry powder for 10 minutes.",
+    "Finely chop the onion, mince the garlic and ginger, and cook until soft.",
+    "Add 1 tbsp curry powder and fry until fragrant, then pour in the canned tomatoes and simmer for 5 minutes.",
+    "Add the chicken and simmer on low for 12–15 minutes until cooked through.",
+    "Turn off the heat, stir in the rest of the yoghurt and serve with rice."
+   ],
+   "proteinPerServing": 40.1,
+   "kcalPerServing": 596,
+   "vegServesPerServing": 2.0,
+   "costPerServing": 2.81,
+   "usualCostPerServing": 2.97,
+   "savingsPct": 5,
+   "halal": true,
+   "hasMeat": true,
+   "dealLevel": 1,
+   "realDealCount": 2,
+   "mainRealDealCount": 0,
+   "image": "https://images.unsplash.com/photo-1708782344490-9026aaa5eec7?w=900&h=600&fit=crop&q=70&auto=format",
+   "imageCredit": "https://unsplash.com/photos/a-bowl-of-chicken-curry-next-to-a-bowl-of-rice-tsQhEvzU6MQ",
+   "score": 11.97
+  },
+  {
+   "id": "chicken-potato-traybake",
+   "zh": "烤鸡腿土豆",
+   "en": "Chicken thigh & potato traybake",
+   "emoji": "🍗",
+   "minutes": 45,
+   "activeMinutes": 10,
+   "cuisine": "western",
+   "courses": [
+    "main"
+   ],
+   "ingredients": [
+    {
+     "key": "chicken_thigh",
+     "g": 160,
+     "main": true,
+     "productId": "9002"
+    },
+    {
+     "key": "potato",
+     "g": 250,
+     "main": false,
+     "productId": "9030"
+    },
+    {
+     "key": "carrot",
+     "g": 80,
+     "main": false,
+     "productId": "9029"
+    },
+    {
+     "key": "frozen_peas",
+     "g": 60,
+     "main": false,
+     "productId": "9034"
+    }
+   ],
+   "pantry": [
+    "橄榄油",
+    "盐",
+    "黑胡椒",
+    "迷迭香或混合香草"
+   ],
+   "pantryEn": [
+    "Olive oil",
+    "Salt",
+    "Black pepper",
+    "Rosemary or mixed herbs"
+   ],
+   "steps": [
+    "烤箱预热 210°C。",
+    "土豆、胡萝卜切块，与鸡腿肉一起拌油、盐、香草。",
+    "平铺烤 35 分钟，中途翻面一次。",
+    "最后 5 分钟撒入青豆。确认鸡肉中心温度达 75°C。"
+   ],
+   "stepsEn": [
+    "Preheat the oven to 210°C.",
+    "Cut the potato and carrot into chunks and toss with the chicken thighs, oil, salt and herbs.",
+    "Spread out on a tray and roast for 35 minutes, turning once halfway.",
+    "Add the peas for the last 5 minutes. Check the chicken reaches 75°C in the centre."
+   ],
+   "proteinPerServing": 39.2,
+   "kcalPerServing": 498,
+   "vegServesPerServing": 5.2,
+   "costPerServing": 2.99,
+   "usualCostPerServing": 3.07,
+   "savingsPct": 3,
+   "halal": true,
+   "hasMeat": true,
+   "dealLevel": 1,
+   "realDealCount": 1,
+   "mainRealDealCount": 0,
+   "image": "https://images.unsplash.com/photo-1708782342502-0ae2053682c2?w=900&h=600&fit=crop&q=70&auto=format",
+   "imageCredit": "https://unsplash.com/photos/a-roasted-chicken-in-a-bowl-with-potatoes-and-parsley-sW_ouGvUJgk",
+   "score": 10.42
+  },
+  {
+   "id": "viet-tomato-tofu",
+   "zh": "越式番茄豆腐",
+   "en": "Vietnamese tofu in tomato sauce",
+   "emoji": "🍅",
+   "minutes": 20,
+   "activeMinutes": 10,
+   "cuisine": "vietnamese",
+   "courses": [
+    "side"
+   ],
+   "ingredients": [
+    {
+     "key": "tofu",
+     "g": 150,
+     "main": true,
+     "productId": "9012"
+    },
+    {
+     "key": "tomato",
+     "g": 150,
+     "main": true,
+     "productId": "9033"
+    }
+   ],
+   "pantry": [
+    "鱼露（素食可用生抽）",
+    "葱",
+    "糖"
+   ],
+   "pantryEn": [
+    "Fish sauce (or soy sauce for vegetarian)",
+    "Spring onion",
+    "Sugar"
+   ],
+   "steps": [
+    "豆腐切块，用厨房纸吸干水。",
+    "锅中下油，豆腐煎至两面金黄，盛出。",
+    "番茄切块下锅炒软出汁，加 1 勺鱼露、少许糖。",
+    "放回豆腐，小火煮 5 分钟入味，撒葱花。"
+   ],
+   "stepsEn": [
+    "Cut the tofu into cubes and pat dry with paper towel.",
+    "Heat oil in a pan and fry the tofu until golden on both sides. Set aside.",
+    "Add the tomato wedges and cook until soft and juicy, then add 1 tbsp fish sauce and a little sugar.",
+    "Return the tofu, simmer on low for 5 minutes and sprinkle with spring onion."
+   ],
+   "proteinPerServing": 21.0,
+   "kcalPerServing": 210,
+   "vegServesPerServing": 2.0,
+   "costPerServing": 2.01,
+   "usualCostPerServing": 2.01,
+   "savingsPct": 0,
+   "halal": true,
+   "hasMeat": false,
+   "dealLevel": 0,
+   "realDealCount": 0,
+   "mainRealDealCount": 0,
+   "image": "https://images.unsplash.com/photo-1762305194201-077e7e23ccf2?w=900&h=600&fit=crop&q=70&auto=format",
+   "imageCredit": "https://unsplash.com/photos/crispy-fried-tofu-cubes-sprinkled-with-green-onions-N0lnO0gZlW8",
+   "score": 10.0
+  },
+  {
+   "id": "beef-tofu",
+   "zh": "牛肉末烧豆腐",
+   "en": "Beef mince & tofu braise",
+   "emoji": "🥘",
+   "minutes": 20,
+   "activeMinutes": 12,
+   "cuisine": "chinese",
+   "courses": [
+    "side"
+   ],
+   "ingredients": [
+    {
+     "key": "tofu",
+     "g": 200,
+     "main": true,
+     "productId": "9012"
+    },
+    {
+     "key": "beef_mince",
+     "g": 60,
+     "main": true,
+     "productId": "9003"
+    },
+    {
+     "key": "rice",
+     "g": 80,
+     "main": false,
+     "productId": "9018"
+    }
+   ],
+   "pantry": [
+    "豆瓣酱或辣酱",
+    "生抽",
+    "蒜",
+    "淀粉",
+    "食用油"
+   ],
+   "pantryEn": [
+    "Chilli bean paste or chilli sauce",
+    "Light soy sauce",
+    "Garlic",
+    "Cornflour",
+    "Cooking oil"
+   ],
+   "steps": [
+    "煮米饭；豆腐切 2cm 块，盐水泡 5 分钟。",
+    "热油炒牛肉末至酥，加蒜和豆瓣酱炒出红油。",
+    "加半碗水和生抽，放入豆腐，小火煮 5 分钟。",
+    "淀粉水勾薄芡，配饭。"
+   ],
+   "stepsEn": [
+    "Cook the rice; cut the tofu into 2 cm cubes and soak in salted water for 5 minutes.",
+    "Fry the beef mince in hot oil until crisp, then add the garlic and chilli bean paste and fry until the oil turns red.",
+    "Add half a bowl of water and light soy sauce, add the tofu and simmer on low for 5 minutes.",
+    "Thicken lightly with a cornflour slurry and serve with rice."
+   ],
+   "proteinPerServing": 43.0,
+   "kcalPerServing": 650,
+   "vegServesPerServing": 0.0,
+   "costPerServing": 2.34,
+   "usualCostPerServing": 2.42,
+   "savingsPct": 3,
+   "halal": true,
+   "hasMeat": true,
+   "dealLevel": 1,
+   "realDealCount": 1,
+   "mainRealDealCount": 0,
+   "image": "https://images.unsplash.com/photo-1788603930622-636954e00065?w=900&h=600&fit=crop&q=70&auto=format",
+   "imageCredit": "https://unsplash.com/photos/mapo-tofu-with-green-onions-zEY4cH_QADs",
+   "score": 9.92
+  },
+  {
+   "id": "viet-lemongrass-chicken",
+   "zh": "越式香茅鸡饭",
+   "en": "Vietnamese lemongrass chicken rice",
+   "emoji": "🍗",
+   "minutes": 30,
+   "activeMinutes": 15,
+   "cuisine": "vietnamese",
+   "courses": [
+    "main"
+   ],
+   "ingredients": [
+    {
+     "key": "chicken_thigh",
+     "g": 150,
+     "main": true,
+     "productId": "9002"
+    },
+    {
+     "key": "rice",
+     "g": 80,
+     "main": false,
+     "productId": "9018"
+    },
+    {
+     "key": "carrot",
+     "g": 50,
+     "main": false,
+     "productId": "9029"
+    }
+   ],
+   "pantry": [
+    "香茅（可用柠檬皮代替）",
+    "鱼露",
+    "蒜",
+    "糖"
+   ],
+   "pantryEn": [
+    "Lemongrass (or lemon zest)",
+    "Fish sauce",
+    "Garlic",
+    "Sugar"
+   ],
+   "steps": [
+    "米饭煮上。香茅和蒜切末。",
+    "鸡腿肉切块，用香茅、蒜、1 勺鱼露、半勺糖腌 10 分钟。",
+    "胡萝卜切丝，用少许糖和醋（或柠檬汁）拌一下做配菜。",
+    "鸡肉皮朝下中火煎 6 分钟，翻面再煎 4–5 分钟至全熟。",
+    "配米饭和胡萝卜丝。"
+   ],
+   "stepsEn": [
+    "Start the rice. Finely chop the lemongrass and garlic.",
+    "Cut the chicken thighs into pieces and marinate with the lemongrass, garlic, 1 tbsp fish sauce and ½ tbsp sugar for 10 minutes.",
+    "Julienne the carrot and toss with a little sugar and vinegar (or lemon juice) as a side.",
+    "Pan-fry the chicken skin side down on medium for 6 minutes, then flip and cook 4–5 minutes more until cooked through.",
+    "Serve with rice and the carrot."
+   ],
+   "proteinPerServing": 34.6,
+   "kcalPerServing": 526,
+   "vegServesPerServing": 0.7,
+   "costPerServing": 2.33,
+   "usualCostPerServing": 2.41,
+   "savingsPct": 3,
+   "halal": true,
+   "hasMeat": true,
+   "dealLevel": 1,
+   "realDealCount": 1,
+   "mainRealDealCount": 0,
+   "image": "https://images.unsplash.com/photo-1766050587783-1c90751275dd?w=900&h=600&fit=crop&q=70&auto=format",
+   "imageCredit": "https://unsplash.com/photos/a-plate-of-rice-with-grilled-chicken-and-fried-egg-g0Xbz3bVrSA",
+   "score": 9.89
+  },
+  {
+   "id": "oyakodon",
+   "zh": "日式亲子丼",
+   "en": "Oyakodon (chicken & egg rice bowl)",
+   "emoji": "🍳",
+   "minutes": 25,
+   "activeMinutes": 12,
+   "cuisine": "japanese",
+   "courses": [
+    "main"
+   ],
+   "ingredients": [
+    {
+     "key": "chicken_thigh",
+     "g": 140,
+     "main": true,
+     "productId": "9002"
+    },
+    {
+     "key": "eggs",
+     "g": 110,
+     "main": true,
+     "productId": "9011"
+    },
+    {
+     "key": "rice",
+     "g": 90,
+     "main": false,
+     "productId": "9018"
+    }
+   ],
+   "pantry": [
+    "洋葱",
+    "生抽",
+    "味醂（可用糖代替）",
+    "糖"
+   ],
+   "pantryEn": [
+    "Onion",
+    "Light soy sauce",
+    "Mirin (or sugar)",
+    "Sugar"
+   ],
+   "steps": [
+    "米饭煮上。鸡腿肉切小块，洋葱切丝。",
+    "小锅中加 80ml 水、1.5 勺生抽、1 勺味醂、少许糖煮开。",
+    "放入洋葱和鸡肉，中火煮 6–7 分钟至鸡肉全熟。",
+    "鸡蛋稍微打散，绕圈倒入，盖盖煮 1 分钟到半熟。",
+    "连汁盖在米饭上。"
+   ],
+   "stepsEn": [
+    "Start the rice. Cut the chicken thighs into small pieces and slice the onion.",
+    "In a small pan bring 80 ml water, 1.5 tbsp light soy sauce, 1 tbsp mirin and a little sugar to the boil.",
+    "Add the onion and chicken and simmer on medium for 6–7 minutes until the chicken is cooked through.",
+    "Lightly beat the eggs, pour them in a circle over the top, cover and cook for 1 minute until just set.",
+    "Slide everything, sauce and all, over the rice."
+   ],
+   "proteinPerServing": 46.6,
+   "kcalPerServing": 684,
+   "vegServesPerServing": 0.0,
+   "costPerServing": 3.11,
+   "usualCostPerServing": 3.2,
+   "savingsPct": 3,
+   "halal": false,
+   "hasMeat": true,
+   "dealLevel": 1,
+   "realDealCount": 1,
+   "mainRealDealCount": 0,
+   "image": "https://images.unsplash.com/photo-1789977968137-67d77ef9b439?w=900&h=600&fit=crop&q=70&auto=format",
+   "imageCredit": "https://unsplash.com/photos/beef-and-egg-rice-bowl-82haFYuXCWQ",
+   "score": 9.65
+  },
+  {
+   "id": "korean-steamed-egg",
+   "zh": "韩式蒸蛋",
+   "en": "Korean steamed egg",
+   "emoji": "🥚",
+   "minutes": 15,
+   "activeMinutes": 5,
+   "cuisine": "korean",
+   "courses": [
+    "side"
+   ],
+   "ingredients": [
+    {
+     "key": "eggs",
+     "g": 110,
+     "main": true,
+     "productId": "9011"
+    }
+   ],
+   "pantry": [
+    "盐",
+    "葱",
+    "香油"
+   ],
+   "pantryEn": [
+    "Salt",
+    "Spring onion",
+    "Sesame oil"
+   ],
+   "steps": [
+    "每份 2 个鸡蛋打散，加同量清水和一小撮盐搅匀。",
+    "倒入小砂锅或耐热碗，中小火边加热边搅，到半凝固。",
+    "盖盖转最小火焖 3–4 分钟，蛋鼓起即可。",
+    "撒葱花，淋几滴香油。"
+   ],
+   "stepsEn": [
+    "For each serving beat 2 eggs with the same amount of water and a pinch of salt.",
+    "Pour into a small clay pot or heatproof bowl and stir over medium-low heat until half set.",
+    "Cover and cook on the lowest heat for 3–4 minutes until the egg puffs up.",
+    "Sprinkle with spring onion and a few drops of sesame oil."
+   ],
+   "proteinPerServing": 13.8,
+   "kcalPerServing": 154,
+   "vegServesPerServing": 0.0,
+   "costPerServing": 0.97,
+   "usualCostPerServing": 0.97,
+   "savingsPct": 0,
+   "halal": true,
+   "hasMeat": false,
+   "dealLevel": 0,
+   "realDealCount": 0,
+   "mainRealDealCount": 0,
+   "image": "https://images.unsplash.com/photo-1770966666356-3f022a79b8ea?w=900&h=600&fit=crop&q=70&auto=format",
+   "imageCredit": "https://unsplash.com/photos/steamed-egg-custard-with-crab-and-mushroom-7iin878WAZY",
+   "score": 8.96
+  },
+  {
+   "id": "dakgalbi",
+   "zh": "韩式辣炒鸡腿",
+   "en": "Korean spicy chicken stir-fry",
+   "emoji": "🌶️",
+   "minutes": 30,
+   "activeMinutes": 15,
+   "cuisine": "korean",
+   "courses": [
+    "main"
+   ],
+   "ingredients": [
+    {
+     "key": "chicken_thigh",
+     "g": 160,
+     "main": true,
+     "productId": "9002"
+    },
+    {
+     "key": "sweet_potato",
+     "g": 120,
+     "main": false,
+     "productId": "9031"
+    },
+    {
+     "key": "capsicum",
+     "g": 80,
+     "main": false,
+     "productId": "9025"
+    },
+    {
+     "key": "rice",
+     "g": 80,
+     "main": false,
+     "productId": "9018"
+    }
+   ],
+   "pantry": [
+    "韩式辣酱（可用辣椒酱加糖代替）",
+    "生抽",
+    "蒜",
+    "糖"
+   ],
+   "pantryEn": [
+    "Gochujang (or chilli sauce plus sugar)",
+    "Light soy sauce",
+    "Garlic",
+    "Sugar"
+   ],
+   "steps": [
+    "米饭煮上。鸡腿肉切块，用 1 勺辣酱、1 勺生抽、蒜末、少许糖拌匀。",
+    "红薯切 1cm 厚片，彩椒切块。",
+    "锅中下油，先放红薯片中火煎 5 分钟。",
+    "加入鸡腿肉翻炒，盖盖焖 6–8 分钟至鸡肉全熟、红薯变软。",
+    "加彩椒大火炒 2 分钟，配米饭。"
+   ],
+   "stepsEn": [
+    "Start the rice. Cut the chicken thighs into pieces and mix with 1 tbsp chilli paste, 1 tbsp light soy sauce, minced garlic and a little sugar.",
+    "Slice the sweet potato 1 cm thick and cut the capsicum into chunks.",
+    "Heat oil in a pan and fry the sweet potato on medium for 5 minutes.",
+    "Add the chicken and stir, then cover and cook for 6–8 minutes until the chicken is cooked through and the sweet potato is soft.",
+    "Add the capsicum and stir-fry on high for 2 minutes. Serve with rice."
+   ],
+   "proteinPerServing": 38.7,
+   "kcalPerServing": 644,
+   "vegServesPerServing": 2.7,
+   "costPerServing": 3.43,
+   "usualCostPerServing": 3.51,
+   "savingsPct": 2,
+   "halal": true,
+   "hasMeat": true,
+   "dealLevel": 1,
+   "realDealCount": 1,
+   "mainRealDealCount": 0,
+   "image": "https://images.unsplash.com/photo-1767974877206-a594e0b1008e?w=900&h=600&fit=crop&q=70&auto=format",
+   "imageCredit": "https://unsplash.com/photos/a-plate-of-glistening-chicken-and-green-peppers-TCYcFgCSCZE",
+   "score": 8.29
+  },
+  {
+   "id": "pad-kra-pao",
+   "zh": "泰式罗勒猪肉饭",
+   "en": "Thai basil pork rice",
+   "emoji": "🍛",
+   "minutes": 20,
+   "activeMinutes": 15,
+   "cuisine": "thai",
+   "courses": [
+    "main"
+   ],
+   "ingredients": [
+    {
+     "key": "pork_mince",
+     "g": 130,
+     "main": true,
+     "productId": "9006"
+    },
+    {
+     "key": "capsicum",
+     "g": 60,
+     "main": false,
+     "productId": "9025"
+    },
+    {
+     "key": "green_beans",
+     "g": 50,
+     "main": false,
+     "productId": "9027"
+    },
+    {
+     "key": "rice",
+     "g": 80,
+     "main": false,
+     "productId": "9018"
+    },
+    {
+     "key": "eggs",
+     "g": 55,
+     "main": false,
+     "productId": "9011"
+    }
+   ],
+   "pantry": [
+    "罗勒叶",
+    "鱼露",
+    "蚝油",
+    "蒜",
+    "辣椒（可选）"
+   ],
+   "pantryEn": [
+    "Basil leaves",
+    "Fish sauce",
+    "Oyster sauce",
+    "Garlic",
+    "Chilli (optional)"
+   ],
+   "steps": [
+    "米饭煮上。蒜和辣椒切碎，四季豆切小段，彩椒切丁。",
+    "热锅下油，炒香蒜和辣椒，下猪肉末大火炒散至全熟。",
+    "加四季豆和彩椒炒 3 分钟。",
+    "加 1 勺鱼露、1 勺蚝油，关火拌入罗勒叶。",
+    "另起锅煎一个荷包蛋，和猪肉一起盖在米饭上。"
+   ],
+   "stepsEn": [
+    "Start the rice. Finely chop the garlic and chilli, cut the green beans short and dice the capsicum.",
+    "Heat oil in a wok, fry the garlic and chilli until fragrant, then add the pork mince and stir-fry on high until cooked through.",
+    "Add the green beans and capsicum and stir-fry for 3 minutes.",
+    "Add 1 tbsp fish sauce and 1 tbsp oyster sauce, turn off the heat and stir in the basil.",
+    "Fry an egg sunny side up in another pan and serve it on the rice with the pork."
+   ],
+   "proteinPerServing": 37.5,
+   "kcalPerServing": 680,
+   "vegServesPerServing": 1.5,
+   "costPerServing": 3.14,
+   "usualCostPerServing": 3.22,
+   "savingsPct": 2,
+   "halal": false,
+   "hasMeat": true,
+   "dealLevel": 1,
+   "realDealCount": 1,
+   "mainRealDealCount": 0,
+   "image": "https://images.unsplash.com/photo-1775198178204-f127498a97a5?w=900&h=600&fit=crop&q=70&auto=format",
+   "imageCredit": "https://unsplash.com/photos/minced-pork-basil-over-rice-with-fried-egg-and-drinks-FXD2AES0y5A",
+   "score": 8.0
+  },
+  {
+   "id": "pork-green-beans",
+   "zh": "肉末四季豆",
+   "en": "Pork mince with green beans",
+   "emoji": "🫘",
+   "minutes": 20,
+   "activeMinutes": 15,
+   "cuisine": "chinese",
+   "courses": [
+    "side"
+   ],
+   "ingredients": [
+    {
+     "key": "pork_mince",
+     "g": 100,
+     "main": true,
+     "productId": "9006"
+    },
+    {
+     "key": "green_beans",
+     "g": 150,
+     "main": true,
+     "productId": "9027"
+    },
+    {
+     "key": "rice",
+     "g": 80,
+     "main": false,
+     "productId": "9018"
+    }
+   ],
+   "pantry": [
+    "生抽",
+    "蒜",
+    "干辣椒（可选）",
+    "食用油"
+   ],
+   "pantryEn": [
+    "Light soy sauce",
+    "Garlic",
+    "Dried chilli (optional)",
+    "Cooking oil"
+   ],
+   "steps": [
+    "煮米饭；四季豆去头尾掰段。",
+    "四季豆用中火煸至表皮起皱、完全熟透（约 8 分钟），盛出。",
+    "下肉末炒散至变色，加蒜和辣椒。",
+    "倒回四季豆，加生抽炒匀。"
+   ],
+   "stepsEn": [
+    "Cook the rice; trim the green beans and snap them into pieces.",
+    "Dry-fry the beans on medium heat until blistered and fully cooked (about 8 minutes). Set aside.",
+    "Add the pork mince and break it up until browned, then add the garlic and chilli.",
+    "Return the beans, add light soy sauce and toss to combine."
+   ],
+   "proteinPerServing": 26.6,
+   "kcalPerServing": 549,
+   "vegServesPerServing": 2.0,
+   "costPerServing": 2.87,
+   "usualCostPerServing": 2.95,
+   "savingsPct": 3,
+   "halal": false,
+   "hasMeat": true,
+   "dealLevel": 1,
+   "realDealCount": 1,
+   "mainRealDealCount": 0,
+   "image": "https://images.unsplash.com/photo-1788603913464-cc204d311c13?w=900&h=600&fit=crop&q=70&auto=format",
+   "imageCredit": "https://unsplash.com/photos/stir-fried-green-beans-with-chili-SiNy1z5kn1M",
+   "score": 7.56
+  },
+  {
+   "id": "cumin-lamb",
+   "zh": "孜然羊肉彩椒",
+   "en": "Cumin lamb with capsicum",
+   "emoji": "🐑",
+   "minutes": 20,
+   "activeMinutes": 15,
+   "cuisine": "chinese",
+   "courses": [
+    "side"
+   ],
+   "ingredients": [
+    {
+     "key": "lamb_strips",
+     "g": 130,
+     "main": true,
+     "productId": "9005"
+    },
+    {
+     "key": "capsicum",
+     "g": 150,
+     "main": false,
+     "productId": "9025"
+    },
+    {
+     "key": "rice",
+     "g": 80,
+     "main": false,
+     "productId": "9018"
+    }
+   ],
+   "pantry": [
+    "孜然粉",
+    "辣椒粉（可选）",
+    "洋葱",
+    "生抽",
+    "食用油"
+   ],
+   "pantryEn": [
+    "Ground cumin",
+    "Chilli powder (optional)",
+    "Onion",
+    "Light soy sauce",
+    "Cooking oil"
+   ],
+   "steps": [
+    "煮米饭。",
+    "羊肉片用生抽和少许油腌 10 分钟；彩椒、洋葱切条。",
+    "大火热油，羊肉快炒至变色盛出。",
+    "炒彩椒和洋葱 2 分钟。",
+    "倒回羊肉，撒孜然和辣椒粉，翻炒 30 秒出锅。"
+   ],
+   "stepsEn": [
+    "Cook the rice.",
+    "Marinate the lamb with light soy sauce and a little oil for 10 minutes; slice the capsicum and onion into strips.",
+    "Heat oil on high and quickly stir-fry the lamb until it changes colour. Set aside.",
+    "Stir-fry the capsicum and onion for 2 minutes.",
+    "Return the lamb, sprinkle with cumin and chilli powder, toss for 30 seconds and serve."
+   ],
+   "proteinPerServing": 33.1,
+   "kcalPerServing": 563,
+   "vegServesPerServing": 2.0,
+   "costPerServing": 4.82,
+   "usualCostPerServing": 4.9,
+   "savingsPct": 2,
+   "halal": true,
+   "hasMeat": true,
+   "dealLevel": 1,
+   "realDealCount": 1,
+   "mainRealDealCount": 0,
+   "image": "https://images.unsplash.com/photo-1707056503922-91c9ebaf0774?w=900&h=600&fit=crop&q=70&auto=format",
+   "imageCredit": "https://unsplash.com/photos/a-pan-filled-with-meat-and-vegetables-next-to-garlic-nLdvS9zn4x4",
+   "score": 7.51
+  },
+  {
+   "id": "tomato-egg-rice",
+   "zh": "番茄炒蛋盖饭",
+   "en": "Tomato & egg on rice",
+   "emoji": "🍅",
+   "minutes": 15,
+   "activeMinutes": 10,
+   "cuisine": "chinese",
+   "courses": [
+    "main"
+   ],
+   "ingredients": [
+    {
+     "key": "eggs",
+     "g": 110,
+     "main": true,
+     "productId": "9011"
+    },
+    {
+     "key": "tomato",
+     "g": 200,
+     "main": true,
+     "productId": "9033"
+    },
+    {
+     "key": "rice",
+     "g": 80,
+     "main": false,
+     "productId": "9018"
+    }
+   ],
+   "pantry": [
+    "糖",
+    "盐",
+    "食用油",
+    "葱（可选）"
+   ],
+   "pantryEn": [
+    "Sugar",
+    "Salt",
+    "Cooking oil",
+    "Spring onion (optional)"
+   ],
+   "steps": [
+    "煮米饭。",
+    "鸡蛋加少许盐打散；番茄切块。",
+    "热油炒鸡蛋至半凝固盛出。",
+    "锅中炒番茄出汁，加少许糖和盐。",
+    "倒回鸡蛋翻炒均匀，盖在饭上。"
+   ],
+   "stepsEn": [
+    "Cook the rice.",
+    "Beat the eggs with a pinch of salt; cut the tomatoes into wedges.",
+    "Scramble the eggs in hot oil until half set, then set aside.",
+    "Fry the tomatoes until juicy and add a little sugar and salt.",
+    "Return the eggs, stir through and spoon over the rice."
+   ],
+   "proteinPerServing": 21.4,
+   "kcalPerServing": 478,
+   "vegServesPerServing": 2.7,
+   "costPerServing": 2.65,
+   "usualCostPerServing": 2.73,
+   "savingsPct": 3,
+   "halal": true,
+   "hasMeat": false,
+   "dealLevel": 1,
+   "realDealCount": 1,
+   "mainRealDealCount": 0,
+   "image": "https://images.unsplash.com/photo-1629180052394-bedb0e4445fd?w=900&h=600&fit=crop&q=70&auto=format",
+   "imageCredit": "https://unsplash.com/photos/cooked-food-on-white-ceramic-plate-6QE9lltiDvc",
+   "score": 7.4
+  }
+ ],
+ "skipped": []
+}
